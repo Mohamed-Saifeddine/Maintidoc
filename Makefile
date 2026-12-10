@@ -4,10 +4,10 @@ setup:
 	uv sync --extra dev
 
 run:
-	uv run streamlit run app.py
+	PYTHONPATH=src uv run streamlit run app.py
 
 index:
-	uv run maintidoc-index data/source/unicef_bulgaria_annual_report_2024.pdf
+	PYTHONPATH=src uv run python -m maintidoc.cli index data/source/unicef_bulgaria_annual_report_2024.pdf
 
 test:
 	uv run pytest

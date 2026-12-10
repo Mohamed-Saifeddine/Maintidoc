@@ -11,6 +11,7 @@ requires-python = ">=3.11,<3.14"
 dependencies = [
   "langchain>=1.0,<2",
   "langchain-ollama>=1.0,<2",
+  "langgraph>=1.0,<2",
   "llama-index-core>=0.12,<1",
   "llama-index-readers-file>=0.4,<1",
   "numpy>=1.26,<3",
@@ -32,16 +33,13 @@ dev = [
   "ruff>=0.8,<1",
 ]
 
-[project.scripts]
-maintidoc-index = "maintidoc.cli:index_main"
-maintidoc-ask = "maintidoc.cli:ask_main"
-
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+pythonpath = ["src"]
 
 [tool.ruff]
 line-length = 100

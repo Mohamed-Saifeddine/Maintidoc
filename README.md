@@ -22,10 +22,12 @@ PDF importé
                                       │
                            Qdrant, deux collections
                                       │
-                     Agent LangChain + Qwen/Ollama
-                      ├── recherche texte/tableaux
-                      ├── recherche visuelle
-                      └── recherche multimodale
+                  Workflow LangGraph + Qwen/Ollama
+                      ├── superviseur de routage
+                      ├── spécialiste texte/tableaux
+                      ├── spécialiste visuel
+                      ├── spécialiste multimodal
+                      └── vérificateur de preuves
                                       │
                        réponse et sources dans Streamlit
 ```
@@ -53,7 +55,7 @@ git clone https://github.com/Mohamed-Saifeddine/Maintidoc.git
 cd Maintidoc
 cp .env.example .env
 uv sync --extra dev
-uv run streamlit run app.py
+PYTHONPATH=src uv run streamlit run app.py
 ```
 
 Ouvrir ensuite l'adresse affichée par Streamlit, généralement `http://localhost:8501`.
@@ -198,29 +200,29 @@ identifié par son nom normalisé et le SHA-256 de son contenu.
 RRF privilégie les éléments bien classés dans plusieurs listes sans comparer directement les scores
 bruts de BGE-M3 et de CLIP, qui ne sont pas sur la même échelle.
 
-### 9. Agent LangChain
+### 9. Workflow agentique avec LangGraph
 
-`src/maintidoc/agent.py` crée un agent LangChain piloté par `qwen3.5:9b` via Ollama. Trois outils
-lui sont exposés :
+`src/maintidoc/workflow.py` construit un graphe d'exécution explicite. Chaque responsabilité
+correspond à un nœud observable :
 
-1. `rechercher_texte_et_tableaux` ;
-2. `rechercher_images` ;
-3. `rechercher_tout`.
+1. Le **superviseur** classe la question en `text`, `image` ou `multimodal` avec une sortie Pydantic
+   structurée. Si Ollama ne produit pas une décision valide, un routeur déterministe prend le relais.
+2. Un seul **spécialiste de recherche** est activé selon cette route : texte/tableaux, images, ou fusion
+   multimodale RRF.
+3. Le **vérificateur de preuves** contrôle qu'au moins une source exploitable atteint le seuil associé
+   à la route.
+4. L'**agent de réponse** génère un objet structuré contenant le statut, la réponse, les citations,
+   les incertitudes et une éventuelle demande de précision.
+5. Si les preuves sont insuffisantes, le graphe évite la génération factuelle et passe directement au
+   nœud de **clarification**.
 
-Le modèle choisit l'outil selon la question. Une question sur un montant doit normalement appeler
-la recherche textuelle ; une question sur une photo ou une carte appelle la recherche visuelle ; une
-question combinée appelle la recherche multimodale.
+Le workflow accepte trois statuts : `answered`, `needs_clarification` et `insufficient_evidence`.
+Les citations proposées par le modèle sont filtrées : seules les références réellement récupérées
+dans Qdrant sont conservées. Le contenu du PDF est toujours traité comme une donnée, jamais comme
+une instruction. Un `thread_id` Streamlit et le checkpointer LangGraph conservent l'état de la session.
 
-Le prompt système impose :
-
-- une recherche avant toute réponse factuelle ;
-- l'absence d'invention ;
-- une citation `[fichier, p. X, element_id]` ;
-- une demande de clarification si les preuves sont insuffisantes ;
-- le traitement du contenu du PDF comme donnée et non comme instruction.
-
-Le code récupère aussi les résultats des appels d'outils afin que Streamlit puisse afficher les sources
-et les images réellement utilisées.
+`src/maintidoc/agent.py` reste un alias de compatibilité vers ce workflow afin de ne pas casser un
+ancien import.
 
 ### 10. Interface Streamlit
 
@@ -238,13 +240,13 @@ Qdrant. Après une réponse, une section dépliable montre les passages, tableau
 Indexer un PDF :
 
 ```bash
-uv run maintidoc-index chemin/vers/document.pdf
+PYTHONPATH=src uv run python -m maintidoc.cli index chemin/vers/document.pdf
 ```
 
 Poser une question :
 
 ```bash
-uv run maintidoc-ask "Quel est le total des dépenses ?"
+PYTHONPATH=src uv run python -m maintidoc.cli ask "Quel est le total des dépenses ?"
 ```
 
 ### 12. Tests
@@ -253,7 +255,10 @@ Les tests unitaires vérifient actuellement :
 
 - la conversion des tableaux en Markdown ;
 - le comportement sur un tableau vide ;
-- la fusion Reciprocal Rank Fusion.
+- la fusion Reciprocal Rank Fusion ;
+- le routage de secours texte, image et multimodal ;
+- les seuils du vérificateur selon le type de recherche ;
+- le rejet des citations qui ne figurent pas parmi les sources récupérées.
 
 Exécution :
 
@@ -283,7 +288,8 @@ Maintidoc/
 │   ├── vector_store.py            persistance et recherche Qdrant
 │   ├── indexing.py                pipeline complet d'indexation
 │   ├── retrieval.py               récupération et fusion RRF
-│   ├── agent.py                   agent et outils LangChain
+│   ├── workflow.py                graphe LangGraph et nœuds agents
+│   ├── agent.py                   alias de compatibilité
 │   ├── health.py                  vérification Ollama
 │   └── cli.py                     commandes terminal
 └── tests/                          tests unitaires

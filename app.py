@@ -1,15 +1,22 @@
 from __future__ import annotations
 
 import hashlib
+import sys
 from pathlib import Path
+from uuid import uuid4
 
 import streamlit as st
 
-from maintidoc.agent import DocumentAgent
+PROJECT_ROOT = Path(__file__).resolve().parent
+SOURCE_ROOT = PROJECT_ROOT / "src"
+if str(SOURCE_ROOT) not in sys.path:
+    sys.path.insert(0, str(SOURCE_ROOT))
+
 from maintidoc.config import settings
 from maintidoc.health import ollama_health
 from maintidoc.indexing import DocumentIndexer
 from maintidoc.vector_store import QdrantVectorStore
+from maintidoc.workflow import DocumentWorkflow
 
 st.set_page_config(page_title="MAINTiDOC", page_icon="📚", layout="wide")
 settings.ensure_directories()
@@ -21,8 +28,8 @@ def get_indexer() -> DocumentIndexer:
 
 
 @st.cache_resource
-def get_agent() -> DocumentAgent:
-    return DocumentAgent(settings)
+def get_workflow() -> DocumentWorkflow:
+    return DocumentWorkflow(settings)
 
 
 def save_upload(uploaded_file) -> Path:
@@ -50,7 +57,7 @@ def run_indexing(pdf_path: Path) -> None:
         return
     status.success("Document indexé avec succès.")
     st.session_state["last_stats"] = stats.model_dump()
-    get_agent.clear()
+    get_workflow.clear()
 
 
 st.title("📚 MAINTiDOC")
@@ -111,6 +118,8 @@ with chat_tab:
     )
     if "messages" not in st.session_state:
         st.session_state.messages = []
+    if "workflow_thread_id" not in st.session_state:
+        st.session_state.workflow_thread_id = str(uuid4())
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
@@ -126,13 +135,27 @@ with chat_tab:
                 expanded=True,
             )
             try:
-                result = get_agent().ask(question, progress=progress_status.write)
+                result = get_workflow().ask(
+                    question,
+                    progress=progress_status.write,
+                    thread_id=st.session_state.workflow_thread_id,
+                )
                 progress_status.update(
                     label="Réponse terminée",
                     state="complete",
                     expanded=False,
                 )
                 st.markdown(result.answer)
+                status_col, route_col = st.columns(2)
+                status_col.caption(f"Statut : `{result.status.value}`")
+                if result.route:
+                    route_col.caption(f"Route : `{result.route.value}`")
+                if result.uncertainties:
+                    with st.expander("Incertitudes signalées"):
+                        for uncertainty in result.uncertainties:
+                            st.write(f"- {uncertainty}")
+                if result.clarification_question:
+                    st.warning(result.clarification_question)
                 if result.tools_used:
                     st.caption("Outils utilisés : " + ", ".join(result.tools_used))
                 if result.sources:
@@ -164,11 +187,12 @@ with architecture_tab:
                     ↓
             Qdrant (2 collections)
                     ↓
-     Agent LangChain + Qwen/Ollama
-       ├─ outil recherche texte/tableaux
-       ├─ outil recherche images
-       └─ outil recherche multimodale
+     Superviseur LangGraph + Qwen/Ollama
+       ├─ agent recherche texte/tableaux
+       ├─ agent recherche images
+       ├─ agent recherche multimodale
+       └─ vérificateur de preuves
                     ↓
-       Réponse sourcée dans Streamlit""",
+       réponse structurée ou clarification""",
         language="text",
     )

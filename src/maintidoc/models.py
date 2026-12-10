@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from enum import Enum
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -11,6 +11,18 @@ class ElementType(str, Enum):
     TEXT = "text"
     TABLE = "table"
     IMAGE = "image"
+
+
+class RetrievalRoute(str, Enum):
+    TEXT = "text"
+    IMAGE = "image"
+    MULTIMODAL = "multimodal"
+
+
+class WorkflowStatus(str, Enum):
+    ANSWERED = "answered"
+    NEEDS_CLARIFICATION = "needs_clarification"
+    INSUFFICIENT_EVIDENCE = "insufficient_evidence"
 
 
 class DocumentElement(BaseModel):
@@ -48,6 +60,24 @@ class IndexingStats(BaseModel):
 
 
 class AgentAnswer(BaseModel):
+    status: WorkflowStatus = WorkflowStatus.ANSWERED
     answer: str
+    route: RetrievalRoute | None = None
+    citations: list[str] = Field(default_factory=list)
+    uncertainties: list[str] = Field(default_factory=list)
+    clarification_question: str | None = None
     sources: list[SearchHit] = Field(default_factory=list)
     tools_used: list[str] = Field(default_factory=list)
+
+
+class RouteDecision(BaseModel):
+    route: RetrievalRoute
+    reason: str
+
+
+class GeneratedResponse(BaseModel):
+    status: Literal["answered", "needs_clarification", "insufficient_evidence"]
+    answer: str
+    citations: list[str] = Field(default_factory=list)
+    uncertainties: list[str] = Field(default_factory=list)
+    clarification_question: str | None = None
