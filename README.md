@@ -1,9 +1,9 @@
 # MAINTiDOC
 
 MAINTiDOC est un prototype de **RAG multimodal agentique** qui permet d'importer un PDF,
-d'indexer séparément son texte, ses tableaux et ses images, puis de poser des questions dans
-une interface Streamlit. Tous les modèles génératifs et d'embeddings sont exécutés localement
-avec Ollama.
+d'indexer séparément son texte, ses tableaux et ses images, puis de poser des questions avec une
+photo facultative dans une interface Streamlit. Tous les modèles génératifs et d'embeddings sont
+exécutés localement avec Ollama.
 
 Le dépôt contient déjà un document de démonstration : le rapport annuel 2024 de l'UNICEF en
 Bulgarie. Il comprend 27 pages, des paragraphes, des photographies, des cartes, des
@@ -74,6 +74,7 @@ Exemples de questions :
 - `Résume les résultats obtenus pour la petite enfance.`
 - `Quelles photographies illustrent l'aide aux enfants réfugiés ?`
 - `Consulte l'historique de PUMP-A-001 et prépare un ticket pour contrôler le voyant orange.`
+- Avec une photo jointe : `Que montre ce panneau et quelles informations restent illisibles ?`
 
 ## Qdrant local ou Docker
 
@@ -176,6 +177,12 @@ ENABLE_VLM_CAPTIONS=true
 La description du VLM est traitée comme une observation, jamais comme une preuve supérieure au
 document original.
 
+Dans l'onglet de conversation, l'utilisateur peut aussi joindre une image PNG, JPEG ou WebP à sa
+prochaine question. L'application valide le fichier, le limite à 10 Mo et 20 mégapixels, puis le
+normalise en PNG. Qwen2.5-VL décrit ce qui est visible en séparant les observations des éléments
+ambigus. Cette observation force la route `multimodal`, mais n'est jamais présentée comme un
+diagnostic confirmé.
+
 ### 7. Stockage dans Qdrant
 
 `src/maintidoc/vector_store.py` encapsule Qdrant. Chaque point contient :
@@ -262,7 +269,8 @@ retourne le ticket existant. Le scénario utilise l'utilisateur fictif `technici
 
 La barre latérale vérifie Ollama, affiche les modèles requis et le nombre d'éléments présents dans
 Qdrant. Après une réponse, une section dépliable montre les passages, tableaux, images, historiques
-et tickets récupérés. Un brouillon sensible apparaît avec **Approuver et créer** et **Refuser**.
+et tickets récupérés. La photo jointe et l'observation de Qwen2.5-VL sont affichées dans la
+conversation. Un brouillon sensible apparaît avec **Approuver et créer** et **Refuser**.
 
 ### 12. Commandes sans interface
 
@@ -290,7 +298,8 @@ Les tests unitaires vérifient actuellement :
 - le rejet des citations qui ne figurent pas parmi les sources récupérées ;
 - la liaison du jeton d'approbation au contenu exact ;
 - les autorisations MCP et l'idempotence ;
-- l'interruption du workflow avant création du ticket.
+- l'interruption du workflow avant création du ticket ;
+- l'analyse d'une image jointe et le passage automatique vers la route multimodale.
 
 Exécution :
 

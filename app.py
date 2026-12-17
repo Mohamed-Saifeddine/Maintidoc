@@ -2,10 +2,12 @@ from __future__ import annotations
 
 import hashlib
 import sys
+from io import BytesIO
 from pathlib import Path
 from uuid import uuid4
 
 import streamlit as st
+from PIL import Image, UnidentifiedImageError
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 SOURCE_ROOT = PROJECT_ROOT / "src"
@@ -38,6 +40,26 @@ def save_upload(uploaded_file) -> Path:
     safe_name = Path(uploaded_file.name).name.replace(" ", "_")
     destination = settings.uploads_dir / f"{digest}_{safe_name}"
     destination.write_bytes(data)
+    return destination
+
+
+def save_chat_image(uploaded_file) -> Path:
+    data = uploaded_file.getvalue()
+    if len(data) > 10 * 1024 * 1024:
+        raise ValueError("L'image dépasse la limite de 10 Mo.")
+    try:
+        with Image.open(BytesIO(data)) as image:
+            image.verify()
+        with Image.open(BytesIO(data)) as image:
+            if image.width * image.height > 20_000_000:
+                raise ValueError("L'image dépasse la limite de 20 mégapixels.")
+            normalized = image.convert("RGB")
+            digest = hashlib.sha256(data).hexdigest()[:12]
+            safe_stem = Path(uploaded_file.name).stem.replace(" ", "_")
+            destination = settings.uploads_dir / f"{digest}_{safe_stem}.png"
+            normalized.save(destination, format="PNG", optimize=True)
+    except (UnidentifiedImageError, OSError) as exc:
+        raise ValueError("Le fichier envoyé n'est pas une image valide.") from exc
     return destination
 
 
@@ -121,17 +143,45 @@ with chat_tab:
         st.session_state.messages = []
     if "workflow_thread_id" not in st.session_state:
         st.session_state.workflow_thread_id = str(uuid4())
+    if "chat_image_key" not in st.session_state:
+        st.session_state.chat_image_key = 0
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
+            if (image_path := message.get("image_path")) and Path(image_path).exists():
+                st.image(image_path, width=360)
             st.markdown(message["content"])
+
+    chat_image = st.file_uploader(
+        "Ajouter une image à la prochaine question (facultatif)",
+        type=["png", "jpg", "jpeg", "webp"],
+        key=f"chat_image_{st.session_state.chat_image_key}",
+        disabled="pending_ticket" in st.session_state,
+        help="10 Mo maximum. La photo sera analysée localement avec Qwen2.5-VL.",
+    )
+    if chat_image:
+        st.image(chat_image, caption="Image jointe à la prochaine question", width=360)
 
     question = st.chat_input(
         "Ex. Quelles sont les principales dépenses du programme ?",
         disabled="pending_ticket" in st.session_state,
     )
     if question:
-        st.session_state.messages.append({"role": "user", "content": question})
+        try:
+            user_image_path = save_chat_image(chat_image) if chat_image else None
+        except ValueError as exc:
+            st.error(str(exc))
+            st.stop()
+        st.session_state.chat_image_key += 1
+        st.session_state.messages.append(
+            {
+                "role": "user",
+                "content": question,
+                "image_path": str(user_image_path) if user_image_path else None,
+            }
+        )
         with st.chat_message("user"):
+            if user_image_path:
+                st.image(user_image_path, width=360)
             st.markdown(question)
         with st.chat_message("assistant"):
             progress_status = st.status(
@@ -143,6 +193,7 @@ with chat_tab:
                     question,
                     progress=progress_status.write,
                     thread_id=st.session_state.workflow_thread_id,
+                    image_path=user_image_path,
                 )
                 progress_status.update(
                     label="Réponse terminée",
@@ -162,6 +213,12 @@ with chat_tab:
                     st.warning(result.clarification_question)
                 if result.tools_used:
                     st.caption("Outils utilisés : " + ", ".join(result.tools_used))
+                if result.visual_observation:
+                    with st.expander("Observation de la photo par Qwen2.5-VL"):
+                        st.write(result.visual_observation)
+                        st.caption(
+                            "Cette observation visuelle ne constitue pas un diagnostic confirmé."
+                        )
                 if result.maintenance_history:
                     with st.expander(
                         f"Historique MCP ({len(result.maintenance_history)} interventions)"
@@ -227,7 +284,9 @@ with chat_tab:
 with architecture_tab:
     st.subheader("Pipeline exécuté")
     st.code(
-        """PDF
+        """Question + photo utilisateur → Qwen2.5-VL
+                    ↓
+PDF
  ├─ LlamaIndex + PyMuPDF → passages textuels
  ├─ pdfplumber → tableaux Markdown
  └─ PyMuPDF → images originales

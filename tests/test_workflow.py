@@ -89,6 +89,11 @@ class FakeMaintenanceClient:
         return {"ticket_id": "TKT-TEST", "duplicate_prevented": False}
 
 
+class FakeVisionAnalyzer:
+    def analyze_user_image(self, image_path, question):
+        return "Un voyant orange est visible sur un panneau, mais son libellé est illisible."
+
+
 def test_ticket_workflow_pauses_until_human_approval() -> None:
     maintenance = FakeMaintenanceClient()
     workflow = DocumentWorkflow(
@@ -141,3 +146,40 @@ def test_ticket_workflow_pauses_until_human_approval() -> None:
     rejected = workflow.approve_ticket("rejection-test", approved=False)
     assert rejected.status == WorkflowStatus.TICKET_REJECTED
     assert maintenance.created == 1
+
+
+def test_uploaded_image_is_analyzed_and_forces_multimodal_route(tmp_path) -> None:
+    image_path = tmp_path / "photo.png"
+    image_path.write_bytes(b"fake-image-for-injected-analyzer")
+    workflow = DocumentWorkflow(
+        Settings(),
+        retriever=FakeRetriever(),
+        maintenance_client=FakeMaintenanceClient(),
+        vision_analyzer=FakeVisionAnalyzer(),
+    )
+    workflow.router = FakeRunnable(
+        RequestPlan(
+            route=RetrievalRoute.TEXT,
+            needs_history=False,
+            wants_ticket=False,
+            reason="Test",
+        )
+    )
+    workflow.generator = FakeRunnable(
+        GeneratedResponse(
+            status="answered",
+            answer="La photo montre un voyant orange dont le libellé reste illisible.",
+            citations=[],
+        )
+    )
+
+    result = workflow.ask(
+        "Que montre cette photo ?",
+        image_path=image_path,
+        thread_id="image-test",
+    )
+    assert result.status == WorkflowStatus.ANSWERED
+    assert result.route == RetrievalRoute.MULTIMODAL
+    assert result.visual_observation.startswith("Un voyant orange")
+    assert result.citations == []
+    assert "analyser_photo_utilisateur" in result.tools_used

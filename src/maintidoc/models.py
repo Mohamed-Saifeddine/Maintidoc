@@ -82,6 +82,8 @@ class AgentAnswer(BaseModel):
     open_tickets: list[dict[str, Any]] = Field(default_factory=list)
     proposed_ticket: TicketDraft | None = None
     created_ticket: dict[str, Any] | None = None
+    user_image_path: str | None = None
+    visual_observation: str | None = None
 
 
 class RouteDecision(BaseModel):

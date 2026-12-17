@@ -122,3 +122,24 @@ class OllamaVisionCaptioner:
         )
         response.raise_for_status()
         return response.json().get("response", "").strip()
+
+    def analyze_user_image(self, image_path: Path, question: str) -> str:
+        """Décrit une photo utilisateur sans transformer l'observation en diagnostic."""
+        encoded = base64.b64encode(image_path.read_bytes()).decode("ascii")
+        prompt = (
+            "Analyse cette photo fournie par un utilisateur de maintenance. Décris uniquement "
+            "ce qui est réellement visible : équipement, composants, voyants, couleurs, état "
+            "apparent, texte et identifiants lisibles. Sépare les observations certaines des "
+            "éléments illisibles ou ambigus. N'établis aucun diagnostic et n'invente aucune "
+            f"référence. Question de l'utilisateur : {question[:1200]}"
+        )
+        response = requests.post(
+            f"{self.base_url}/api/generate",
+            json={"model": self.model, "prompt": prompt, "images": [encoded], "stream": False},
+            timeout=300,
+        )
+        response.raise_for_status()
+        observation = response.json().get("response", "").strip()
+        if not observation:
+            raise RuntimeError("Le modèle vision n'a produit aucune observation.")
+        return observation
