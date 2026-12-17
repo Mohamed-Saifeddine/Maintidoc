@@ -57,6 +57,7 @@ def run_indexing(pdf_path: Path) -> None:
         return
     status.success("Document indexé avec succès.")
     st.session_state["last_stats"] = stats.model_dump()
+    st.session_state.pop("pending_ticket", None)
     get_workflow.clear()
 
 
@@ -124,7 +125,10 @@ with chat_tab:
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
 
-    question = st.chat_input("Ex. Quelles sont les principales dépenses du programme ?")
+    question = st.chat_input(
+        "Ex. Quelles sont les principales dépenses du programme ?",
+        disabled="pending_ticket" in st.session_state,
+    )
     if question:
         st.session_state.messages.append({"role": "user", "content": question})
         with st.chat_message("user"):
@@ -158,6 +162,20 @@ with chat_tab:
                     st.warning(result.clarification_question)
                 if result.tools_used:
                     st.caption("Outils utilisés : " + ", ".join(result.tools_used))
+                if result.maintenance_history:
+                    with st.expander(
+                        f"Historique MCP ({len(result.maintenance_history)} interventions)"
+                    ):
+                        for event in result.maintenance_history:
+                            st.markdown(
+                                f"**{event['occurred_at']}** — {event['summary']} "
+                                f"(`{event['technician']}`)"
+                            )
+                if result.open_tickets:
+                    with st.expander(f"Tickets ouverts MCP ({len(result.open_tickets)})"):
+                        for ticket in result.open_tickets:
+                            st.markdown(f"**{ticket['ticket_id']} — {ticket['title']}**")
+                            st.write(ticket["description"])
                 if result.sources:
                     with st.expander(f"Sources récupérées ({len(result.sources)})"):
                         for source in result.sources:
@@ -166,6 +184,8 @@ with chat_tab:
                             if source.image_path and Path(source.image_path).exists():
                                 st.image(source.image_path, width=320)
                 st.session_state.messages.append({"role": "assistant", "content": result.answer})
+                if result.proposed_ticket:
+                    st.session_state["pending_ticket"] = result.proposed_ticket.model_dump()
             except Exception as exc:
                 progress_status.update(
                     label="La génération a échoué",
@@ -174,6 +194,35 @@ with chat_tab:
                 )
                 st.error(f"Impossible de répondre : {exc}")
                 st.exception(exc)
+
+    if pending_ticket := st.session_state.get("pending_ticket"):
+        st.divider()
+        st.subheader("Validation humaine requise")
+        st.warning("Le ticket n'a pas encore été créé. Vérifiez son contenu exact.")
+        st.text_input("Équipement", value=pending_ticket["equipment_id"], disabled=True)
+        st.text_input("Titre", value=pending_ticket["title"], disabled=True)
+        st.text_area(
+            "Description",
+            value=pending_ticket["description"],
+            height=180,
+            disabled=True,
+        )
+        approve_col, reject_col = st.columns(2)
+        if approve_col.button("Approuver et créer", type="primary", use_container_width=True):
+            with st.spinner("Création du ticket via MCP…"):
+                resumed = get_workflow().approve_ticket(
+                    st.session_state.workflow_thread_id, approved=True
+                )
+            st.session_state.messages.append({"role": "assistant", "content": resumed.answer})
+            st.session_state.pop("pending_ticket", None)
+            st.rerun()
+        if reject_col.button("Refuser", use_container_width=True):
+            resumed = get_workflow().approve_ticket(
+                st.session_state.workflow_thread_id, approved=False
+            )
+            st.session_state.messages.append({"role": "assistant", "content": resumed.answer})
+            st.session_state.pop("pending_ticket", None)
+            st.rerun()
 
 with architecture_tab:
     st.subheader("Pipeline exécuté")
@@ -191,8 +240,11 @@ with architecture_tab:
        ├─ agent recherche texte/tableaux
        ├─ agent recherche images
        ├─ agent recherche multimodale
-       └─ vérificateur de preuves
+       ├─ vérificateur de preuves
+       ├─ historique et tickets via MCP
+       ├─ préparation du brouillon
+       └─ interruption pour validation humaine
                     ↓
-       réponse structurée ou clarification""",
+       réponse / clarification / ticket approuvé""",
         language="text",
     )

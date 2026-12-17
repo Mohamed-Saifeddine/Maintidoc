@@ -23,6 +23,9 @@ class WorkflowStatus(str, Enum):
     ANSWERED = "answered"
     NEEDS_CLARIFICATION = "needs_clarification"
     INSUFFICIENT_EVIDENCE = "insufficient_evidence"
+    AWAITING_APPROVAL = "awaiting_approval"
+    TICKET_CREATED = "ticket_created"
+    TICKET_REJECTED = "ticket_rejected"
 
 
 class DocumentElement(BaseModel):
@@ -59,6 +62,12 @@ class IndexingStats(BaseModel):
     images: int
 
 
+class TicketDraft(BaseModel):
+    equipment_id: str
+    title: str = Field(min_length=5, max_length=120)
+    description: str = Field(min_length=10, max_length=2000)
+
+
 class AgentAnswer(BaseModel):
     status: WorkflowStatus = WorkflowStatus.ANSWERED
     answer: str
@@ -68,10 +77,23 @@ class AgentAnswer(BaseModel):
     clarification_question: str | None = None
     sources: list[SearchHit] = Field(default_factory=list)
     tools_used: list[str] = Field(default_factory=list)
+    equipment_id: str | None = None
+    maintenance_history: list[dict[str, Any]] = Field(default_factory=list)
+    open_tickets: list[dict[str, Any]] = Field(default_factory=list)
+    proposed_ticket: TicketDraft | None = None
+    created_ticket: dict[str, Any] | None = None
 
 
 class RouteDecision(BaseModel):
     route: RetrievalRoute
+    reason: str
+
+
+class RequestPlan(BaseModel):
+    route: RetrievalRoute
+    needs_history: bool = False
+    wants_ticket: bool = False
+    equipment_id: str | None = None
     reason: str
 
 

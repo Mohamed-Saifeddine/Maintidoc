@@ -1,5 +1,20 @@
-from maintidoc.models import ElementType, RetrievalRoute, SearchHit
-from maintidoc.workflow import evidence_is_sufficient, fallback_route, filter_citations
+from maintidoc.config import Settings
+from maintidoc.models import (
+    ElementType,
+    GeneratedResponse,
+    RequestPlan,
+    RetrievalRoute,
+    SearchHit,
+    TicketDraft,
+    WorkflowStatus,
+)
+from maintidoc.workflow import (
+    DocumentWorkflow,
+    evidence_is_sufficient,
+    fallback_plan,
+    fallback_route,
+    filter_citations,
+)
 
 
 def make_hit(element_type: ElementType, score: float = 0.5) -> SearchHit:
@@ -31,3 +46,98 @@ def test_only_retrieved_citations_are_accepted() -> None:
     assert filter_citations([source.citation, "[inventée, p. 99, x]"], [source]) == [
         source.citation
     ]
+
+
+def test_fallback_plan_detects_history_ticket_and_equipment() -> None:
+    plan = fallback_plan("Consulte l'historique de PUMP-A-001 et prépare un ticket de maintenance.")
+    assert plan.needs_history
+    assert plan.wants_ticket
+    assert plan.equipment_id == "PUMP-A-001"
+
+
+class FakeRunnable:
+    def __init__(self, value):
+        self.value = value
+
+    def invoke(self, _messages):
+        return self.value
+
+
+class FakeRetriever:
+    def search_text(self, _question):
+        return [make_hit(ElementType.TEXT, 0.8)]
+
+    def search_images(self, _question):
+        return [make_hit(ElementType.IMAGE, 0.8)]
+
+    def search_all(self, _question):
+        return [make_hit(ElementType.TEXT, 0.8), make_hit(ElementType.IMAGE, 0.8)]
+
+
+class FakeMaintenanceClient:
+    def __init__(self):
+        self.created = 0
+
+    def get_equipment_history(self, equipment_id, user_id):
+        return {"equipment_id": equipment_id, "events": [{"summary": "Contrôle précédent"}]}
+
+    def get_open_tickets(self, equipment_id, user_id):
+        return {"equipment_id": equipment_id, "tickets": []}
+
+    def create_ticket(self, *args):
+        self.created += 1
+        return {"ticket_id": "TKT-TEST", "duplicate_prevented": False}
+
+
+def test_ticket_workflow_pauses_until_human_approval() -> None:
+    maintenance = FakeMaintenanceClient()
+    workflow = DocumentWorkflow(
+        Settings(approval_secret="secret", demo_user_id="user-test"),
+        retriever=FakeRetriever(),
+        maintenance_client=maintenance,
+    )
+    workflow.router = FakeRunnable(
+        RequestPlan(
+            route=RetrievalRoute.TEXT,
+            needs_history=True,
+            wants_ticket=True,
+            equipment_id="PUMP-A-001",
+            reason="Test",
+        )
+    )
+    workflow.generator = FakeRunnable(
+        GeneratedResponse(
+            status="answered",
+            answer="Une vérification est recommandée.",
+            citations=[],
+        )
+    )
+    workflow.ticket_generator = FakeRunnable(
+        TicketDraft(
+            equipment_id="PUMP-A-001",
+            title="Contrôle de la pompe",
+            description="Vérifier la pompe selon la procédure autorisée.",
+        )
+    )
+
+    waiting = workflow.ask(
+        "Consulte l'historique de PUMP-A-001 et prépare un ticket.",
+        thread_id="approval-test",
+    )
+    assert waiting.status == WorkflowStatus.AWAITING_APPROVAL
+    assert waiting.proposed_ticket is not None
+    assert maintenance.created == 0
+
+    completed = workflow.approve_ticket("approval-test", approved=True)
+    assert completed.status == WorkflowStatus.TICKET_CREATED
+    assert completed.created_ticket["ticket_id"] == "TKT-TEST"
+    assert maintenance.created == 1
+
+    waiting_again = workflow.ask(
+        "Consulte l'historique de PUMP-A-001 et prépare un ticket.",
+        thread_id="rejection-test",
+    )
+    assert waiting_again.status == WorkflowStatus.AWAITING_APPROVAL
+    rejected = workflow.approve_ticket("rejection-test", approved=False)
+    assert rejected.status == WorkflowStatus.TICKET_REJECTED
+    assert maintenance.created == 1

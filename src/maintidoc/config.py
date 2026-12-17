@@ -23,6 +23,8 @@ class Settings:
     qdrant_path: Path = ROOT_DIR / "data" / "qdrant"
     extracted_dir: Path = ROOT_DIR / "data" / "extracted"
     uploads_dir: Path = ROOT_DIR / "data" / "uploads"
+    maintenance_db_path: Path = ROOT_DIR / "data" / "maintenance.db"
+    maintenance_seed_path: Path = ROOT_DIR / "data" / "maintenance_seed.json"
 
     ollama_base_url: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
     embed_model: str = os.getenv("OLLAMA_EMBED_MODEL", "bge-m3:latest")
@@ -46,6 +48,10 @@ class Settings:
     image_top_k: int = int(os.getenv("IMAGE_TOP_K", "4"))
     enable_vlm_captions: bool = _as_bool(os.getenv("ENABLE_VLM_CAPTIONS"), False)
     max_images_per_document: int = int(os.getenv("MAX_IMAGES_PER_DOCUMENT", "40"))
+    approval_secret: str = os.getenv(
+        "MAINTENANCE_APPROVAL_SECRET", "maintidoc-demo-secret-change-me"
+    )
+    demo_user_id: str = os.getenv("MAINTENANCE_USER_ID", "technicien-demo-01")
 
     @property
     def default_pdf(self) -> Path:

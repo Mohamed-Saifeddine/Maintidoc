@@ -27,9 +27,11 @@ PDF importé
                       ├── spécialiste texte/tableaux
                       ├── spécialiste visuel
                       ├── spécialiste multimodal
-                      └── vérificateur de preuves
+                      ├── vérificateur de preuves
+                      ├── outils de maintenance MCP
+                      └── interruption pour approbation
                                       │
-                       réponse et sources dans Streamlit
+                   réponse, clarification ou ticket approuvé
 ```
 
 ## Prérequis
@@ -71,6 +73,7 @@ Exemples de questions :
 - `Que montre la carte de la page 16 ?`
 - `Résume les résultats obtenus pour la petite enfance.`
 - `Quelles photographies illustrent l'aide aux enfants réfugiés ?`
+- `Consulte l'historique de PUMP-A-001 et prépare un ticket pour contrôler le voyant orange.`
 
 ## Qdrant local ou Docker
 
@@ -211,12 +214,14 @@ correspond à un nœud observable :
    multimodale RRF.
 3. Le **vérificateur de preuves** contrôle qu'au moins une source exploitable atteint le seuil associé
    à la route.
-4. L'**agent de réponse** génère un objet structuré contenant le statut, la réponse, les citations,
+4. Si nécessaire, le nœud **maintenance** consulte l'historique et les tickets ouverts via MCP.
+5. L'**agent de réponse** génère un objet structuré contenant le statut, la réponse, les citations,
    les incertitudes et une éventuelle demande de précision.
-5. Si les preuves sont insuffisantes, le graphe évite la génération factuelle et passe directement au
-   nœud de **clarification**.
+6. Si un ticket est demandé, un agent prépare le brouillon puis LangGraph interrompt réellement
+   l'exécution avant l'action sensible.
+7. Le graphe ne reprend et n'appelle `create_ticket` qu'après une décision humaine explicite.
 
-Le workflow accepte trois statuts : `answered`, `needs_clarification` et `insufficient_evidence`.
+Le workflow accepte aussi les statuts `awaiting_approval`, `ticket_created` et `ticket_rejected`.
 Les citations proposées par le modèle sont filtrées : seules les références réellement récupérées
 dans Qdrant sont conservées. Le contenu du PDF est toujours traité comme une donnée, jamais comme
 une instruction. Un `thread_id` Streamlit et le checkpointer LangGraph conservent l'état de la session.
@@ -224,7 +229,30 @@ une instruction. Un `thread_id` Streamlit et le checkpointer LangGraph conserven
 `src/maintidoc/agent.py` reste un alias de compatibilité vers ce workflow afin de ne pas casser un
 ancien import.
 
-### 10. Interface Streamlit
+### 10. Serveur MCP et validation humaine
+
+`src/maintidoc/mcp_server.py` utilise le SDK MCP officiel et expose les trois outils demandés :
+
+- `get_equipment_history(equipment_id, user_id)` ;
+- `get_open_tickets(equipment_id, user_id)` ;
+- `create_ticket(equipment_id, title, description, approval_token, idempotency_key, user_id)`.
+
+Le client `src/maintidoc/mcp_client.py` lance le serveur local avec le transport standard `stdio`.
+Les données fictives sont initialisées depuis `data/maintenance_seed.json`, puis stockées dans une
+base SQLite locale non versionnée.
+
+La création est protégée à trois niveaux :
+
+1. LangGraph appelle `interrupt()` et sauvegarde le brouillon dans l'état du fil ;
+2. après clic sur **Approuver et créer**, l'application émet un jeton HMAC lié à l'utilisateur, à
+   l'équipement, au titre et à la description exacts ;
+3. le serveur MCP revalide ce jeton et applique une clé d'idempotence avant l'insertion.
+
+Modifier le contenu après approbation invalide le jeton. Un second appel strictement identique
+retourne le ticket existant. Le scénario utilise l'utilisateur fictif `technicien-demo-01` et les
+équipements `PUMP-A-001` et `CONVEYOR-B-014`.
+
+### 11. Interface Streamlit
 
 `app.py` propose trois onglets :
 
@@ -233,9 +261,10 @@ ancien import.
 - **Architecture** : résumé visuel du pipeline.
 
 La barre latérale vérifie Ollama, affiche les modèles requis et le nombre d'éléments présents dans
-Qdrant. Après une réponse, une section dépliable montre les passages, tableaux et images récupérés.
+Qdrant. Après une réponse, une section dépliable montre les passages, tableaux, images, historiques
+et tickets récupérés. Un brouillon sensible apparaît avec **Approuver et créer** et **Refuser**.
 
-### 11. Commandes sans interface
+### 12. Commandes sans interface
 
 Indexer un PDF :
 
@@ -249,7 +278,7 @@ Poser une question :
 PYTHONPATH=src uv run python -m maintidoc.cli ask "Quel est le total des dépenses ?"
 ```
 
-### 12. Tests
+### 13. Tests
 
 Les tests unitaires vérifient actuellement :
 
@@ -258,7 +287,10 @@ Les tests unitaires vérifient actuellement :
 - la fusion Reciprocal Rank Fusion ;
 - le routage de secours texte, image et multimodal ;
 - les seuils du vérificateur selon le type de recherche ;
-- le rejet des citations qui ne figurent pas parmi les sources récupérées.
+- le rejet des citations qui ne figurent pas parmi les sources récupérées ;
+- la liaison du jeton d'approbation au contenu exact ;
+- les autorisations MCP et l'idempotence ;
+- l'interruption du workflow avant création du ticket.
 
 Exécution :
 
@@ -279,7 +311,9 @@ Maintidoc/
 │   ├── source/                    PDF UNICEF fourni
 │   ├── uploads/                   PDF importés, non versionnés
 │   ├── extracted/                 images extraites, non versionnées
-│   └── qdrant/                    index local, non versionné
+│   ├── qdrant/                    index local, non versionné
+│   ├── maintenance_seed.json      historique et ticket fictifs
+│   └── maintenance.db             état MCP local, non versionné
 ├── src/maintidoc/
 │   ├── config.py                  configuration centrale
 │   ├── models.py                  schémas Pydantic
@@ -289,6 +323,10 @@ Maintidoc/
 │   ├── indexing.py                pipeline complet d'indexation
 │   ├── retrieval.py               récupération et fusion RRF
 │   ├── workflow.py                graphe LangGraph et nœuds agents
+│   ├── mcp_server.py              outils MCP de maintenance
+│   ├── mcp_client.py              client MCP stdio
+│   ├── maintenance_store.py       stockage SQLite fictif
+│   ├── approval.py                jetons HMAC et idempotence
 │   ├── agent.py                   alias de compatibilité
 │   ├── health.py                  vérification Ollama
 │   └── cli.py                     commandes terminal
@@ -311,6 +349,8 @@ Maintidoc/
 | `TEXT_TOP_K` | `5` | passages textuels récupérés |
 | `IMAGE_TOP_K` | `4` | images récupérées |
 | `ENABLE_VLM_CAPTIONS` | `false` | descriptions Qwen2.5-VL à l'indexation |
+| `MAINTENANCE_USER_ID` | `technicien-demo-01` | utilisateur fictif autorisé par MCP |
+| `MAINTENANCE_APPROVAL_SECRET` | secret de démonstration | signature des approbations ; à changer |
 
 ## Limites connues
 
@@ -322,6 +362,9 @@ Maintidoc/
   toute décision importante.
 - Le prototype local ne met pas encore en œuvre l'authentification ni les groupes d'accès du cahier
   des charges MAINTiDOC étendu.
+- Le checkpointer LangGraph est en mémoire : une approbation en attente est perdue au redémarrage de
+  Streamlit. Une persistance durable reste nécessaire pour un déploiement réel.
+- Le serveur MCP et ses historiques sont fictifs ; ils ne pilotent aucun système de maintenance réel.
 - Le premier chargement de CLIP peut prendre plusieurs minutes en raison du téléchargement du modèle.
 
 ## Source du PDF de démonstration
