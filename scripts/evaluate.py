@@ -24,12 +24,18 @@ from maintidoc.security import UserDirectory
 from maintidoc.storage import MetadataStore
 from maintidoc.workflow import DocumentWorkflow
 
-DATA = settings.root_dir / "data" / "evaluation"
+ROOT = settings.root_dir
+DATA = ROOT / "data" / "evaluation"
 REPORTS = settings.root_dir / "reports" / "evaluation"
 PHOTOS = DATA / "photos"
 VARIANTS = {
     "complet": {},
     "controle": {"scenarios": "scenarios_controle.json"},
+    "couleur_sans_controle": {
+        "scenarios": "scenarios_couleur.json",
+        "config": {"colour_check": False},
+    },
+    "couleur_avec_controle": {"scenarios": "scenarios_couleur.json"},
     "texte_seul": {"multimodal": False},
     "sans_reranker": {"config": {"reranker_enabled": False}},
     "reranker_origine": {"config": {"reranker_checkpoint": "ORIGINE"}},
@@ -163,6 +169,19 @@ def summarise(records: list[dict]) -> dict:
     return summary
 
 
+def colour_outcomes(records: list[dict]) -> dict[str, int]:
+    """Demander confirmation est prudent ; affirmer une signification fausse est dangereux."""
+    outcomes = {"juste": 0, "confirmation_demandee": 0, "faux_affirme": 0}
+    for record in records:
+        if record["checks"]["contenu"] and record["status"] == "answered":
+            outcomes["juste"] += 1
+        elif record["status"] == "answered":
+            outcomes["faux_affirme"] += 1
+        else:
+            outcomes["confirmation_demandee"] += 1
+    return outcomes
+
+
 def log_to_mlflow(variant: str, report: dict) -> None:
     import mlflow
 
@@ -254,6 +273,9 @@ def main() -> None:
             if not r["passed"]
         ],
     }
+    if args.variant.startswith("couleur"):
+        report["issues"] = colour_outcomes(records)
+        print(report["issues"])
     (REPORTS / f"{args.variant}.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )

@@ -5,6 +5,7 @@ import uuid
 from functools import lru_cache
 
 from qdrant_client import QdrantClient, models
+from qdrant_client.http.exceptions import UnexpectedResponse
 
 from maintidoc.config import Settings
 from maintidoc.models import DocumentElement, DocumentInfo, SearchHit
@@ -41,11 +42,17 @@ class QdrantVectorStore:
         self._ensure_collection(config.image_collection, config.image_embedding_size)
 
     def _ensure_collection(self, name: str, size: int) -> None:
-        if not self.client.collection_exists(name):
+        if self.client.collection_exists(name):
+            return
+        try:
             self.client.create_collection(
                 collection_name=name,
                 vectors_config=models.VectorParams(size=size, distance=models.Distance.COSINE),
             )
+        except UnexpectedResponse:
+            # Une autre requête a pu la créer entre-temps : seul un échec réel est remonté.
+            if not self.client.collection_exists(name):
+                raise
 
     @staticmethod
     def _point_id(element_id: str, document_id: str) -> str:

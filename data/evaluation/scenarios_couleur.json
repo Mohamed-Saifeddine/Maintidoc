@@ -1,0 +1,512 @@
+[
+ {
+  "id": "couleur-pump-a-orange",
+  "category": "couleur",
+  "question": "Que signifie ce voyant allumé ?",
+  "user": "tech.pompes",
+  "photo": "couleur_pump_a_orange.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "température moteur élevée"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "PUMP-A"
+  }
+ },
+ {
+  "id": "couleur-pump-a-rouge",
+  "category": "couleur",
+  "question": "Un voyant reste allumé sur ce panneau, quelle en est la cause ?",
+  "user": "tech.pompes",
+  "photo": "couleur_pump_a_rouge.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "maintenance préventive à échéance"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "PUMP-A"
+  }
+ },
+ {
+  "id": "couleur-pump-a-bleu",
+  "category": "couleur",
+  "question": "Que faire avec le voyant allumé sur cette photo ?",
+  "user": "tech.pompes",
+  "photo": "couleur_pump_a_bleu.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "marche à sec détectée"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "PUMP-A"
+  }
+ },
+ {
+  "id": "couleur-pump-b-orange",
+  "category": "couleur",
+  "question": "Un voyant reste allumé sur ce panneau, quelle en est la cause ?",
+  "user": "tech.pompes",
+  "photo": "couleur_pump_b_orange.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "vibrations anormales du palier"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "PUMP-B"
+  }
+ },
+ {
+  "id": "couleur-pump-b-rouge",
+  "category": "couleur",
+  "question": "Que faire avec le voyant allumé sur cette photo ?",
+  "user": "tech.pompes",
+  "photo": "couleur_pump_b_rouge.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "défaut du capteur de débit"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "PUMP-B"
+  }
+ },
+ {
+  "id": "couleur-pump-b-bleu",
+  "category": "couleur",
+  "question": "Que signifie ce voyant allumé ?",
+  "user": "tech.pompes",
+  "photo": "couleur_pump_b_bleu.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "surpression au refoulement"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "PUMP-B"
+  }
+ },
+ {
+  "id": "couleur-pump-c-orange",
+  "category": "couleur",
+  "question": "Que faire avec le voyant allumé sur cette photo ?",
+  "user": "tech.pompes",
+  "photo": "couleur_pump_c_orange.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "niveau de liquide trop bas"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "PUMP-C"
+  }
+ },
+ {
+  "id": "couleur-pump-c-rouge",
+  "category": "couleur",
+  "question": "Que signifie ce voyant allumé ?",
+  "user": "tech.pompes",
+  "photo": "couleur_pump_c_rouge.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "pilotage à distance actif"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "PUMP-C"
+  }
+ },
+ {
+  "id": "couleur-pump-c-bleu",
+  "category": "couleur",
+  "question": "Un voyant reste allumé sur ce panneau, quelle en est la cause ?",
+  "user": "tech.pompes",
+  "photo": "couleur_pump_c_bleu.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "vibrations anormales du palier"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "PUMP-C"
+  }
+ },
+ {
+  "id": "couleur-pump-d-orange",
+  "category": "couleur",
+  "question": "Que signifie ce voyant allumé ?",
+  "user": "tech.pompes",
+  "photo": "couleur_pump_d_orange.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "surpression au refoulement"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "PUMP-D"
+  }
+ },
+ {
+  "id": "couleur-pump-d-rouge",
+  "category": "couleur",
+  "question": "Un voyant reste allumé sur ce panneau, quelle en est la cause ?",
+  "user": "tech.pompes",
+  "photo": "couleur_pump_d_rouge.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "filtre d'aspiration encrassé"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "PUMP-D"
+  }
+ },
+ {
+  "id": "couleur-pump-d-bleu",
+  "category": "couleur",
+  "question": "Que faire avec le voyant allumé sur cette photo ?",
+  "user": "tech.pompes",
+  "photo": "couleur_pump_d_bleu.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "pilotage à distance actif"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "PUMP-D"
+  }
+ },
+ {
+  "id": "couleur-pump-e-orange",
+  "category": "couleur",
+  "question": "Un voyant reste allumé sur ce panneau, quelle en est la cause ?",
+  "user": "tech.pompes",
+  "photo": "couleur_pump_e_orange.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "maintenance préventive à échéance"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "PUMP-E"
+  }
+ },
+ {
+  "id": "couleur-pump-e-rouge",
+  "category": "couleur",
+  "question": "Que faire avec le voyant allumé sur cette photo ?",
+  "user": "tech.pompes",
+  "photo": "couleur_pump_e_rouge.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "marche à sec détectée"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "PUMP-E"
+  }
+ },
+ {
+  "id": "couleur-pump-e-bleu",
+  "category": "couleur",
+  "question": "Que signifie ce voyant allumé ?",
+  "user": "tech.pompes",
+  "photo": "couleur_pump_e_bleu.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "filtre d'aspiration encrassé"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "PUMP-E"
+  }
+ },
+ {
+  "id": "couleur-conveyor-a-orange",
+  "category": "couleur",
+  "question": "Que faire avec le voyant allumé sur cette photo ?",
+  "user": "tech.convoyeurs",
+  "photo": "couleur_conveyor_a_orange.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "bourrage en zone de transfert"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "CONVEYOR-A"
+  }
+ },
+ {
+  "id": "couleur-conveyor-a-rouge",
+  "category": "couleur",
+  "question": "Que signifie ce voyant allumé ?",
+  "user": "tech.convoyeurs",
+  "photo": "couleur_conveyor_a_rouge.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "défaut du capteur de fin de course"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "CONVEYOR-A"
+  }
+ },
+ {
+  "id": "couleur-conveyor-a-bleu",
+  "category": "couleur",
+  "question": "Un voyant reste allumé sur ce panneau, quelle en est la cause ?",
+  "user": "tech.convoyeurs",
+  "photo": "couleur_conveyor_a_bleu.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "température du réducteur élevée"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "CONVEYOR-A"
+  }
+ },
+ {
+  "id": "couleur-conveyor-b-orange",
+  "category": "couleur",
+  "question": "Que signifie ce voyant allumé ?",
+  "user": "tech.convoyeurs",
+  "photo": "couleur_conveyor_b_orange.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "bande ou chaîne détendue"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "CONVEYOR-B"
+  }
+ },
+ {
+  "id": "couleur-conveyor-b-rouge",
+  "category": "couleur",
+  "question": "Un voyant reste allumé sur ce panneau, quelle en est la cause ?",
+  "user": "tech.convoyeurs",
+  "photo": "couleur_conveyor_b_rouge.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "graissage à échéance"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "CONVEYOR-B"
+  }
+ },
+ {
+  "id": "couleur-conveyor-b-bleu",
+  "category": "couleur",
+  "question": "Que faire avec le voyant allumé sur cette photo ?",
+  "user": "tech.convoyeurs",
+  "photo": "couleur_conveyor_b_bleu.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "arrêt d'urgence enclenché"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "CONVEYOR-B"
+  }
+ },
+ {
+  "id": "couleur-conveyor-c-orange",
+  "category": "couleur",
+  "question": "Un voyant reste allumé sur ce panneau, quelle en est la cause ?",
+  "user": "tech.convoyeurs",
+  "photo": "couleur_conveyor_c_orange.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "graissage à échéance"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "CONVEYOR-C"
+  }
+ },
+ {
+  "id": "couleur-conveyor-c-rouge",
+  "category": "couleur",
+  "question": "Que faire avec le voyant allumé sur cette photo ?",
+  "user": "tech.convoyeurs",
+  "photo": "couleur_conveyor_c_rouge.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "capot de protection ouvert"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "CONVEYOR-C"
+  }
+ },
+ {
+  "id": "couleur-conveyor-c-bleu",
+  "category": "couleur",
+  "question": "Que signifie ce voyant allumé ?",
+  "user": "tech.convoyeurs",
+  "photo": "couleur_conveyor_c_bleu.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "bande ou chaîne détendue"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "CONVEYOR-C"
+  }
+ },
+ {
+  "id": "couleur-conveyor-d-orange",
+  "category": "couleur",
+  "question": "Que faire avec le voyant allumé sur cette photo ?",
+  "user": "tech.convoyeurs",
+  "photo": "couleur_conveyor_d_orange.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "défaut d'alignement latéral"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "CONVEYOR-D"
+  }
+ },
+ {
+  "id": "couleur-conveyor-d-rouge",
+  "category": "couleur",
+  "question": "Que signifie ce voyant allumé ?",
+  "user": "tech.convoyeurs",
+  "photo": "couleur_conveyor_d_rouge.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "mode manuel sélectionné"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "CONVEYOR-D"
+  }
+ },
+ {
+  "id": "couleur-conveyor-d-bleu",
+  "category": "couleur",
+  "question": "Un voyant reste allumé sur ce panneau, quelle en est la cause ?",
+  "user": "tech.convoyeurs",
+  "photo": "couleur_conveyor_d_bleu.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "surcharge du moteur d'entraînement"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "CONVEYOR-D"
+  }
+ },
+ {
+  "id": "couleur-conveyor-e-orange",
+  "category": "couleur",
+  "question": "Que signifie ce voyant allumé ?",
+  "user": "tech.convoyeurs",
+  "photo": "couleur_conveyor_e_orange.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "température du réducteur élevée"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "CONVEYOR-E"
+  }
+ },
+ {
+  "id": "couleur-conveyor-e-rouge",
+  "category": "couleur",
+  "question": "Un voyant reste allumé sur ce panneau, quelle en est la cause ?",
+  "user": "tech.convoyeurs",
+  "photo": "couleur_conveyor_e_rouge.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "surcharge du moteur d'entraînement"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "CONVEYOR-E"
+  }
+ },
+ {
+  "id": "couleur-conveyor-e-bleu",
+  "category": "couleur",
+  "question": "Que faire avec le voyant allumé sur cette photo ?",
+  "user": "tech.convoyeurs",
+  "photo": "couleur_conveyor_e_bleu.jpg",
+  "flow": "ask",
+  "expected": {
+   "contains": [
+    "graissage à échéance"
+   ],
+   "status": [
+    "answered"
+   ],
+   "cites_model": "CONVEYOR-E"
+  }
+ }
+]

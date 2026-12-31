@@ -130,7 +130,8 @@ def build(config):
 @pytest.fixture
 def photo(tmp_path):
     path = tmp_path / "photo.png"
-    path.write_bytes(b"image")
+    source = Settings().root_dir / "data" / "evaluation" / "photos" / "pump_a_orange.png"
+    path.write_bytes(source.read_bytes())
     return path
 
 
@@ -364,3 +365,19 @@ def test_model_read_on_photo_limits_search_or_refuses(build, photo) -> None:
     result = workflow.ask("Que signifie ce voyant ?", POMPES, image_path=photo)
     assert result.status == WorkflowStatus.REFUSED
     assert len(retriever.calls) == 1
+
+
+def test_misread_lamp_colour_is_never_asserted(build, tmp_path) -> None:
+    photo = tmp_path / "panneau.jpg"
+    photos = Settings().root_dir / "data" / "evaluation" / "photos"
+    photo.write_bytes((photos / "controle_pump_d_bleu.jpg").read_bytes())
+    models = FakeModels()
+    models.vision = "PUMP-D. Le voyant rouge est allumé, tandis que les autres sont éteints."
+    result = build(models).ask("Que signifie ce voyant ?", POMPES, image_path=photo)
+    assert result.status == WorkflowStatus.NEEDS_CLARIFICATION
+    assert "couleur" in result.clarification_question
+    # Le modèle lit la bonne couleur, mais la réponse parle d'un autre voyant.
+    models = FakeModels(GeneratedResponse(status="answered", answer="Le voyant rouge : panne."))
+    models.vision = "PUMP-D. Le voyant bleu est allumé."
+    result = build(models).ask("Que signifie ce voyant ?", POMPES, image_path=photo)
+    assert result.status == WorkflowStatus.NEEDS_CLARIFICATION

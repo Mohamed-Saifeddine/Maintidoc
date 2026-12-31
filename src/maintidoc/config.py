@@ -99,6 +99,7 @@ class Settings:
     max_image_bytes: int = int(os.getenv("MAX_IMAGE_BYTES", str(10 * 1024 * 1024)))
     max_image_pixels: int = int(os.getenv("MAX_IMAGE_PIXELS", "20000000"))
     user_requests_per_hour: int = int(os.getenv("USER_REQUESTS_PER_HOUR", "60"))
+    colour_check: bool = _as_bool(os.getenv("COLOUR_CHECK"), True)
     photo_retention_days: int = int(os.getenv("PHOTO_RETENTION_DAYS", "7"))
     log_retention_days: int = int(os.getenv("LOG_RETENTION_DAYS", "90"))
     session_minutes: int = int(os.getenv("SESSION_MINUTES", "60"))

@@ -13,6 +13,7 @@ from langgraph.types import Command, interrupt
 
 from maintidoc.approval import issue_approval_token, ticket_idempotency_key
 from maintidoc.config import Settings
+from maintidoc.lamp import check_colour, named_colours
 from maintidoc.llm import CURRENT_BUDGET, Budget, BudgetExceeded, ModelGateway
 from maintidoc.mcp_client import MaintenanceMCPClient, MCPAccessDenied, MCPToolError
 from maintidoc.models import (
@@ -70,6 +71,8 @@ class WorkflowState(TypedDict, total=False):
     mcp_call_count: int
     user_image_path: str | None
     visual_observation: str | None
+    lamp_colour: str | None
+    colour_problem: str | None
 
 
 def fallback_route(question: str) -> RetrievalRoute:
@@ -327,11 +330,12 @@ class DocumentWorkflow:
 
     def _analyze_user_image(self, state: WorkflowState) -> dict:
         prompt = self.prompts["visual_analysis"]
+        content = Path(state["user_image_path"]).read_bytes()
         try:
             observation = self.models.describe(
                 prompt.system,
                 prompt.user.format(question=state["question"]),
-                Path(state["user_image_path"]).read_bytes(),
+                content,
             )
         except Exception as exc:
             return {
@@ -341,7 +345,16 @@ class DocumentWorkflow:
             }
         observation, suspicious = neutralise_instructions(observation)
         notices = [INJECTION_NOTICE.format(place="la photo jointe")] if suspicious else []
+        colour, problem = (
+            check_colour(state["question"], observation, content)
+            if self.config.colour_check
+            else (None, None)
+        )
+        if colour and not problem:
+            observation += f"\nContrôle de couleur : le voyant allumé est {colour}."
         return {
+            "lamp_colour": colour,
+            "colour_problem": problem,
             "visual_observation": observation,
             "security_notices": merge_unique(state.get("security_notices", []), notices),
             "tools_used": state.get("tools_used", []) + ["analyser_photo"],
@@ -383,7 +396,7 @@ class DocumentWorkflow:
         }
 
     def _route_after_research(self, state: WorkflowState) -> str:
-        if state.get("access_denied"):
+        if state.get("access_denied") or state.get("colour_problem"):
             return "clarify"
         if state.get("needs_history") or state.get("wants_ticket"):
             return "maintenance" if state.get("equipment_id") else "clarify"
@@ -492,6 +505,12 @@ class DocumentWorkflow:
             }
 
         answer = re.sub(r"\s*[\[(](?:S\d+(?:\s*(?:,|et)\s*)?)+[\])]", "", generated.answer).strip()
+        colour = state.get("lamp_colour")
+        if colour and (named := named_colours(answer)) and colour not in named:
+            problem = (
+                f"La réponse préparée ne parlait pas du voyant {colour} contrôlé sur la photo."
+            )
+            return self._clarify({**state, "colour_problem": problem})
         cited = cited_sources([*generated.citations, generated.answer], sources)
         uncertainties = merge_unique(state.get("uncertainties", []), generated.uncertainties)
         if invented := unsupported_numbers(answer, user_prompt):
@@ -592,6 +611,15 @@ class DocumentWorkflow:
             status = WorkflowStatus.REFUSED
             answer = "Vous n'avez pas accès à cet équipement."
             question = None
+        elif state.get("colour_problem"):
+            reason = state["colour_problem"]
+            answer = (
+                "Je ne donne pas la signification du voyant, car sa couleur n'est pas confirmée."
+            )
+            question = (
+                "Quelle est la couleur du voyant allumé et le modèle de l'équipement ? "
+                "Exemple : « voyant bleu fixe de PUMP-A »."
+            )
         elif state.get("equipment_unknown"):
             question = (
                 f"L'équipement {state.get('equipment_id')} n'existe pas dans le service de "
@@ -784,6 +812,8 @@ class DocumentWorkflow:
             "mcp_call_count": 0,
             "user_image_path": str(image_path.resolve()) if image_path else None,
             "visual_observation": None,
+            "lamp_colour": None,
+            "colour_problem": None,
         }
         return self._run(initial_state, user, thread_id or str(uuid4()))
 
