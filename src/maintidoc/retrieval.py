@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from maintidoc.config import Settings
@@ -7,6 +8,20 @@ from maintidoc.embeddings import ClipEncoder, OllamaTextEmbedder
 from maintidoc.models import SearchHit
 from maintidoc.reranker import get_reranker
 from maintidoc.vector_store import QdrantVectorStore
+
+PAGE_REFERENCE = re.compile(
+    r"\b(?:pages?|p\.)\s*(\d{1,4}(?:\s*(?:,|et|à|-|–)\s*\d{1,4})*)", re.IGNORECASE
+)
+
+
+def pages_from_question(question: str) -> list[int]:
+    """Pages nommées dans la question : « page 16 », « pages 3 et 5 », « pages 3 à 5 »."""
+    pages: set[int] = set()
+    for reference in PAGE_REFERENCE.findall(question):
+        for start, end in re.findall(r"(\d+)(?:\s*(?:à|-|–)\s*(\d+))?", reference):
+            first, last = int(start), int(end or start)
+            pages.update(range(first, last + 1) if first <= last <= first + 50 else (first, last))
+    return sorted(pages)
 
 
 def reciprocal_rank_fusion(result_sets: list[list[SearchHit]], k: int = 60) -> list[SearchHit]:
@@ -33,7 +48,9 @@ class MultimodalRetriever:
         vector = self.text_embedder.embed_query(query)
         limit = limit or self.config.text_top_k
         candidates = self.store.search_text(
-            vector, max(limit, 12) if self.config.reranker_enabled else limit
+            vector,
+            max(limit, 12) if self.config.reranker_enabled else limit,
+            pages_from_question(query),
         )
         if not self.config.reranker_enabled or len(candidates) < 2:
             return candidates
@@ -47,7 +64,9 @@ class MultimodalRetriever:
 
     def search_images(self, query: str, limit: int | None = None) -> list[SearchHit]:
         vector = self.clip.embed_text(query)
-        return self.store.search_images(vector, limit or self.config.image_top_k)
+        return self.store.search_images(
+            vector, limit or self.config.image_top_k, pages_from_question(query)
+        )
 
     def search_all(self, query: str, limit: int = 8) -> list[SearchHit]:
         return reciprocal_rank_fusion([self.search_text(query), self.search_images(query)])[:limit]

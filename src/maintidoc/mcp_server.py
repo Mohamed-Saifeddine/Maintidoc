@@ -34,6 +34,7 @@ def create_maintenance_server(
         normalized_id = equipment_id.strip().upper()
         return {
             "equipment_id": normalized_id,
+            "known": database.equipment_exists(normalized_id),
             "events": database.get_equipment_history(normalized_id),
         }
 
@@ -44,6 +45,7 @@ def create_maintenance_server(
         normalized_id = equipment_id.strip().upper()
         return {
             "equipment_id": normalized_id,
+            "known": database.equipment_exists(normalized_id),
             "tickets": database.get_open_tickets(normalized_id),
         }
 
@@ -58,6 +60,8 @@ def create_maintenance_server(
     ) -> dict:
         """Crée un ticket après contrôle de l'approbation humaine et de l'idempotence."""
         require_user(user_id)
+        if not database.equipment_exists(equipment_id):
+            raise ValueError(f"Équipement inconnu : {equipment_id}. Aucun ticket créé.")
         valid, reason = validate_approval_token(
             approval_token,
             config.approval_secret,

@@ -10,5 +10,6 @@ data/qdrant/
 data/extracted/
 data/uploads/
 data/maintenance.db*
+data/.approval_secret
 artifacts/
 

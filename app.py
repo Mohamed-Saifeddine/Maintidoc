@@ -205,8 +205,10 @@ with chat_tab:
                 status_col.caption(f"Statut : `{result.status.value}`")
                 if result.route:
                     route_col.caption(f"Route : `{result.route.value}`")
+                if result.user_image_path and not result.visual_observation:
+                    st.warning("La photo jointe n'a pas pu être analysée : réponse sans elle.")
                 if result.uncertainties:
-                    with st.expander("Incertitudes signalées"):
+                    with st.expander("Incertitudes signalées", expanded=True):
                         for uncertainty in result.uncertainties:
                             st.write(f"- {uncertainty}")
                 if result.clarification_question:

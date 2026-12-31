@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+import secrets
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -9,11 +10,34 @@ from dotenv import load_dotenv
 ROOT_DIR = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT_DIR / ".env")
 
+# Ancienne valeur publiée dans le dépôt : elle ne protège rien et est donc ignorée.
+LEGACY_DEMO_SECRET = "maintidoc-demo-secret-change-me"
+
 
 def _as_bool(value: str | None, default: bool = False) -> bool:
     if value is None:
         return default
     return value.strip().lower() in {"1", "true", "yes", "on"}
+
+
+def load_approval_secret(secret_path: Path = ROOT_DIR / "data" / ".approval_secret") -> str:
+    """Lit le secret d'approbation, ou en génère un propre à cette machine, hors de Git."""
+    configured = os.getenv("MAINTENANCE_APPROVAL_SECRET", "").strip()
+    if configured and configured != LEGACY_DEMO_SECRET:
+        return configured
+    if not secret_path.exists():
+        secret_path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            descriptor = os.open(secret_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        except FileExistsError:
+            pass
+        else:
+            with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
+                stream.write(secrets.token_urlsafe(48))
+    secret = secret_path.read_text(encoding="utf-8").strip()
+    if not secret:
+        raise RuntimeError(f"Secret d'approbation vide : supprimez {secret_path} et relancez.")
+    return secret
 
 
 @dataclass(frozen=True)
@@ -50,9 +74,8 @@ class Settings:
     reranker_checkpoint: str = os.getenv("RERANKER_CHECKPOINT", "")
     enable_vlm_captions: bool = _as_bool(os.getenv("ENABLE_VLM_CAPTIONS"), False)
     max_images_per_document: int = int(os.getenv("MAX_IMAGES_PER_DOCUMENT", "40"))
-    approval_secret: str = os.getenv(
-        "MAINTENANCE_APPROVAL_SECRET", "maintidoc-demo-secret-change-me"
-    )
+    max_vector_figures_per_document: int = int(os.getenv("MAX_VECTOR_FIGURES_PER_DOCUMENT", "20"))
+    approval_secret: str = field(default_factory=load_approval_secret, repr=False)
     demo_user_id: str = os.getenv("MAINTENANCE_USER_ID", "technicien-demo-01")
 
     @property

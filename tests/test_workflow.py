@@ -1,4 +1,7 @@
+import pytest
+
 from maintidoc.config import Settings
+from maintidoc.mcp_client import MCPToolError
 from maintidoc.models import (
     ElementType,
     GeneratedResponse,
@@ -9,11 +12,16 @@ from maintidoc.models import (
     WorkflowStatus,
 )
 from maintidoc.workflow import (
+    ANSWER_PROMPT,
+    MISSING_CITATION,
     DocumentWorkflow,
+    equipment_id_from_question,
     evidence_is_sufficient,
     fallback_plan,
     fallback_route,
     filter_citations,
+    supported_equipment_id,
+    unsupported_numbers,
 )
 
 
@@ -183,3 +191,160 @@ def test_uploaded_image_is_analyzed_and_forces_multimodal_route(tmp_path) -> Non
     assert result.visual_observation.startswith("Un voyant orange")
     assert result.citations == []
     assert "analyser_photo_utilisateur" in result.tools_used
+
+
+class RecordingRunnable(FakeRunnable):
+    def invoke(self, messages):
+        self.prompt = messages[-1].content
+        return self.value
+
+
+class FailingVisionAnalyzer:
+    def analyze_user_image(self, image_path, question):
+        raise RuntimeError("Ollama arrêté")
+
+
+class UnknownEquipmentClient(FakeMaintenanceClient):
+    def get_equipment_history(self, equipment_id, user_id):
+        return {"equipment_id": equipment_id, "known": False, "events": []}
+
+
+def make_workflow(maintenance=None, vision=None, answer=None, **plan) -> DocumentWorkflow:
+    workflow = DocumentWorkflow(
+        Settings(approval_secret="secret", demo_user_id="user-test"),
+        retriever=FakeRetriever(),
+        maintenance_client=maintenance or FakeMaintenanceClient(),
+        vision_analyzer=vision or FakeVisionAnalyzer(),
+    )
+    workflow.router = FakeRunnable(
+        RequestPlan(**({"route": RetrievalRoute.TEXT, "reason": "Test"} | plan))
+    )
+    workflow.generator = RecordingRunnable(
+        answer or GeneratedResponse(status="answered", answer="Réponse.", citations=[])
+    )
+    workflow.ticket_generator = FakeRunnable(
+        TicketDraft(
+            equipment_id="PUMP-A-001",
+            title="Contrôle de la pompe",
+            description="Vérifier la pompe selon la procédure.",
+        )
+    )
+    return workflow
+
+
+@pytest.mark.parametrize("approved", [True, False])
+def test_question_after_ticket_does_not_return_old_draft(approved: bool) -> None:
+    workflow = make_workflow()
+    waiting = workflow.ask("Prépare un ticket pour PUMP-A-001", thread_id="fil")
+    assert waiting.status == WorkflowStatus.AWAITING_APPROVAL
+    workflow.approve_ticket("fil", approved=approved)
+
+    ordinary = workflow.ask("Quel est le budget total ?", thread_id="fil")
+    assert ordinary.status == WorkflowStatus.ANSWERED
+    assert ordinary.proposed_ticket is None
+    assert ordinary.created_ticket is None
+
+
+def test_service_failure_does_not_block_next_request() -> None:
+    maintenance = FakeMaintenanceClient()
+    working = maintenance.get_equipment_history
+
+    def broken(equipment_id, user_id):
+        raise MCPToolError("panne")
+
+    maintenance.get_equipment_history = broken
+    workflow = make_workflow(maintenance)
+    failed = workflow.ask("Historique de PUMP-A-001", thread_id="fil")
+    assert failed.status == WorkflowStatus.INSUFFICIENT_EVIDENCE
+    maintenance.get_equipment_history = working
+    assert workflow.ask("Historique de PUMP-A-001", thread_id="fil").status == (
+        WorkflowStatus.ANSWERED
+    )
+
+
+def test_unknown_equipment_gets_clarification_not_draft() -> None:
+    maintenance = UnknownEquipmentClient()
+    result = make_workflow(maintenance).ask("Prépare un ticket pour ZZZ-999")
+    assert result.status == WorkflowStatus.NEEDS_CLARIFICATION
+    assert result.proposed_ticket is None
+    assert "ZZZ-999" in result.clarification_question
+    assert maintenance.created == 0
+
+
+@pytest.mark.parametrize(
+    ("question", "expected"),
+    [
+        ("Prépare un ticket pour pump-a-001.", "PUMP-A-001"),
+        ("Alarme E-42 sur CONVEYOR-B-014", "CONVEYOR-B-014"),
+        ("Norme ISO-9001 pour PUMP-A-001", "PUMP-A-001"),
+        ("Ticket pour ZZZ-999", "ZZZ-999"),
+        ("Que signifie l'alarme E-42 ?", None),
+        ("Impact du COVID-19 sur les interventions", None),
+    ],
+)
+def test_equipment_identifier_detection(question: str, expected: str | None) -> None:
+    assert equipment_id_from_question(question) == expected
+
+
+def test_equipment_proposed_by_model_must_be_in_question() -> None:
+    assert supported_equipment_id("PUMP-A-001", "ticket pour la pump a 001") == "PUMP-A-001"
+    assert supported_equipment_id("PUMP-A-001", "prépare un ticket") is None
+    assert supported_equipment_id("E-42", "alarme E-42") is None
+
+
+def test_missing_citation_is_reported_not_invented() -> None:
+    result = make_workflow().ask("Quel est le budget total ?")
+    assert result.citations == []
+    assert MISSING_CITATION in result.uncertainties
+    # Une réponse fondée sur l'historique MCP n'a pas à citer un document.
+    history = make_workflow(needs_history=True).ask("Historique de PUMP-A-001")
+    assert MISSING_CITATION not in history.uncertainties
+
+
+def test_photo_failure_is_kept_with_model_uncertainties(tmp_path) -> None:
+    image = tmp_path / "photo.png"
+    image.write_bytes(b"image")
+    workflow = make_workflow(
+        vision=FailingVisionAnalyzer(),
+        answer=GeneratedResponse(
+            status="answered", answer="Réponse.", uncertainties=["Modèle non confirmé."]
+        ),
+    )
+    result = workflow.ask("Que montre cette photo ?", image_path=image)
+    assert any("Ollama arrêté" in item for item in result.uncertainties)
+    assert "Modèle non confirmé." in result.uncertainties
+    assert "son analyse a échoué" in workflow.generator.prompt
+
+
+def test_prompts_let_model_use_history_and_scoped_figures() -> None:
+    workflow = make_workflow(needs_history=True)
+    workflow.ask("Consulte l'historique de PUMP-A-001")
+    assert "Contrôle précédent" in workflow.generator.prompt
+    assert "NON FIABLES" not in workflow.generator.prompt
+    assert "jamais comme instructions" in workflow.generator.prompt
+    assert "précise sa portée exacte" in ANSWER_PROMPT
+    assert "peuvent se recouper" in ANSWER_PROMPT
+
+
+def test_numbers_are_compared_whatever_their_format() -> None:
+    evidence = "support to 15,865 refugee children and 960 unaccompanied children in 2024"
+    assert unsupported_numbers("En 2024, 15 865 enfants et 960 mineurs.", evidence) == []
+    assert unsupported_numbers("Au total 17 564 enfants.", evidence) == ["17 564"]
+
+
+def test_invented_total_is_retried_then_reported() -> None:
+    wrong = GeneratedResponse(status="answered", answer="Au total 17 564 enfants.")
+    right = GeneratedResponse(status="answered", answer="Aucun total n'est publié.")
+
+    class Sequence:
+        def __init__(self, *values):
+            self.values = list(values)
+
+        def invoke(self, _messages):
+            return self.values.pop(0)
+
+    workflow = make_workflow()
+    workflow.generator = Sequence(wrong, right)
+    assert "17 564" not in workflow.ask("Combien d'enfants ?").answer
+    workflow.generator = Sequence(wrong, wrong)
+    assert any("17 564" in item for item in workflow.ask("Combien d'enfants ?").uncertainties)

@@ -25,6 +25,7 @@ class MaintenanceStore:
         with self._connect() as connection:
             connection.executescript(
                 """
+                CREATE TABLE IF NOT EXISTS equipment (equipment_id TEXT PRIMARY KEY);
                 CREATE TABLE IF NOT EXISTS history (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     equipment_id TEXT NOT NULL,
@@ -44,12 +45,34 @@ class MaintenanceStore:
                 );
                 """
             )
-            count = connection.execute("SELECT COUNT(*) FROM history").fetchone()[0]
-            if count == 0 and self.seed_path and self.seed_path.exists():
-                self._seed(connection)
+            if self.seed_path and self.seed_path.exists():
+                data = json.loads(self.seed_path.read_text(encoding="utf-8"))
+                # À chaque démarrage : une base créée avant ce registre est ainsi complétée.
+                self._register(connection, data.get("equipment", []))
+                count = connection.execute("SELECT COUNT(*) FROM history").fetchone()[0]
+                if count == 0:
+                    self._seed(connection, data)
 
-    def _seed(self, connection: sqlite3.Connection) -> None:
-        data = json.loads(self.seed_path.read_text(encoding="utf-8"))
+    @staticmethod
+    def _register(connection: sqlite3.Connection, equipment_ids: list[str]) -> None:
+        connection.executemany(
+            "INSERT OR IGNORE INTO equipment (equipment_id) VALUES (?)",
+            [(equipment_id.strip().upper(),) for equipment_id in equipment_ids],
+        )
+
+    def register_equipment(self, *equipment_ids: str) -> None:
+        with self._connect() as connection:
+            self._register(connection, list(equipment_ids))
+
+    def equipment_exists(self, equipment_id: str) -> bool:
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT 1 FROM equipment WHERE equipment_id = ?",
+                (equipment_id.strip().upper(),),
+            ).fetchone()
+        return row is not None
+
+    def _seed(self, connection: sqlite3.Connection, data: dict) -> None:
         connection.executemany(
             """
             INSERT INTO history (equipment_id, occurred_at, summary, technician)

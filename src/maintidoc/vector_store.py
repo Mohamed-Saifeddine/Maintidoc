@@ -3,6 +3,7 @@ from __future__ import annotations
 import atexit
 import uuid
 from functools import lru_cache
+from pathlib import Path
 
 from qdrant_client import QdrantClient, models
 
@@ -10,6 +11,25 @@ from maintidoc.config import Settings
 from maintidoc.models import DocumentElement, ElementType, SearchHit
 
 _OPEN_CLIENTS: list[QdrantClient] = []
+
+
+def portable_path(path: Path, data_dir: Path) -> str:
+    """Chemin à stocker : relatif à data/ pour que l'index survive à un déplacement du projet."""
+    resolved, root = path.resolve(), data_dir.resolve()
+    return resolved.relative_to(root).as_posix() if resolved.is_relative_to(root) else str(resolved)
+
+
+def resolve_stored_path(stored: str | None, data_dir: Path) -> str | None:
+    """Retrouve le fichier d'un chemin stocké, y compris les anciens chemins absolus."""
+    if not stored:
+        return None
+    path, root = Path(stored), data_dir.resolve()
+    if path.is_absolute():
+        if path.exists() or "extracted" not in path.parts:
+            return str(path)
+        path = Path(*path.parts[path.parts.index("extracted") :])
+    resolved = (root / path).resolve()
+    return str(resolved) if resolved.is_relative_to(root) else None
 
 
 @atexit.register
@@ -95,7 +115,11 @@ class QdrantVectorStore:
                 "element_id": element.element_id,
                 "element_type": element.element_type.value,
                 "content": element.content,
-                "image_path": str(element.image_path) if element.image_path else None,
+                "image_path": (
+                    portable_path(element.image_path, self.config.data_dir)
+                    if element.image_path
+                    else None
+                ),
             }
             points.append(
                 models.PointStruct(
@@ -106,16 +130,30 @@ class QdrantVectorStore:
             )
         self.client.upsert(collection_name=collection, points=points, wait=True)
 
-    def search_text(self, vector: list[float], limit: int) -> list[SearchHit]:
-        return self._search(self.config.text_collection, vector, limit)
+    def search_text(
+        self, vector: list[float], limit: int, pages: list[int] | None = None
+    ) -> list[SearchHit]:
+        return self._search(self.config.text_collection, vector, limit, pages)
 
-    def search_images(self, vector: list[float], limit: int) -> list[SearchHit]:
-        return self._search(self.config.image_collection, vector, limit)
+    def search_images(
+        self, vector: list[float], limit: int, pages: list[int] | None = None
+    ) -> list[SearchHit]:
+        return self._search(self.config.image_collection, vector, limit, pages)
 
-    def _search(self, collection: str, vector: list[float], limit: int) -> list[SearchHit]:
+    def _search(
+        self, collection: str, vector: list[float], limit: int, pages: list[int] | None = None
+    ) -> list[SearchHit]:
+        page_filter = (
+            models.Filter(
+                must=[models.FieldCondition(key="page", match=models.MatchAny(any=pages))]
+            )
+            if pages
+            else None
+        )
         results = self.client.query_points(
             collection_name=collection,
             query=vector,
+            query_filter=page_filter,
             limit=limit,
             with_payload=True,
         ).points
@@ -131,7 +169,7 @@ class QdrantVectorStore:
                     element_type=ElementType(str(payload["element_type"])),
                     content=str(payload.get("content", "")),
                     score=float(point.score),
-                    image_path=payload.get("image_path"),
+                    image_path=resolve_stored_path(payload.get("image_path"), self.config.data_dir),
                 )
             )
         return hits

@@ -1,4 +1,5 @@
 {
+  "equipment": ["PUMP-A-001", "CONVEYOR-B-014"],
   "history": [
     {
       "equipment_id": "PUMP-A-001",

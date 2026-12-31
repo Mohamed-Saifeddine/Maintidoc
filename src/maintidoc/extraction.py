@@ -36,6 +36,29 @@ def table_to_markdown(table: list[list[object | None]]) -> str:
     return "\n".join(lines)
 
 
+MIN_FIGURE_AREA_RATIO = 0.05
+MIN_FIGURE_PATH_ITEMS = 60
+
+
+def vector_figure_areas(page: pymupdf.Page) -> list[pymupdf.Rect]:
+    """Zones dessinées en vectoriel (cartes, schémas), absentes des images incorporées."""
+    drawings = page.get_drawings()
+    if not drawings:
+        return []
+    rasters = [pymupdf.Rect(info["bbox"]) for info in page.get_image_info()]
+    areas = []
+    for cluster in page.cluster_drawings(drawings=drawings):
+        area = pymupdf.Rect(cluster) & page.rect
+        if area.is_empty or area.get_area() < MIN_FIGURE_AREA_RATIO * page.rect.get_area():
+            continue
+        # Les aplats et cadres décoratifs comptent peu de tracés, une carte des centaines.
+        items = sum(len(d["items"]) for d in drawings if area.contains(d["rect"]))
+        covered = max(((area & raster).get_area() for raster in rasters), default=0.0)
+        if items >= MIN_FIGURE_PATH_ITEMS and covered < 0.8 * area.get_area():
+            areas.append(area)
+    return areas
+
+
 class MultimodalPDFExtractor:
     """Extraction séparée du texte, des tableaux et des images d'un PDF."""
 
@@ -74,7 +97,9 @@ class MultimodalPDFExtractor:
             path, doc_id, output_dir, page_texts, progress
         )
 
-        elements = text_elements + table_elements + image_elements
+        figure_elements = self._extract_vector_figures(path, doc_id, output_dir, page_texts)
+
+        elements = text_elements + table_elements + image_elements + figure_elements
         return elements, page_count
 
     def _extract_text(
@@ -124,6 +149,49 @@ class MultimodalPDFExtractor:
                             element_id=f"page_{page_number:03d}_table_{table_index:03d}",
                             element_type=ElementType.TABLE,
                             content=markdown,
+                        )
+                    )
+        return elements
+
+    def _extract_vector_figures(
+        self, path: Path, doc_id: str, output_dir: Path, page_texts: dict[int, str]
+    ) -> list[DocumentElement]:
+        elements: list[DocumentElement] = []
+        with pymupdf.open(path) as pdf:
+            for page_number, page in enumerate(pdf, start=1):
+                for figure_index, area in enumerate(vector_figure_areas(page), start=1):
+                    if len(elements) >= self.config.max_vector_figures_per_document:
+                        return elements
+                    clip = (area + (-12, -12, 12, 12)) & page.rect
+                    element_id = f"page_{page_number:03d}_figure_{figure_index:03d}"
+                    image_path = output_dir / f"{element_id}.png"
+                    pixmap = page.get_pixmap(clip=clip, dpi=200)
+                    pixmap.save(image_path)
+                    labels = " ".join(page.get_text(clip=clip).split())
+                    context = page_texts.get(page_number, "")
+                    description = (
+                        f"Figure vectorielle (carte, schéma ou infographie) de la page "
+                        f"{page_number}. Textes lisibles dans la figure : {labels[:800] or 'aucun'}."
+                        f" Contexte de la page : {context[:900]}"
+                    )
+                    if self.captioner:
+                        try:
+                            caption = self.captioner.describe(image_path, context)
+                            description = (
+                                f"{caption}\nTextes lisibles dans la figure : {labels[:800]}"
+                            )
+                        except Exception as exc:
+                            description += f" [Description VLM indisponible : {exc}]"
+                    elements.append(
+                        DocumentElement(
+                            document_id=doc_id,
+                            file_name=path.name,
+                            page=page_number,
+                            element_id=element_id,
+                            element_type=ElementType.IMAGE,
+                            content=description,
+                            image_path=image_path,
+                            metadata={"width": pixmap.width, "height": pixmap.height},
                         )
                     )
         return elements
