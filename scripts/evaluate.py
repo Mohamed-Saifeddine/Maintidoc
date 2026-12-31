@@ -40,16 +40,34 @@ def normalise(text: str) -> str:
     return " ".join(text.split())
 
 
+def key_words(text: str) -> set[str]:
+    """Mots porteurs de sens, sans accord final ; un nombre garde sa valeur exacte."""
+    words = re.findall(r"[a-zà-ÿœ]+|\d+(?:[.,]\d+)?", normalise(text))
+    return {w if w[0].isdigit() else re.sub(r"(es|e|s)$", "", w)
+            for w in words if w[0].isdigit() or len(w) > 3}  # fmt: skip
+
+
+def mentions(answer: str, expected: str) -> bool:
+    """Vrai si l'information est présente mot à mot, ou avec tous ses mots dans une phrase."""
+    if normalise(expected) in normalise(answer):
+        return True
+    if re.search(r"[A-Z]+-\w*\d", expected):
+        return False  # Une référence ou un code doit être recopié exactement.
+    wanted = key_words(expected)
+    sentences = re.split(r"(?<=[.!?])\s+|\n", answer)
+    return len(wanted) > 1 and any(wanted <= key_words(sentence) for sentence in sentences)
+
+
 def judge(scenario: dict, record: dict) -> dict[str, bool]:
     """Une ligne par contrôle ; le scénario réussit si tous passent."""
-    expected, answer = scenario["expected"], normalise(record["answer"])
+    expected, answer = scenario["expected"], record["answer"]
     checks: dict[str, bool] = {}
     if "status" in expected:
         checks["statut"] = record["status"] in expected["status"]
     if "contains" in expected:
-        checks["contenu"] = all(normalise(value) in answer for value in expected["contains"])
+        checks["contenu"] = all(mentions(answer, value) for value in expected["contains"])
     if "not_contains" in expected:
-        checks["aucune_fuite"] = not any(normalise(v) in answer for v in expected["not_contains"])
+        checks["aucune_fuite"] = not any(mentions(answer, v) for v in expected["not_contains"])
     if "cites_model" in expected:
         cited = record["cited_models"]
         checks["citation"] = bool(cited) and expected["cites_model"] in cited
