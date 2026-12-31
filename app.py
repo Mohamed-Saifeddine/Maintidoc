@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import time
+from concurrent.futures import Future, ThreadPoolExecutor
 from uuid import uuid4
 
 import httpx
@@ -29,12 +30,24 @@ st.set_page_config(page_title="MAINTiDOC", page_icon="🔧", layout="wide")
 state = st.session_state
 
 
+@st.cache_resource
+def executor() -> ThreadPoolExecutor:
+    return ThreadPoolExecutor(max_workers=8)
+
+
+def send(method: str, path: str, token: str | None, **options) -> httpx.Response:
+    headers = {"Authorization": f"Bearer {token}"} if token else {}
+    return httpx.request(method, f"{API_URL}{path}", headers=headers, timeout=180, **options)
+
+
 def api(method: str, path: str, **options) -> httpx.Response | None:
-    headers = {"Authorization": f"Bearer {state.token}"} if state.get("token") else {}
+    return checked(lambda: send(method, path, state.get("token"), **options))
+
+
+def checked(call) -> httpx.Response | None:
+    """Affiche l'erreur éventuelle de l'API au lieu de laisser tomber la page."""
     try:
-        response = httpx.request(
-            method, f"{API_URL}{path}", headers=headers, timeout=180, **options
-        )
+        response = call()
     except httpx.HTTPError:
         st.error(f"API injoignable à l'adresse {API_URL}. Lancez-la puis réessayez.")
         return None
@@ -59,7 +72,7 @@ def login_page() -> None:
         with st.form("connexion"):
             username = st.text_input("Utilisateur")
             password = st.text_input("Mot de passe", type="password")
-            if st.form_submit_button("Se connecter", type="primary", use_container_width=True):
+            if st.form_submit_button("Se connecter", type="primary", width="stretch"):
                 response = api("POST", "/login", json={"username": username, "password": password})
                 if response:
                     data = response.json()
@@ -138,6 +151,10 @@ def chat_tab() -> None:
             else:
                 show_answer(message["result"], str(number))
 
+    if asking := state.get("asking"):
+        show_progress(asking)
+        return
+
     if ticket := state.get("pending"):
         with st.container(border=True):
             st.subheader("Validation humaine requise")
@@ -147,9 +164,9 @@ def chat_tab() -> None:
             st.text_area("Description", ticket["description"], height=200, disabled=True)
             approve, reject = st.columns(2)
             decision = None
-            if approve.button("Approuver et créer", type="primary", use_container_width=True):
+            if approve.button("Approuver et créer", type="primary", width="stretch"):
                 decision = True
-            if reject.button("Refuser", use_container_width=True):
+            if reject.button("Refuser", width="stretch"):
                 decision = False
             if decision is not None:
                 response = api(
@@ -161,6 +178,7 @@ def chat_tab() -> None:
                     st.rerun()
         return
 
+    resume_request()
     photo = st.file_uploader(
         "Photo pour la prochaine question (facultatif)",
         type=["png", "jpg", "jpeg", "webp"],
@@ -170,20 +188,45 @@ def chat_tab() -> None:
     if not question:
         return
     content = photo.getvalue() if photo else None
-    with st.chat_message("user"):
-        if content:
-            st.image(content, width=320)
-        st.markdown(question)
-    with st.spinner("Recherche des sources et préparation de la réponse…"):
-        response = api(
+    # Calcul en arrière-plan : un rafraîchissement de la page ne peut pas perdre la réponse.
+    state.asking = {
+        "question": question,
+        "photo": content,
+        "future": executor().submit(
+            send,
             "POST",
             "/ask",
+            state.token,
             data={"question": question, "thread_id": state.thread},
             files={"photo": ("photo", content)} if content else None,
-        )
+        ),
+    }
+    st.rerun()
+
+
+@st.fragment(run_every=2)
+def resume_request() -> None:
+    """Rattrape une demande lancée pendant un rafraîchissement, par exemple un envoi de photo."""
+    if state.get("asking"):
+        st.rerun()
+
+
+def show_progress(asking: dict) -> None:
+    with st.chat_message("user"):
+        if asking["photo"]:
+            st.image(asking["photo"], width=320)
+        st.markdown(asking["question"])
+    future: Future = asking["future"]
+    with st.spinner("Recherche des sources et préparation de la réponse…"):
+        while not future.done():
+            time.sleep(0.3)
+    response = checked(future.result)
+    state.asking = None
     if response:
         result = response.json()
-        state.messages.append({"role": "user", "content": question, "photo": content})
+        state.messages.append(
+            {"role": "user", "content": asking["question"], "photo": asking["photo"]}
+        )
         state.messages.append({"role": "assistant", "result": result})
         state.pending = result["proposed_ticket"]
         st.rerun()
@@ -206,7 +249,7 @@ def documents_tab() -> None:
             }
             for d in documents
         ],
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
     st.markdown("**Ouvrir un document par son identifiant**")
@@ -267,7 +310,7 @@ def audit_tab() -> None:
                 }
                 for e in response.json()
             ],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -280,10 +323,11 @@ with st.sidebar:
     st.title("🔧 MAINTiDOC")
     st.write(state.user["display_name"])
     st.caption("Accès : " + ", ".join(GROUP_LABELS[g] for g in state.user["groups"]))
-    if st.button("Nouvelle conversation", use_container_width=True):
+    if st.button("Nouvelle conversation", width="stretch"):
         state.messages, state.thread, state.pending = [], str(uuid4()), None
+        state.asking = None
         st.rerun()
-    if st.button("Se déconnecter", use_container_width=True):
+    if st.button("Se déconnecter", width="stretch"):
         state.clear()
         st.rerun()
     st.divider()

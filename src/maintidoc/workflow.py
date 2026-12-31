@@ -175,6 +175,17 @@ def cited_sources(references: list[str], sources: list[SearchHit]) -> list[Searc
     return [sources[n - 1] for n in dict.fromkeys(numbers) if 1 <= n <= len(sources)]
 
 
+def without_source_numbers(answer: str) -> str:
+    """Retire « (S1, S2) » et « selon S1 et S2 » : les citations sont affichées à part."""
+    numbers = r"S\d+(?:\s*(?:,|et)\s*S\d+)*"
+    answer = re.sub(rf"\s*[\[(]{numbers}[\])]", "", answer)
+    return re.sub(
+        rf",?\s+(?:selon|d'après) (?:(?:la|le|les) )?(?:(?:sources?|manuels?|documents?) )?{numbers}(?=[\s.,;]|$)",
+        "",
+        answer,
+    ).strip()
+
+
 def format_sources(sources: list[SearchHit], max_chars: int) -> str:
     share = max_chars // max(len(sources), 1)
     return (
@@ -504,7 +515,7 @@ class DocumentWorkflow:
                 "clarification_question": "Pouvez-vous reformuler ou préciser la question ?",
             }
 
-        answer = re.sub(r"\s*[\[(](?:S\d+(?:\s*(?:,|et)\s*)?)+[\])]", "", generated.answer).strip()
+        answer = without_source_numbers(generated.answer)
         colour = state.get("lamp_colour")
         if colour and (named := named_colours(answer)) and colour not in named:
             problem = (

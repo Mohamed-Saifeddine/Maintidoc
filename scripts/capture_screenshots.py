@@ -18,7 +18,7 @@ PHOTOS = ROOT / "data" / "evaluation" / "photos"
 OUTPUT = ROOT / "docs" / "screenshots"
 PASSWORDS = {account[0]: account[4] for account in DEMO_ACCOUNTS}
 UI_URL = os.getenv("UI_URL", "http://localhost:8501")
-MLFLOW_URL = os.getenv("MLFLOW_URL", "http://localhost:5001")
+MLFLOW_URL = os.getenv("MLFLOW_URL", "http://localhost:5002")
 
 
 def shoot(page: Page, name: str) -> None:
@@ -43,6 +43,7 @@ def ask(page: Page, question: str, photo: str | None = None) -> None:
     if photo:
         page.locator("input[type=file]").first.set_input_files(PHOTOS / photo)
         page.get_by_text(photo).first.wait_for()
+        page.wait_for_timeout(3000)  # Laisse l'envoi se terminer avant de poser la question.
     box = page.get_by_test_id("stChatInputTextArea")
     box.fill(question)
     box.press("Enter")
@@ -61,7 +62,6 @@ def indexation(browser: Browser) -> None:
     page.get_by_role("button", name="Indexer le corpus de démonstration").click()
     page.get_by_role("progressbar").first.wait_for(timeout=60_000)
     page.wait_for_timeout(6000)
-    shoot(page, "indexation_en_cours")
     page.get_by_text("documents indexés").first.wait_for(timeout=600_000)
     shoot(page, "indexation")
 
@@ -129,11 +129,19 @@ def audit(browser: Browser) -> None:
 
 
 def mlflow(browser: Browser) -> None:
-    page = browser.new_page(viewport={"width": 1400, "height": 800}, device_scale_factor=2)
-    page.goto(MLFLOW_URL)
-    page.wait_for_timeout(4000)
-    page.get_by_text("maintidoc-reranker").first.click()
-    page.wait_for_timeout(5000)
+    page = browser.new_page(viewport={"width": 1400, "height": 900}, device_scale_factor=2)
+    api = f"{MLFLOW_URL}/api/2.0/mlflow"
+    experiment = page.request.get(
+        f"{api}/experiments/get-by-name?experiment_name=maintidoc-reranker"
+    ).json()["experiment"]["experiment_id"]
+    run = page.request.post(f"{api}/runs/search", data={"experiment_ids": [experiment]}).json()
+    run_id = run["runs"][0]["info"]["run_id"]
+    page.goto(f"{MLFLOW_URL}/#/experiments/{experiment}/runs/{run_id}/model-metrics")
+    page.get_by_text("test_adapte_ndcg_5").first.wait_for(timeout=30_000)
+    # Panneau d'aide de MLflow, sans rapport avec le projet.
+    if page.get_by_text("MLflow Assistant").count():
+        page.mouse.click(1364, 36)
+    page.wait_for_timeout(3000)
     shoot(page, "mlflow")
 
 

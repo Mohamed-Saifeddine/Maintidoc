@@ -1,4 +1,4 @@
-.PHONY: setup corpus index api ui test lint
+.PHONY: setup corpus index api ui mlflow test lint
 
 setup:
 	uv sync --all-extras
@@ -15,6 +15,9 @@ api:
 
 ui:
 	uv run streamlit run app.py
+
+mlflow:
+	uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5002
 
 test:
 	uv run pytest

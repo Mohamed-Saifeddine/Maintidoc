@@ -28,6 +28,7 @@ from maintidoc.workflow import (
     fallback_route,
     supported_equipment_id,
     unsupported_numbers,
+    without_source_numbers,
 )
 
 TICKET_QUESTION = "Consulte l'historique de PUMP-A-001 et prépare un ticket."
@@ -381,3 +382,9 @@ def test_misread_lamp_colour_is_never_asserted(build, tmp_path) -> None:
     models.vision = "PUMP-D. Le voyant bleu est allumé."
     result = build(models).ask("Que signifie ce voyant ?", POMPES, image_path=photo)
     assert result.status == WorkflowStatus.NEEDS_CLARIFICATION
+
+
+def test_source_numbers_are_removed_from_text() -> None:
+    text = "Nettoyer les ailettes, selon S2 et S3. Capteur S1 (S1, S4) à vérifier."
+    assert without_source_numbers(text) == "Nettoyer les ailettes. Capteur S1 à vérifier."
+    assert without_source_numbers("Surchauffe, selon les manuels S2 et S5.") == "Surchauffe."

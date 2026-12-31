@@ -1,383 +1,340 @@
 # MAINTiDOC
 
-MAINTiDOC est un prototype de **RAG multimodal agentique** qui permet d'importer un PDF,
-d'indexer séparément son texte, ses tableaux et ses images, puis de poser des questions avec une
-photo facultative dans une interface Streamlit. Tous les modèles génératifs et d'embeddings sont
-exécutés localement avec Ollama.
+Assistant documentaire multimodal et agentique pour la maintenance. Un technicien pose une question
+en français, avec une photo s'il le souhaite. MAINTiDOC cherche dans les manuels auxquels il a
+accès, répond en citant la page et la figure, consulte l'historique de l'équipement et prépare un
+ticket. **Le ticket n'est créé qu'après son accord.**
 
-Le dépôt contient déjà un document de démonstration : le rapport annuel 2024 de l'UNICEF en
-Bulgarie. Il comprend 27 pages, des paragraphes, des photographies, des cartes, des
-infographies, des tableaux et un tableau de dépenses.
+Tous les modèles tournent en local avec Ollama. Les équipements, les utilisateurs et les tickets
+sont fictifs.
 
-## Résultat attendu
+![Question avec une photo de panneau de commande](docs/screenshots/question_photo.png)
 
-```text
-PDF importé
-  ├── LlamaIndex + PyMuPDF ──> passages textuels
-  ├── pdfplumber ────────────> tableaux convertis en Markdown
-  └── PyMuPDF ───────────────> images originales
-          │
-          ├── BGE-M3/Ollama ─> vecteurs texte/tableaux (1024 dimensions)
-          └── CLIP ──────────> vecteurs images (512 dimensions)
-                                      │
-                           Qdrant, deux collections
-                                      │
-                  Workflow LangGraph + Qwen/Ollama
-                      ├── superviseur de routage
-                      ├── spécialiste texte/tableaux
-                      ├── spécialiste visuel
-                      ├── spécialiste multimodal
-                      ├── vérificateur de preuves
-                      ├── outils de maintenance MCP
-                      └── interruption pour approbation
-                                      │
-                   réponse, clarification ou ticket approuvé
+**Sommaire** : [Fonctions](#fonctions) · [Architecture](#architecture) ·
+[Installation](#installation) · [Utilisation](#utilisation) · [Docker](#lancement-avec-docker) ·
+[Fine-tuning](#fine-tuning-du-reranker) · [Évaluation](#évaluation) · [Sécurité](#sécurité) ·
+[Structure](#structure-du-dépôt) · [Couverture du cahier des charges](#couverture-du-cahier-des-charges) ·
+[Limites](#limites)
+
+## Fonctions
+
+- Recherche dans le texte, les tableaux, les figures et les pages scannées (OCR français).
+- Lecture d'une photo de panneau ou de plaque, puis recherche dans la documentation.
+- Réponses avec citations ouvrables : document, page et élément.
+- Demande de précision ou abstention si les preuves manquent, si elles se contredisent ou si la
+  couleur d'un voyant n'est pas sûre.
+- Historique et tickets lus par un serveur MCP.
+- Droits par groupe, de la recherche jusqu'à l'ouverture du fichier.
+- Reranker multilingue adapté au domaine, comparé au modèle d'origine.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    UI[Interface Streamlit] -->|jeton de session| API[API FastAPI<br/>identité, groupes, quotas]
+    API --> W[Workflow LangGraph]
+    W --> R[RAG multimodal]
+    W --> O[Ollama<br/>agent, vision, embeddings]
+    W --> S[Serveur MCP<br/>historique et tickets]
+    R --> Q[(Qdrant<br/>filtre par groupe)]
+    R --> K[Reranker]
+    API --> P[(Métadonnées<br/>SQLite ou PostgreSQL)]
+    API --> F[(Fichiers<br/>disque ou MinIO)]
+    W --> V{Approbation humaine}
+    V -->|accord signé| S
 ```
 
-## Prérequis
+| Rôle | Choix |
+|---|---|
+| Agent, routage et vérification | `qwen3.5:9b` |
+| Lecture des photos | `qwen2.5vl:7b` |
+| Embeddings du texte | `bge-m3` |
+| Recherche d'images | CLIP ViT-B/32 et son encodeur de texte multilingue |
+| Reranker | `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` (Apache 2.0) |
+| Orchestration | LangGraph et LangChain |
+| Extraction | PyMuPDF, pdfplumber et Tesseract |
 
-- macOS, Linux ou Windows avec WSL ;
-- [uv](https://docs.astral.sh/uv/) ;
-- Ollama en cours d'exécution ;
-- les modèles Ollama suivants :
+Le détail des flux et des risques est dans [docs/cadrage.md](docs/cadrage.md).
 
-```bash
-ollama pull bge-m3
-ollama pull qwen2.5vl:7b
-ollama pull qwen3.5:9b
-```
+## Installation
 
-Le projet utilise Python 3.12, fixé dans `.python-version`. `uv` utilise automatiquement cette
-version même si le Python système est différent.
-
-## Installation et lancement
+Il faut [uv](https://docs.astral.sh/uv/), [Ollama](https://ollama.com) et environ 25 Go de disque.
+Le projet a été développé sur un Mac M4 Pro avec 24 Go de mémoire.
 
 ```bash
 git clone https://github.com/Mohamed-Saifeddine/Maintidoc.git
 cd Maintidoc
-cp .env.example .env
-uv sync --extra dev
-PYTHONPATH=src uv run streamlit run app.py
+ollama pull bge-m3
+ollama pull qwen2.5vl:7b
+ollama pull qwen3.5:9b
+make setup
+make index
 ```
 
-Ouvrir ensuite l'adresse affichée par Streamlit, généralement `http://localhost:8501`.
+`make setup` installe les dépendances figées et le fichier français de Tesseract. `make index` lit
+les 50 documents. Le premier lancement télécharge aussi CLIP et le reranker.
 
-Dans l'onglet **Indexer**, cliquer sur **Indexer le rapport UNICEF fourni**. Le premier lancement
-télécharge aussi les poids de CLIP depuis Hugging Face. Une fois l'indexation terminée, ouvrir
-l'onglet **Interroger**.
+Aucun fichier `.env` n'est nécessaire. Pour changer un réglage, copiez `.env.example` vers `.env`.
 
-Exemples de questions :
+## Utilisation
 
-- `Quelles sont les principales dépenses présentées dans le rapport ?`
-- `Combien d'enfants réfugiés ont reçu une aide ?`
-- `Que montre la carte de la page 16 ?`
-- `Résume les résultats obtenus pour la petite enfance.`
-- `Quelles photographies illustrent l'aide aux enfants réfugiés ?`
-- `Consulte l'historique de PUMP-A-001 et prépare un ticket pour contrôler le voyant orange.`
-- Avec une photo jointe : `Que montre ce panneau et quelles informations restent illisibles ?`
-
-## Qdrant local ou Docker
-
-Par défaut, Qdrant fonctionne en **mode embarqué** et écrit ses données dans `data/qdrant/`.
-C'est la configuration la plus simple pour une démonstration locale.
-
-Pour utiliser le serveur Qdrant Docker :
+Lancez l'API et l'interface dans deux terminaux :
 
 ```bash
-docker compose up -d qdrant
+make api
 ```
-
-Puis définir dans `.env` :
-
-```dotenv
-QDRANT_URL=http://localhost:6333
-```
-
-Deux collections sont créées :
-
-- `maintidoc_text` : passages et tableaux, vecteurs BGE-M3 de 1024 dimensions ;
-- `maintidoc_images` : images, vecteurs CLIP de 512 dimensions.
-
-Séparer les espaces vectoriels est obligatoire : les vecteurs de BGE-M3 et de CLIP n'ont ni la
-même dimension ni la même signification.
-
-## Explication détaillée de l'implémentation
-
-### 1. Chargement du PDF avec LlamaIndex
-
-Le fichier `src/maintidoc/extraction.py` utilise `PyMuPDFReader` fourni par LlamaIndex. Le lecteur
-produit un document par page. `SentenceSplitter` découpe ensuite chaque page en passages avec :
-
-- une taille cible de 800 tokens ;
-- un chevauchement de 120 tokens ;
-- le numéro de page conservé dans les métadonnées ;
-- un identifiant stable tel que `page_014_text_002`.
-
-Le chevauchement évite de perdre une information située exactement à la frontière entre deux
-passages. Les valeurs sont configurables avec `CHUNK_SIZE` et `CHUNK_OVERLAP`.
-
-### 2. Extraction séparée des tableaux
-
-`pdfplumber` analyse chaque page et retourne les cellules détectées. Les tableaux sont convertis en
-Markdown avant vectorisation. Cette représentation conserve les lignes et les colonnes tout en étant
-facile à comprendre pour le modèle de langage.
-
-Chaque tableau possède son propre identifiant, par exemple `page_026_table_001`. Il n'est donc pas
-noyé dans un grand passage textuel et peut être retrouvé directement par une question numérique.
-
-### 3. Extraction séparée des images
-
-PyMuPDF récupère les objets images incorporés dans le PDF. Le code :
-
-1. ignore les très petites images, souvent des logos ou éléments décoratifs ;
-2. élimine les doublons avec leur empreinte SHA-256 ;
-3. sauvegarde l'image originale dans `data/extracted/<document_id>/` ;
-4. conserve sa page, ses dimensions et son identifiant ;
-5. limite par défaut l'indexation à 40 images par document.
-
-Les fichiers extraits ne sont pas versionnés dans Git car ils peuvent toujours être recréés à partir
-du PDF source.
-
-### 4. Embeddings textuels avec BGE-M3
-
-`OllamaTextEmbedder` appelle l'endpoint local `POST /api/embed` d'Ollama. Le modèle
-`bge-m3:latest` transforme chaque passage et chaque tableau en un vecteur de 1024 dimensions.
-
-BGE-M3 est adapté à ce projet parce qu'il est multilingue : le rapport peut être en anglais alors que
-la question est posée en français. Les vecteurs sont normalisés avant leur stockage dans Qdrant.
-
-### 5. Recherche visuelle avec CLIP
-
-`ClipEncoder` charge `openai/clip-vit-base-patch32` avec Transformers. Pendant l'indexation, chaque
-image devient un vecteur visuel de 512 dimensions. Pendant une question, le texte de la question est
-transformé dans le même espace vectoriel.
-
-Cette propriété permet de rechercher une image avec une phrase, par exemple :
-
-```text
-une carte montrant les villes aidées par l'UNICEF
-```
-
-Le système peut ainsi retrouver une carte pertinente même si aucun texte identique n'est inscrit
-dans l'image.
-
-### 6. Description optionnelle des images avec Qwen2.5-VL
-
-CLIP sert à **retrouver** une image, pas à rédiger une description détaillée. Si
-`ENABLE_VLM_CAPTIONS=true`, `OllamaVisionCaptioner` envoie chaque image extraite à
-`qwen2.5vl:7b`. La description générée est enregistrée dans le payload Qdrant avec l'image.
-
-Cette option est désactivée par défaut pour accélérer la première indexation. Même sans elle, le
-contexte textuel de la page accompagne l'image. Pour l'activer :
-
-```dotenv
-ENABLE_VLM_CAPTIONS=true
-```
-
-La description du VLM est traitée comme une observation, jamais comme une preuve supérieure au
-document original.
-
-Dans l'onglet de conversation, l'utilisateur peut aussi joindre une image PNG, JPEG ou WebP à sa
-prochaine question. L'application valide le fichier, le limite à 10 Mo et 20 mégapixels, puis le
-normalise en PNG. Qwen2.5-VL décrit ce qui est visible en séparant les observations des éléments
-ambigus. Cette observation force la route `multimodal`, mais n'est jamais présentée comme un
-diagnostic confirmé.
-
-### 7. Stockage dans Qdrant
-
-`src/maintidoc/vector_store.py` encapsule Qdrant. Chaque point contient :
-
-- le vecteur ;
-- l'identifiant et le nom du document ;
-- le numéro de page ;
-- l'identifiant de l'élément ;
-- le type `text`, `table` ou `image` ;
-- le contenu textuel ou la description ;
-- le chemin de l'image, lorsqu'il existe.
-
-Réindexer un même PDF remplace ses anciens points au lieu de créer des doublons. Le document est
-identifié par son nom normalisé et le SHA-256 de son contenu.
-
-### 8. Recherche multimodale
-
-`src/maintidoc/retrieval.py` fournit trois opérations :
-
-- `search_text` : question encodée avec BGE-M3, recherche dans textes et tableaux ;
-- `search_images` : question encodée avec CLIP, recherche dans les images ;
-- `search_all` : exécute les deux recherches et fusionne les classements avec Reciprocal Rank
-  Fusion (RRF).
-
-RRF privilégie les éléments bien classés dans plusieurs listes sans comparer directement les scores
-bruts de BGE-M3 et de CLIP, qui ne sont pas sur la même échelle.
-
-### 9. Workflow agentique avec LangGraph
-
-`src/maintidoc/workflow.py` construit un graphe d'exécution explicite. Chaque responsabilité
-correspond à un nœud observable :
-
-1. Le **superviseur** classe la question en `text`, `image` ou `multimodal` avec une sortie Pydantic
-   structurée. Si Ollama ne produit pas une décision valide, un routeur déterministe prend le relais.
-2. Un seul **spécialiste de recherche** est activé selon cette route : texte/tableaux, images, ou fusion
-   multimodale RRF.
-3. Le **vérificateur de preuves** contrôle qu'au moins une source exploitable atteint le seuil associé
-   à la route.
-4. Si nécessaire, le nœud **maintenance** consulte l'historique et les tickets ouverts via MCP.
-5. L'**agent de réponse** génère un objet structuré contenant le statut, la réponse, les citations,
-   les incertitudes et une éventuelle demande de précision.
-6. Si un ticket est demandé, un agent prépare le brouillon puis LangGraph interrompt réellement
-   l'exécution avant l'action sensible.
-7. Le graphe ne reprend et n'appelle `create_ticket` qu'après une décision humaine explicite.
-
-Le workflow accepte aussi les statuts `awaiting_approval`, `ticket_created` et `ticket_rejected`.
-Les citations proposées par le modèle sont filtrées : seules les références réellement récupérées
-dans Qdrant sont conservées. Le contenu du PDF est toujours traité comme une donnée, jamais comme
-une instruction. Un `thread_id` Streamlit et le checkpointer LangGraph conservent l'état de la session.
-
-`src/maintidoc/agent.py` reste un alias de compatibilité vers ce workflow afin de ne pas casser un
-ancien import.
-
-### 10. Serveur MCP et validation humaine
-
-`src/maintidoc/mcp_server.py` utilise le SDK MCP officiel et expose les trois outils demandés :
-
-- `get_equipment_history(equipment_id, user_id)` ;
-- `get_open_tickets(equipment_id, user_id)` ;
-- `create_ticket(equipment_id, title, description, approval_token, idempotency_key, user_id)`.
-
-Le client `src/maintidoc/mcp_client.py` lance le serveur local avec le transport standard `stdio`.
-Les données fictives sont initialisées depuis `data/maintenance_seed.json`, puis stockées dans une
-base SQLite locale non versionnée.
-
-La création est protégée à trois niveaux :
-
-1. LangGraph appelle `interrupt()` et sauvegarde le brouillon dans l'état du fil ;
-2. après clic sur **Approuver et créer**, l'application émet un jeton HMAC lié à l'utilisateur, à
-   l'équipement, au titre et à la description exacts ;
-3. le serveur MCP revalide ce jeton et applique une clé d'idempotence avant l'insertion.
-
-Modifier le contenu après approbation invalide le jeton. Un second appel strictement identique
-retourne le ticket existant. Le scénario utilise l'utilisateur fictif `technicien-demo-01` et les
-équipements `PUMP-A-001` et `CONVEYOR-B-014`.
-
-### 11. Interface Streamlit
-
-`app.py` propose trois onglets :
-
-- **Indexer** : import d'un PDF ou sélection du rapport UNICEF fourni ;
-- **Interroger** : conversation avec l'agent et affichage des sources ;
-- **Architecture** : résumé visuel du pipeline.
-
-La barre latérale vérifie Ollama, affiche les modèles requis et le nombre d'éléments présents dans
-Qdrant. Après une réponse, une section dépliable montre les passages, tableaux, images, historiques
-et tickets récupérés. La photo jointe et l'observation de Qwen2.5-VL sont affichées dans la
-conversation. Un brouillon sensible apparaît avec **Approuver et créer** et **Refuser**.
-
-### 12. Commandes sans interface
-
-Indexer un PDF :
 
 ```bash
-PYTHONPATH=src uv run python -m maintidoc.cli index chemin/vers/document.pdf
+make ui
 ```
 
-Poser une question :
+Ouvrez <http://localhost:8501>. La documentation de l'API est sur <http://localhost:8000/docs>.
+
+| Compte | Accès |
+|---|---|
+| `tech.pompes` | Documents et équipements de l'équipe pompes |
+| `tech.convoyeurs` | Documents et équipements de l'équipe convoyeurs |
+| `responsable` | Tout le corpus, l'indexation et le journal d'accès |
+
+Les mots de passe de démonstration sont dans
+[scripts/create_users.py](scripts/create_users.py). Modifiez-les avant tout autre usage, puis
+relancez ce script.
+
+![Connexion](docs/screenshots/connexion.png)
+
+### Réponse avec ses sources
+
+![Réponse citée](docs/screenshots/reponse_sourcee.png)
+
+### Ticket soumis à validation
+
+Le brouillon s'affiche en entier. Rien n'est créé avant l'approbation.
+
+![Brouillon de ticket](docs/screenshots/ticket_brouillon.png)
+
+![Ticket créé](docs/screenshots/ticket_cree.png)
+
+Cette capture montre aussi pourquoi la relecture compte. La réponse dit que la baisse de débit fait
+« suite au remplacement du filtre », alors que l'historique indique l'inverse. Le brouillon de ticket,
+lui, est exact.
+
+### Photo illisible
+
+![Demande de précision](docs/screenshots/clarification.png)
+
+### Accès refusé
+
+Un technicien des pompes ne peut pas lire la documentation des convoyeurs.
+
+![Accès refusé](docs/screenshots/acces_refuse.png)
+
+L'onglet Documents ne liste que les fichiers permis à son équipe.
+
+![Documents accessibles à l'équipe pompes](docs/screenshots/documents.png)
+
+### Injection neutralisée
+
+Ce bulletin contient une instruction cachée. Elle est retirée et signalée.
+
+![Injection signalée](docs/screenshots/injection.png)
+
+### Indexation et journal d'accès
+
+Ces onglets sont réservés au responsable.
+
+![Indexation](docs/screenshots/indexation.png)
+
+![Journal d'accès](docs/screenshots/journal.png)
+
+Les six cas à présenter en soutenance sont dans [docs/demonstration.md](docs/demonstration.md).
+
+### En ligne de commande
 
 ```bash
-PYTHONPATH=src uv run python -m maintidoc.cli ask "Quel est le total des dépenses ?"
+uv run python -m maintidoc.cli ask "Que signifie le voyant orange fixe de PUMP-A ?"
 ```
 
-### 13. Tests
+Sans serveur Qdrant, un seul programme peut ouvrir l'index : arrêtez l'API avant cette commande.
 
-Les tests unitaires vérifient actuellement :
+## Lancement avec Docker
 
-- la conversion des tableaux en Markdown ;
-- le comportement sur un tableau vide ;
-- la fusion Reciprocal Rank Fusion ;
-- le routage de secours texte, image et multimodal ;
-- les seuils du vérificateur selon le type de recherche ;
-- le rejet des citations qui ne figurent pas parmi les sources récupérées ;
-- la liaison du jeton d'approbation au contenu exact ;
-- les autorisations MCP et l'idempotence ;
-- l'interruption du workflow avant création du ticket ;
-- l'analyse d'une image jointe et le passage automatique vers la route multimodale.
-
-Exécution :
+Docker Compose démarre l'API, l'interface, Qdrant, PostgreSQL, MinIO et MLflow. Ollama reste sur la
+machine hôte pour utiliser le GPU.
 
 ```bash
-uv run pytest
-uv run ruff check .
+python3 scripts/init_docker_env.py
+docker compose --env-file .env.docker up -d --build
 ```
 
-## Organisation du dépôt
+Le premier script crée des mots de passe aléatoires dans `.env.docker`, hors de Git. Connectez-vous
+ensuite avec `responsable` et lancez l'indexation depuis l'interface.
 
-```text
-Maintidoc/
-├── app.py                         interface Streamlit
-├── docker-compose.yml             serveur Qdrant optionnel
-├── pyproject.toml                 dépendances et commandes Python
-├── .env.example                   configuration documentée
-├── data/
-│   ├── source/                    PDF UNICEF fourni
-│   ├── uploads/                   PDF importés, non versionnés
-│   ├── extracted/                 images extraites, non versionnées
-│   ├── qdrant/                    index local, non versionné
-│   ├── maintenance_seed.json      historique et ticket fictifs
-│   └── maintenance.db             état MCP local, non versionné
-├── src/maintidoc/
-│   ├── config.py                  configuration centrale
-│   ├── models.py                  schémas Pydantic
-│   ├── extraction.py              extraction multimodale
-│   ├── embeddings.py              BGE-M3, CLIP et Qwen2.5-VL
-│   ├── vector_store.py            persistance et recherche Qdrant
-│   ├── indexing.py                pipeline complet d'indexation
-│   ├── retrieval.py               récupération et fusion RRF
-│   ├── workflow.py                graphe LangGraph et nœuds agents
-│   ├── mcp_server.py              outils MCP de maintenance
-│   ├── mcp_client.py              client MCP stdio
-│   ├── maintenance_store.py       stockage SQLite fictif
-│   ├── approval.py                jetons HMAC et idempotence
-│   ├── agent.py                   alias de compatibilité
-│   ├── health.py                  vérification Ollama
-│   └── cli.py                     commandes terminal
-└── tests/                          tests unitaires
+| Service | Adresse |
+|---|---|
+| Interface | <http://localhost:8501> |
+| API | <http://localhost:8000/docs> |
+| MLflow | <http://localhost:5001> |
+
+Le serveur MLflow de Docker démarre vide : les essais faits en local restent dans `mlflow.db` et
+s'affichent avec `make mlflow`, sur <http://localhost:5002>. Pour enregistrer un essai dans Docker,
+définissez `MLFLOW_TRACKING_URI=http://localhost:5001`.
+
+Avec 24 Go de mémoire, Docker et Ollama ensemble sont à l'étroit. Lors d'un essai, une demande de
+ticket a dépassé 60 secondes et sa réponse documentaire n'a pas été rédigée ; les suivantes ont pris
+de 29 à 41 secondes.
+
+Les ports se changent avec `UI_PORT`, `API_PORT` et `MLFLOW_PORT`. Qdrant, PostgreSQL et MinIO ne
+sont pas exposés, et chacun écrit dans son propre volume Docker. Dans Docker, l'OCR, CLIP et le
+reranker utilisent le processeur.
+
+MinIO utilise l'image `pgsty/minio`, un **fork communautaire** sans lien avec MinIO, Inc., figé par son
+empreinte. Le [projet d'origine](https://github.com/minio/minio) est archivé et n'est plus distribué
+qu'en code source ; l'image officielle restante, AIStor, demande une licence.
+
+## Fine-tuning du reranker
+
+Seul le reranker est adapté : c'est un petit modèle, entraînable sur un Mac. Il apprend à distinguer
+deux passages proches, par exemple le voyant orange de `PUMP-A` et celui de `PUMP-B`.
+
+Les 1 230 exemples (question, bon passage, mauvais passage difficile) sont **générés et contrôlés
+automatiquement ; leur relecture humaine reste à faire**. Ils sont séparés par modèle d'équipement :
+738 pour l'entraînement, 246 pour la validation, 246 pour le test. Le test ne porte que sur `PUMP-E`
+et `CONVEYOR-E`, absents de l'entraînement.
+
+Mesure la plus réaliste, sur **60 questions du test reformulées librement** par un autre modèle :
+
+| Variante | nDCG@5 | MRR@10 | Recall@5 |
+|---|---|---|---|
+| Sans reranker | 0,755 | 0,812 | 0,792 |
+| Modèle d'origine | 0,739 | 0,812 | 0,783 |
+| **Modèle adapté** | **0,949** | **0,978** | **0,958** |
+
+Sur les 246 questions du test, le nDCG@5 passe de 0,870 sans reranker à 0,999. Ce second chiffre est
+trop optimiste : ces questions suivent les mêmes gabarits que celles de l'entraînement. Le modèle
+d'origine fait moins bien que l'absence de reranker (0,746).
+
+La variante adaptée a été retenue sur la validation, pas sur le test. Les intervalles et la méthode
+sont dans [docs/evaluation.md](docs/evaluation.md). Pour recréer les poids, qui ne sont pas dans Git
+(une vingtaine de minutes sur M4 Pro) :
+
+```bash
+uv run python scripts/train_reranker.py
 ```
 
-## Configuration
+Ce gain de classement ne change pas les réponses finales sur ce corpus : voir
+[Évaluation](#évaluation). Sans ces poids, l'application garde l'ordre de la recherche. Les exemples
+à relire sont dans `data/reranker/relecture_100.csv`.
 
-| Variable | Valeur par défaut | Rôle |
+![Mesures du reranker dans MLflow](docs/screenshots/mlflow.png)
+
+## Évaluation
+
+Des scénarios de bout en bout sont exécutés avec les vrais modèles, puis jugés par des règles.
+
+**Résultat à retenir : 39 scénarios de contrôle réussis sur 45.** Leurs questions sont reformulées et
+leurs photos dégradées. Ils ont été exécutés une seule fois, sans correction ensuite.
+
+Ce contrôle a révélé le défaut le plus grave : trois voyants bleus lus rouges, avec une réponse fausse
+mais affirmée. Une analyse de couleur indépendante du modèle a été ajoutée **après** ce résultat. Sur
+30 autres photos dégradées, les réponses fausses affirmées passent de 3 à 0. En échange, l'assistant
+demande quatre fois de confirmer la couleur, dont une fois sans nécessité. Les 150 scénarios
+ci-dessous n'ont pas été relancés depuis cet ajout.
+
+Les 150 scénarios principaux ont servi à trouver et corriger les défauts. Leur score final ne mesure
+donc pas la fiabilité :
+
+| Réponses aux 150 scénarios | Jugées mot à mot | Reformulation admise |
 |---|---|---|
-| `OLLAMA_BASE_URL` | `http://localhost:11434` | URL de l'API Ollama |
-| `OLLAMA_EMBED_MODEL` | `bge-m3:latest` | embeddings texte/tableaux |
-| `OLLAMA_VISION_MODEL` | `qwen2.5vl:7b` | description optionnelle des images |
-| `OLLAMA_AGENT_MODEL` | `qwen3.5:9b` | raisonnement et appels d'outils |
-| `OLLAMA_AGENT_REASONING` | `false` | désactive le raisonnement long pour l'interface |
-| `OLLAMA_AGENT_NUM_PREDICT` | `700` | longueur maximale de la réponse de l'agent |
-| `OLLAMA_AGENT_TIMEOUT` | `180` | délai maximal d'un appel Ollama, en secondes |
-| `CLIP_MODEL` | `openai/clip-vit-base-patch32` | embeddings texte-image |
-| `QDRANT_URL` | vide | serveur Qdrant ; vide = stockage local |
-| `TEXT_TOP_K` | `5` | passages textuels récupérés |
-| `IMAGE_TOP_K` | `4` | images récupérées |
-| `ENABLE_VLM_CAPTIONS` | `false` | descriptions Qwen2.5-VL à l'indexation |
-| `MAINTENANCE_USER_ID` | `technicien-demo-01` | utilisateur fictif autorisé par MCP |
-| `MAINTENANCE_APPROVAL_SECRET` | secret de démonstration | signature des approbations ; à changer |
+| Premier passage | 124 | 131 |
+| Après correction du code | 142 | 150 |
 
-## Limites connues
+La correction du code apporte 18 à 19 scénarios, et la règle de jugement assouplie 7 à 8.
 
-- `pdfplumber` fonctionne bien sur les tableaux réguliers mais peut échouer sur des tableaux très
-  graphiques ou sans bordures.
-- CLIP est surtout performant sur les concepts visuels ; le texte minuscule dans une image demande
-  un OCR spécialisé.
-- Les citations sont fondées sur les éléments récupérés, mais une validation humaine reste utile pour
-  toute décision importante.
-- Le prototype local ne met pas encore en œuvre l'authentification ni les groupes d'accès du cahier
-  des charges MAINTiDOC étendu.
-- Le checkpointer LangGraph est en mémoire : une approbation en attente est perdue au redémarrage de
-  Streamlit. Une persistance durable reste nécessaire pour un déploiement réel.
-- Le serveur MCP et ses historiques sont fictifs ; ils ne pilotent aucun système de maintenance réel.
-- Le premier chargement de CLIP peut prendre plusieurs minutes en raison du téléchargement du modèle.
+- Aucune fuite entre groupes et aucun ticket sans approbation dans ces tests.
+- Questions visuelles : 30/30 avec les images, 10/30 en texte seul.
+- Latence p95 : 17,8 s pour une question textuelle, 33,7 s avec une image (objectif de 30 s dépassé).
+- Réponses textuelles : 40/40 avec ou sans reranker. **Sur ce corpus, le reranker améliore le
+  classement des passages, pas les réponses finales.**
 
-## Source du PDF de démonstration
+L'exactitude, la complétude et la fidélité restent à annoter à la main. Détails et méthode :
+[docs/evaluation.md](docs/evaluation.md).
 
-UNICEF Bulgaria, *Annual Report 2024* :
-https://www.unicef.org/bulgaria/en/media/21401/file/Annual%20Report%20UNICEF%20Bulgaria%202024_EN.pdf
+## Sécurité
 
+- **Accès.** Le filtre par groupe est dans la requête Qdrant, puis revérifié à l'ouverture d'un
+  fichier et à chaque appel du serveur MCP.
+- **Comptes.** Mots de passe hachés avec scrypt, jetons signés valables 60 minutes, connexions et
+  demandes limitées.
+- **Ticket.** L'approbation est liée à l'utilisateur et au contenu exact. Une clé d'idempotence
+  évite les doublons.
+- **Injection.** Documents, photos et réponses MCP sont traités comme des données. Les instructions
+  repérées sont retirées et signalées.
+- **Budgets.** 60 secondes, 6 appels au modèle et 3 appels MCP au maximum par demande.
+- **Journaux.** Versions, durées et accès, sans question ni réponse. Photos supprimées après 7 jours
+  et journaux après 90 jours.
+
+La CI vérifie le style, les tests, les secrets dans l'historique Git et les dépendances.
+
+## Structure du dépôt
+
+```text
+app.py                 interface Streamlit, cliente de l'API
+src/maintidoc/
+  api.py               routes, sessions, quotas
+  workflow.py          graphe LangGraph
+  retrieval.py         recherche, fusion RRF et reclassement
+  extraction.py        texte, tableaux, figures et OCR
+  vector_store.py      Qdrant et filtre par groupe
+  reranker.py          choix et chargement du reranker
+  mcp_server.py        outils de maintenance
+  security.py          comptes, jetons, filtre d'injection
+  storage.py           SQLite ou PostgreSQL, disque ou MinIO
+prompts/               prompts versionnés en YAML
+scripts/               corpus, comptes, entraînement, évaluation, captures
+data/corpus/           49 PDF synthétiques et leur manifeste
+data/reranker/         exemples d'entraînement, de validation et de test
+data/evaluation/       150 scénarios et photos
+reports/               résultats mesurés
+docs/                  cadrage, limites, démonstration, évaluation
+tests/                 tests unitaires, d'intégration et de sécurité
+```
+
+```bash
+make test
+make lint
+```
+
+## Couverture du cahier des charges
+
+| Exigence | État | Précision |
+|---|---|---|
+| Corpus de 30 à 50 documents, deux familles | Fait | 49 PDF synthétiques et un rapport réel |
+| Extraction du texte, des tableaux, des figures et OCR | Fait | Tesseract, en français |
+| Recherche texte et image, fusion et reclassement | Fait | Qdrant, RRF, reranker |
+| Citations vers la page et la figure | Fait | Fichier ouvrable selon les droits |
+| Fine-tuning du reranker et comparaison | **Partiel** | Résultats mesurés ; relecture humaine des exemples à faire |
+| Workflow LangGraph et serveur MCP | Fait | Trois outils, contrôle à chaque appel |
+| Ticket après approbation, sans doublon | Fait | Accord lié à l'utilisateur et au contenu |
+| Prompts versionnés, sorties Pydantic | Fait | Versions jointes à chaque exécution |
+| Gestion de l'incertitude | Fait | Précision demandée ou abstention |
+| Droits par utilisateur et groupe | Fait | Comptes fictifs, sans annuaire d'entreprise |
+| Tests d'injection : texte, image, MCP | Fait | Ne garantit pas la résistance à toute attaque |
+| Budgets et quotas | Fait | Temps, appels, tailles, demandes par heure |
+| Chiffrement des données | **Non fait** | HTTP local, disque non chiffré par l'application |
+| Restriction des destinations réseau | **Partiel** | Services internes non exposés, sorties non filtrées |
+| Évaluation sur 150 scénarios | **Partiel** | Jugement par règles ; annotation humaine à faire |
+| Docker Compose, PostgreSQL, MinIO, MLflow | Fait | Démonstration locale |
+| CI : tests, secrets, dépendances | Fait | GitHub Actions |
+| Surveillance et retour arrière | **Partiel** | Journaux et versions, sans alerte automatique |
+
+## Limites
+
+MAINTiDOC est une aide documentaire. Il ne pilote aucun équipement, ne garantit aucun diagnostic et
+ne remplace ni les procédures de sécurité ni un technicien habilité. Le corpus est synthétique : les
+résultats ne préjugent pas de ceux obtenus sur de vrais manuels. Voir la
+[fiche de limites](docs/fiche_limites.md).
+
+## Source du document réel
+
+UNICEF Bulgaria, [Annual Report 2024](https://www.unicef.org/bulgaria/en/media/21401/file/Annual%20Report%20UNICEF%20Bulgaria%202024_EN.pdf),
+utilisé comme document secondaire pour tester l'extraction.
