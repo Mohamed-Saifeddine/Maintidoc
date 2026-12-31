@@ -46,12 +46,13 @@ def reranker_source(config: Settings) -> str | None:
     selection = config.root_dir / SELECTION_FILE
     if selection.exists():
         variant = json.loads(selection.read_text(encoding="utf-8"))["variant"]
-        if variant == "sans_reranker":
-            return None
         adapted = selection.parent / "adapte"
-        # Les poids adaptés ne sont pas dans Git : sans eux, on garde le modèle d'origine.
         if variant == "adapte" and (adapted / "config.json").exists():
             return str(adapted)
+        # Les poids adaptés ne sont pas dans Git. Sans eux, l'ordre de la recherche est gardé :
+        # sur la validation comme sur le test, il fait mieux que le modèle d'origine.
+        if variant != "origine":
+            return None
     return config.reranker_model
 
 

@@ -1,0 +1,15 @@
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!prompts
+!app.py
+!.streamlit
+!scripts/setup_ocr.py
+!data/corpus
+!data/source
+!data/users.json
+!data/maintenance_seed.json
+**/__pycache__
+**/*.egg-info

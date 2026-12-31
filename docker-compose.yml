@@ -1,13 +1,99 @@
+# Ollama reste sur l'hôte. Seules l'API, l'interface et MLflow sont publiées, sur cette machine.
+name: maintidoc
+
+x-app: &app
+  build: .
+  image: maintidoc:1.0
+  restart: unless-stopped
+
 services:
-  qdrant:
-    image: qdrant/qdrant:v1.12.6
-    ports:
-      - "6333:6333"
-      - "6334:6334"
+  api:
+    <<: *app
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    environment:
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      QDRANT_URL: http://qdrant:6333
+      DATABASE_URL: postgresql+psycopg://maintidoc:${POSTGRES_PASSWORD:?lancez scripts/init_docker_env.py}@postgres:5432/maintidoc
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY: maintidoc
+      MINIO_SECRET_KEY: ${MINIO_PASSWORD:?lancez scripts/init_docker_env.py}
+      MAINTENANCE_APPROVAL_SECRET: ${MAINTENANCE_APPROVAL_SECRET:?lancez scripts/init_docker_env.py}
+      MAINTENANCE_DB_PATH: /app/state/maintenance.db
+    extra_hosts: ["host.docker.internal:host-gateway"]
     volumes:
-      - qdrant_data:/qdrant/storage
+      - extracted:/app/data/extracted
+      - uploads:/app/data/uploads
+      - state:/app/state
+      - hf_cache:/home/maintidoc/.cache/huggingface
+      - ./models/reranker:/app/models/reranker:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+      minio: {condition: service_healthy}
+      qdrant: {condition: service_started}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/health').raise_for_status()"]
+      interval: 15s
+      timeout: 10s
+      start_period: 40s
+      retries: 5
+
+  ui:
+    <<: *app
+    command: ["streamlit", "run", "app.py", "--server.address", "0.0.0.0", "--server.port", "8501"]
+    ports: ["127.0.0.1:${UI_PORT:-8501}:8501"]
+    environment:
+      MAINTIDOC_API_URL: http://api:8000
+    depends_on:
+      api: {condition: service_healthy}
+
+  qdrant:
+    image: qdrant/qdrant:v1.16.3
+    volumes: ["qdrant:/qdrant/storage"]
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: maintidoc
+      POSTGRES_DB: maintidoc
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?lancez scripts/init_docker_env.py}
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U maintidoc"]
+      interval: 5s
+      retries: 12
+    restart: unless-stopped
+
+  # Fork communautaire : MinIO ne distribue plus d'image officielle sans licence. Aucun port publié.
+  minio:
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372
+    command: ["server", "/data"]
+    environment:
+      MINIO_ROOT_USER: maintidoc
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD:?lancez scripts/init_docker_env.py}
+    volumes: ["minio:/data"]
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      retries: 12
+    restart: unless-stopped
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.19.0
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts
+    ports: ["127.0.0.1:${MLFLOW_PORT:-5001}:5000"]
+    volumes: ["mlflow:/mlflow"]
     restart: unless-stopped
 
 volumes:
-  qdrant_data:
-
+  extracted:
+  uploads:
+  state:
+  hf_cache:
+  qdrant:
+  postgres:
+  minio:
+  mlflow:

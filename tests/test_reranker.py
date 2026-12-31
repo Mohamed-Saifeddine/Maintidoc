@@ -33,8 +33,12 @@ def test_variant_selected_on_validation_is_used(selected) -> None:
     assert reranker_version(config) == "adapte:adapte"
 
 
-def test_original_model_is_used_without_adapted_weights(selected) -> None:
-    config = selected("adapte")
+def test_search_order_is_kept_without_adapted_weights(selected) -> None:
+    assert reranker_source(selected("adapte")) is None
+
+
+def test_original_model_is_used_when_selected(selected) -> None:
+    config = selected("origine")
     assert reranker_source(config) == config.reranker_model
 
 
