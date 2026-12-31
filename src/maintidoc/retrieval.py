@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 from maintidoc.config import Settings
 from maintidoc.embeddings import ClipEncoder, OllamaTextEmbedder
 from maintidoc.models import SearchHit
+from maintidoc.reranker import get_reranker
 from maintidoc.vector_store import QdrantVectorStore
 
 
@@ -28,7 +31,19 @@ class MultimodalRetriever:
 
     def search_text(self, query: str, limit: int | None = None) -> list[SearchHit]:
         vector = self.text_embedder.embed_query(query)
-        return self.store.search_text(vector, limit or self.config.text_top_k)
+        limit = limit or self.config.text_top_k
+        candidates = self.store.search_text(
+            vector, max(limit, 12) if self.config.reranker_enabled else limit
+        )
+        if not self.config.reranker_enabled or len(candidates) < 2:
+            return candidates
+        checkpoint = self.config.reranker_checkpoint
+        scores = get_reranker(Path(checkpoint) if checkpoint else None).scores(
+            query, [hit.content for hit in candidates]
+        )
+        # Preserve Qdrant similarity scores used by the workflow's evidence checks.
+        order = sorted(range(len(scores)), key=scores.__getitem__, reverse=True)
+        return [candidates[index] for index in order[:limit]]
 
     def search_images(self, query: str, limit: int | None = None) -> list[SearchHit]:
         vector = self.clip.embed_text(query)

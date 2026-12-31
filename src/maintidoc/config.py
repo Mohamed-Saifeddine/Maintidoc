@@ -46,6 +46,8 @@ class Settings:
     chunk_overlap: int = int(os.getenv("CHUNK_OVERLAP", "120"))
     text_top_k: int = int(os.getenv("TEXT_TOP_K", "5"))
     image_top_k: int = int(os.getenv("IMAGE_TOP_K", "4"))
+    reranker_enabled: bool = _as_bool(os.getenv("RERANKER_ENABLED"))
+    reranker_checkpoint: str = os.getenv("RERANKER_CHECKPOINT", "")
     enable_vlm_captions: bool = _as_bool(os.getenv("ENABLE_VLM_CAPTIONS"), False)
     max_images_per_document: int = int(os.getenv("MAX_IMAGES_PER_DOCUMENT", "40"))
     approval_secret: str = os.getenv(

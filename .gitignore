@@ -10,4 +10,5 @@ data/qdrant/
 data/extracted/
 data/uploads/
 data/maintenance.db*
+artifacts/
 
