@@ -1,0 +1,3683 @@
+﻿id;ensemble;question;positive;negative;answer;question_correcte;bon_passage_correct;piege_correct;commentaire
+PUMP-B:piece:0081:0;train;Quelle est la référence de la pièce sonde de température pour PUMP-B ?;"Procédure de maintenance - Pompe doseuse à membrane PUMP-B (version 1.0), page 2
+| Pièce | Référence |
+| --- | --- |
+| Garniture mécanique | PB-5585-1 |
+| Filtre d'aspiration | PB-6032-2 |
+| Roulement avant | PB-2943-3 |
+| Joint torique | PB-5123-4 |
+| Sonde de température | PB-4234-5 |";"Procédure de maintenance - Pompe centrifuge de refroidissement PUMP-A (version 1.0), page 2
+Procédure de maintenance - Pompe centrifuge de refroidissement PUMP-A - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Pièces de rechange de PUMP-A
+Pièce
+Référence
+Garniture mécanique
+PA-9754-1
+Filtre d'aspiration
+PA-9636-2
+Roulement avant
+PA-9273-3
+Joint torique
+PA-4951-4
+Sonde de température
+PA-4802-5";PB-4234-5;;;;
+CONVEYOR-C:caracteristique:0300:0;train;Quelle est la valeur de vitesse nominale de transport pour CONVEYOR-C ?;"Manuel - Convoyeur à rouleaux motorisés CONVEYOR-C (version 1.0), page 1
+| Caractéristique | Valeur pour CONVEYOR-C |
+| --- | --- |
+| Vitesse nominale de transport | 28 m/min |
+| Charge maximale par mètre | 142 kg/m |
+| Puissance du motoréducteur | 12 kW |
+| Longueur maximale d'un tronçon | 8 m |
+| Tension de réglage de l'entraînement | 216 N |
+| Niveau sonore à un mètre | 68 dB(A) |
+| Inclinaison maximale | 30 degrés |
+| Couple de serrage des paliers | 30 N·m |
+| Jeu latéral admissible | 22 mm |";"Manuel - Convoyeur à bande légère CONVEYOR-A (version 1.0), page 1
+Manuel - Convoyeur à bande légère CONVEYOR-A - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Manuel - Convoyeur à bande légère CONVEYOR-A
+Document synthétique de démonstration - équipement fictif
+Ce manuel décrit l'équipement CONVEYOR-A, installé sous les identifiants CONVEYOR-A-005.
+Toute intervention exige la consignation électrique et mécanique de l'équipement par une personne
+habilitée.
+Caractéristiques techniques de CONVEYOR-A
+Caractéristique
+Valeur pour CONVEYOR-A
+Vitesse nominale de transport
+83 m/min
+Charge maximale par mètre
+193 kg/m
+Puissance du motoréducteur
+16 kW
+Longueur maximale d'un tronçon
+8 m
+Tension de réglage de l'entraînement
+356 N
+Niveau sonore à un mètre
+63 dB(A)
+Inclinaison maximale
+17 degrés
+Couple de serrage des paliers
+64 N·m
+Jeu latéral admissible
+2 mm";28 m/min;;;;
+PUMP-E:caracteristique:0179:0;test;Peux-tu m'indiquer puissance du moteur de l'équipement PUMP-E ?;"Manuel - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+Manuel - Pompe à engrenages pour huile PUMP-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Manuel - Pompe à engrenages pour huile PUMP-E
+Document synthétique de démonstration - équipement fictif
+Ce manuel décrit l'équipement PUMP-E, installé sous les identifiants PUMP-E-020. Toute
+intervention exige la consignation électrique et mécanique de l'équipement par une personne
+habilitée.
+Caractéristiques techniques de PUMP-E
+Caractéristique
+Valeur pour PUMP-E
+Débit nominal
+157 m³/h
+Pression maximale de service
+3 bar
+Puissance du moteur
+40 kW
+Température maximale du fluide
+116 °C
+Vitesse de rotation nominale
+2134 tr/min
+Niveau sonore à un mètre
+64 dB(A)
+Masse à vide
+481 kg
+Couple de serrage des boulons du corps
+36 N·m
+Seuil de vibration admissible
+86 µm";"Fiche des alarmes - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+| Code | Signification sur PUMP-E | Action recommandée |
+| --- | --- | --- |
+| E-10 | vanne d'aspiration fermée | ouvrir la vanne d'aspiration |
+| E-12 | phase d'alimentation manquante | faire contrôler l'alimentation par un électricien |
+| E-20 | huile de lubrification dégradée | vidanger puis remplacer l'huile |
+| E-31 | joint d'étanchéité usé | remplacer le joint d'étanchéité |
+| E-42 | débit inférieur au seuil minimal | rechercher une obstruction dans l'aspiration |
+| E-55 | cavitation détectée | augmenter la pression disponible à l'aspiration |
+| E-70 | tension d'alimentation instable | mesurer la tension aux bornes du coffret |";40 kW;;;;
+PUMP-E:caracteristique:0185:1;test;Pour régler PUMP-E, quelle est la donnée seuil de vibration admissible ?;"Manuel - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+| Caractéristique | Valeur pour PUMP-E |
+| --- | --- |
+| Débit nominal | 157 m³/h |
+| Pression maximale de service | 3 bar |
+| Puissance du moteur | 40 kW |
+| Température maximale du fluide | 116 °C |
+| Vitesse de rotation nominale | 2134 tr/min |
+| Niveau sonore à un mètre | 64 dB(A) |
+| Masse à vide | 481 kg |
+| Couple de serrage des boulons du corps | 36 N·m |
+| Seuil de vibration admissible | 86 µm |";"Manuel - Pompe à engrenages pour huile PUMP-E (version 1.0), page 2
+| Signal | Signification sur PUMP-E | Action |
+| --- | --- | --- |
+| Voyant orange fixe | maintenance préventive à échéance | planifier l'entretien périodique |
+| Voyant orange clignotant | niveau de liquide trop bas | vérifier le niveau du réservoir d'alimentation |
+| Voyant rouge fixe | marche à sec détectée | arrêter la pompe et réamorcer le circuit |
+| Voyant rouge clignotant | fuite détectée à la garniture mécanique | consigner la pompe et inspecter la garniture |
+| Voyant bleu fixe | filtre d'aspiration encrassé | remplacer la cartouche du filtre |
+| Voyant blanc clignotant | vibrations anormales du palier | mesurer les vibrations et contrôler l'alignement |";86 µm;;;;
+PUMP-B:intervalle:0070:0;train;Tous les combien faut-il faire : essai de la soupape de sécurité sur PUMP-B ?;"Procédure de maintenance - Pompe doseuse à membrane PUMP-B (version 1.0), page 1
+Procédure de maintenance - Pompe doseuse à membrane PUMP-B - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Procédure de maintenance - Pompe doseuse à
+membrane PUMP-B
+Document synthétique de démonstration - équipement fictif
+Plan de maintenance préventive de PUMP-B.
+Opération
+Intervalle
+Contrôle de la garniture mécanique
+4000 heures
+Remplacement du filtre d'aspiration
+3650 heures
+Graissage des roulements
+4200 heures
+Vérification de l'alignement moteur-pompe
+5000 heures
+Étalonnage du capteur de pression
+4150 heures
+Vidange du carter
+1050 heures
+Nettoyage des ailettes du moteur
+1650 heures
+Essai de la soupape de sécurité
+1100 heures
+Déroulement
+1. Prévenir l'exploitation et arrêter PUMP-B.
+2. Consigner les énergies et vérifier l'absence de tension.
+3. Réaliser l'opération prévue puis noter les mesures relevées.
+4. Retirer la consignation et effectuer un essai à vide.";"Procédure de maintenance - Pompe centrifuge de refroidissement PUMP-A (version 1.0), page 1
+Procédure de maintenance - Pompe centrifuge de refroidissement PUMP-A - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Procédure de maintenance - Pompe centrifuge de
+refroidissement PUMP-A
+Document synthétique de démonstration - équipement fictif
+Plan de maintenance préventive de PUMP-A.
+Opération
+Intervalle
+Contrôle de la garniture mécanique
+300 heures
+Remplacement du filtre d'aspiration
+4750 heures
+Graissage des roulements
+900 heures
+Vérification de l'alignement moteur-pompe
+5650 heures
+Étalonnage du capteur de pression
+5850 heures
+Vidange du carter
+5600 heures
+Nettoyage des ailettes du moteur
+1050 heures
+Essai de la soupape de sécurité
+1550 heures
+Déroulement
+1. Prévenir l'exploitation et arrêter PUMP-A.
+2. Consigner les énergies et vérifier l'absence de tension.
+3. Réaliser l'opération prévue puis noter les mesures relevées.
+4. Retirer la consignation et effectuer un essai à vide.";1100 heures;;;;
+CONVEYOR-A:intervalle:0234:1;train;Quel est l'intervalle pour contrôle de l'alignement de CONVEYOR-A ?;"Procédure de maintenance - Convoyeur à bande légère CONVEYOR-A (version 1.0), page 1
+| Opération | Intervalle |
+| --- | --- |
+| Contrôle de la tension d'entraînement | 400 heures |
+| Graissage des paliers | 4550 heures |
+| Essai des arrêts d'urgence | 4450 heures |
+| Contrôle de l'usure des éléments porteurs | 2950 heures |
+| Nettoyage des cellules photoélectriques | 3550 heures |
+| Vidange du réducteur | 3750 heures |
+| Vérification des capots de protection | 3050 heures |
+| Contrôle de l'alignement | 4800 heures |";"Procédure de maintenance - Convoyeur à rouleaux motorisés CONVEYOR-C (version 1.0), page 1
+| Opération | Intervalle |
+| --- | --- |
+| Contrôle de la tension d'entraînement | 4950 heures |
+| Graissage des paliers | 3100 heures |
+| Essai des arrêts d'urgence | 4150 heures |
+| Contrôle de l'usure des éléments porteurs | 5100 heures |
+| Nettoyage des cellules photoélectriques | 5850 heures |
+| Vidange du réducteur | 3200 heures |
+| Vérification des capots de protection | 4350 heures |
+| Contrôle de l'alignement | 250 heures |";4800 heures;;;;
+CONVEYOR-E:alarme:0379:2;test;Quelle intervention prévoir après un E-42 sur CONVEYOR-E ?;"Fiche des alarmes - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 1
+Fiche des alarmes - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Fiche des alarmes - Convoyeur aérien à chaîne
+CONVEYOR-E
+Document synthétique de démonstration - équipement fictif
+Codes affichés par le coffret de CONVEYOR-E. Un même code peut avoir un autre sens sur un autre
+équipement.
+Code
+Signification sur CONVEYOR-E
+Action recommandée
+E-10
+niveau d'huile du réducteur insuffisant
+compléter l'huile du réducteur
+E-12
+palier de tête en surchauffe
+graisser ou remplacer le palier de tête
+E-20
+câble d'arrêt d'urgence distendu
+retendre le câble d'arrêt d'urgence
+E-31
+tapis ou élément porteur déchiré
+remplacer la section endommagée
+E-42
+vitesse hors tolérance
+recalibrer la consigne de vitesse
+E-55
+cellule photoélectrique masquée
+nettoyer la cellule photoélectrique
+E-70
+rupture d'un maillon ou d'une agrafe
+arrêter la ligne et remplacer la pièce rompue";"Manuel - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 1
+Manuel - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Manuel - Convoyeur aérien à chaîne CONVEYOR-E
+Document synthétique de démonstration - équipement fictif
+Ce manuel décrit l'équipement CONVEYOR-E, installé sous les identifiants CONVEYOR-E-042.
+Toute intervention exige la consignation électrique et mécanique de l'équipement par une personne
+habilitée.
+Caractéristiques techniques de CONVEYOR-E
+Caractéristique
+Valeur pour CONVEYOR-E
+Vitesse nominale de transport
+95 m/min
+Charge maximale par mètre
+191 kg/m
+Puissance du motoréducteur
+26 kW
+Longueur maximale d'un tronçon
+31 m
+Tension de réglage de l'entraînement
+1882 N
+Niveau sonore à un mètre
+59 dB(A)
+Inclinaison maximale
+28 degrés
+Couple de serrage des paliers
+106 N·m
+Jeu latéral admissible
+26 mm";vitesse hors tolérance;;;;
+CONVEYOR-D:voyant:0328:0;validation;CONVEYOR-D : signification du voyant orange fixe ?;"Manuel - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 2
+Manuel - Convoyeur à vis sans fin CONVEYOR-D - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Panneau de commande de CONVEYOR-D
+Figure 1 - Panneau de commande CONVEYOR-D, voyant orange allumé.
+Signal
+Signification sur CONVEYOR-D
+Action
+Voyant orange fixe
+défaut d'alignement latéral
+recentrer l'élément transporteur
+Voyant orange clignotant
+température du réducteur élevée
+contrôler le niveau d'huile du
+réducteur
+Voyant rouge fixe
+mode manuel sélectionné
+repasser en mode automatique après
+contrôle
+Voyant rouge clignotant
+arrêt d'urgence enclenché
+identifier la cause puis réarmer le
+bouton
+Voyant bleu fixe
+surcharge du moteur d'entraînement
+réduire la charge et mesurer
+l'intensité
+Voyant blanc clignotant
+capot de protection ouvert
+refermer le capot et contrôler
+l'interrupteur";"Manuel - Pompe à vide à palettes PUMP-D (version 1.0), page 2
+Manuel - Pompe à vide à palettes PUMP-D - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Panneau de commande de PUMP-D
+Figure 1 - Panneau de commande PUMP-D, voyant orange allumé.
+Signal
+Signification sur PUMP-D
+Action
+Voyant orange fixe
+surpression au refoulement
+contrôler l'ouverture de la vanne de
+refoulement
+Voyant orange clignotant
+fuite détectée à la garniture
+mécanique
+consigner la pompe et inspecter la
+garniture
+Voyant rouge fixe
+filtre d'aspiration encrassé
+remplacer la cartouche du filtre
+Voyant rouge clignotant
+maintenance préventive à échéance
+planifier l'entretien périodique
+Voyant bleu fixe
+pilotage à distance actif
+vérifier la supervision avant toute
+intervention
+Voyant blanc clignotant
+marche à sec détectée
+arrêter la pompe et réamorcer le
+circuit";défaut d'alignement latéral;;;;
+CONVEYOR-E:caracteristique:0390:2;test;Selon la documentation, jeu latéral admissible de CONVEYOR-E est de combien ?;"Manuel - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 1
+| Caractéristique | Valeur pour CONVEYOR-E |
+| --- | --- |
+| Vitesse nominale de transport | 95 m/min |
+| Charge maximale par mètre | 191 kg/m |
+| Puissance du motoréducteur | 26 kW |
+| Longueur maximale d'un tronçon | 31 m |
+| Tension de réglage de l'entraînement | 1882 N |
+| Niveau sonore à un mètre | 59 dB(A) |
+| Inclinaison maximale | 28 degrés |
+| Couple de serrage des paliers | 106 N·m |
+| Jeu latéral admissible | 26 mm |";"Manuel - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 3
+Manuel - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 3
+Document synthétique de démonstration - équipement fictif
+Schéma de principe de CONVEYOR-E
+1
+Motoréducteur M1
+2
+Entraînement T1
+3
+Module CONVEYOR-E
+4
+Capteur S1
+5
+Sortie Z2
+Schéma de principe CONVEYOR-E
+Figure 2 - Les cinq repères du schéma CONVEYOR-E suivent le sens du flux, du repère 1 au repère
+5. Le repère 4 désigne le capteur.";26 mm;;;;
+CONVEYOR-E:voyant:0373:2;test;Que dois-je faire si le voyant bleu fixe apparaît sur CONVEYOR-E ?;"Manuel - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 2
+Manuel - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Panneau de commande de CONVEYOR-E
+Figure 1 - Panneau de commande CONVEYOR-E, voyant orange allumé.
+Signal
+Signification sur CONVEYOR-E
+Action
+Voyant orange fixe
+température du réducteur élevée
+contrôler le niveau d'huile du
+réducteur
+Voyant orange clignotant
+défaut du capteur de fin de course
+nettoyer et tester le capteur de fin de
+course
+Voyant rouge fixe
+surcharge du moteur d'entraînement
+réduire la charge et mesurer
+l'intensité
+Voyant rouge clignotant
+capot de protection ouvert
+refermer le capot et contrôler
+l'interrupteur
+Voyant bleu fixe
+graissage à échéance
+effectuer le graissage des paliers
+Voyant blanc clignotant
+bourrage en zone de transfert
+consigner le convoyeur et dégager
+les produits";"Procédure de maintenance - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 1
+Procédure de maintenance - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Procédure de maintenance - Convoyeur aérien à
+chaîne CONVEYOR-E
+Document synthétique de démonstration - équipement fictif
+Plan de maintenance préventive de CONVEYOR-E.
+Opération
+Intervalle
+Contrôle de la tension d'entraînement
+5950 heures
+Graissage des paliers
+2200 heures
+Essai des arrêts d'urgence
+5750 heures
+Contrôle de l'usure des éléments porteurs
+400 heures
+Nettoyage des cellules photoélectriques
+2950 heures
+Vidange du réducteur
+4850 heures
+Vérification des capots de protection
+3550 heures
+Contrôle de l'alignement
+3700 heures
+Déroulement
+1. Prévenir l'exploitation et arrêter CONVEYOR-E.
+2. Consigner les énergies et vérifier l'absence de tension.
+3. Réaliser l'opération prévue puis noter les mesures relevées.
+4. Retirer la consignation et effectuer un essai à vide.";graissage à échéance;;;;
+PUMP-E:alarme:0171:0;test;Le coffret de PUMP-E indique E-12, de quoi s'agit-il ?;"Fiche des alarmes - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+| Code | Signification sur PUMP-E | Action recommandée |
+| --- | --- | --- |
+| E-10 | vanne d'aspiration fermée | ouvrir la vanne d'aspiration |
+| E-12 | phase d'alimentation manquante | faire contrôler l'alimentation par un électricien |
+| E-20 | huile de lubrification dégradée | vidanger puis remplacer l'huile |
+| E-31 | joint d'étanchéité usé | remplacer le joint d'étanchéité |
+| E-42 | débit inférieur au seuil minimal | rechercher une obstruction dans l'aspiration |
+| E-55 | cavitation détectée | augmenter la pression disponible à l'aspiration |
+| E-70 | tension d'alimentation instable | mesurer la tension aux bornes du coffret |";"Procédure de maintenance - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 2
+Procédure de maintenance - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Pièces de rechange de CONVEYOR-E
+Pièce
+Référence
+Capteur de fin de course
+CE-6354-1
+Palier de tête
+CE-9143-2
+Courroie d'entraînement
+CE-2779-3
+Cellule photoélectrique
+CE-2879-4
+Bouton d'arrêt d'urgence
+CE-1228-5";phase d'alimentation manquante;;;;
+CONVEYOR-E:symptome:0400:1;test;Origine la plus fréquente quand les produits se mettent en travers sur CONVEYOR-E ?;"Guide de dépannage - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 1
+Guide de dépannage - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Convoyeur aérien à chaîne
+CONVEYOR-E
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur CONVEYOR-E et causes à contrôler.
+Symptôme : le convoyeur s'arrête sans message d'alarme. Cause la plus fréquente sur
+CONVEYOR-E : une lubrification insuffisante de l'entraînement. Confirmer par un contrôle avant de
+démonter.
+Symptôme : les produits se mettent en travers. Cause la plus fréquente sur CONVEYOR-E : un
+châssis hors niveau. Confirmer par un contrôle avant de démonter.
+Symptôme : un grincement apparaît au démarrage. Cause la plus fréquente sur CONVEYOR-E :
+un paramètre de rampe trop court. Confirmer par un contrôle avant de démonter.
+Symptôme : la vitesse varie sous charge. Cause la plus fréquente sur CONVEYOR-E : un rouleau
+de retour grippé. Confirmer par un contrôle avant de démonter.
+Symptôme : l'élément porteur dévie d'un côté. Cause la plus fréquente sur CONVEYOR-E : un
+connecteur de sécurité oxydé. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur chauffe à vide. Cause la plus fréquente sur CONVEYOR-E : un frein qui
+reste partiellement serré. Confirmer par un contrôle avant de démonter.";"Manuel - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 1
+| Caractéristique | Valeur pour CONVEYOR-E |
+| --- | --- |
+| Vitesse nominale de transport | 95 m/min |
+| Charge maximale par mètre | 191 kg/m |
+| Puissance du motoréducteur | 26 kW |
+| Longueur maximale d'un tronçon | 31 m |
+| Tension de réglage de l'entraînement | 1882 N |
+| Niveau sonore à un mètre | 59 dB(A) |
+| Inclinaison maximale | 28 degrés |
+| Couple de serrage des paliers | 106 N·m |
+| Jeu latéral admissible | 26 mm |";un châssis hors niveau;;;;
+CONVEYOR-D:caracteristique:0342:0;validation;Combien vaut charge maximale par mètre sur CONVEYOR-D ?;"Manuel - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 1
+| Caractéristique | Valeur pour CONVEYOR-D |
+| --- | --- |
+| Vitesse nominale de transport | 26 m/min |
+| Charge maximale par mètre | 290 kg/m |
+| Puissance du motoréducteur | 15 kW |
+| Longueur maximale d'un tronçon | 51 m |
+| Tension de réglage de l'entraînement | 379 N |
+| Niveau sonore à un mètre | 71 dB(A) |
+| Inclinaison maximale | 22 degrés |
+| Couple de serrage des paliers | 66 N·m |
+| Jeu latéral admissible | 3 mm |";"Fiche des alarmes - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 1
+Fiche des alarmes - Convoyeur à vis sans fin CONVEYOR-D - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Fiche des alarmes - Convoyeur à vis sans fin
+CONVEYOR-D
+Document synthétique de démonstration - équipement fictif
+Codes affichés par le coffret de CONVEYOR-D. Un même code peut avoir un autre sens sur un autre
+équipement.
+Code
+Signification sur CONVEYOR-D
+Action recommandée
+E-10
+palier de tête en surchauffe
+graisser ou remplacer le palier de tête
+E-12
+cellule photoélectrique masquée
+nettoyer la cellule photoélectrique
+E-20
+variateur en défaut thermique
+nettoyer le ventilateur du variateur
+E-31
+glissement de l'entraînement
+contrôler l'usure du tambour ou du pignon
+E-42
+rupture d'un maillon ou d'une agrafe
+arrêter la ligne et remplacer la pièce rompue
+E-55
+câble d'arrêt d'urgence distendu
+retendre le câble d'arrêt d'urgence
+E-70
+niveau d'huile du réducteur insuffisant
+compléter l'huile du réducteur";290 kg/m;;;;
+CONVEYOR-A:piece:0245:2;train;Je dois commander : bouton d'arrêt d'urgence pour CONVEYOR-A.;"Procédure de maintenance - Convoyeur à bande légère CONVEYOR-A (version 1.0), page 2
+| Pièce | Référence |
+| --- | --- |
+| Capteur de fin de course | CA-9121-1 |
+| Palier de tête | CA-8466-2 |
+| Courroie d'entraînement | CA-1221-3 |
+| Cellule photoélectrique | CA-2015-4 |
+| Bouton d'arrêt d'urgence | CA-7630-5 |";"Manuel - Convoyeur à bande légère CONVEYOR-A (version 1.0), page 2
+Manuel - Convoyeur à bande légère CONVEYOR-A - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Panneau de commande de CONVEYOR-A
+Figure 1 - Panneau de commande CONVEYOR-A, voyant orange allumé.
+Signal
+Signification sur CONVEYOR-A
+Action
+Voyant orange fixe
+bourrage en zone de transfert
+consigner le convoyeur et dégager
+les produits
+Voyant orange clignotant
+capot de protection ouvert
+refermer le capot et contrôler
+l'interrupteur
+Voyant rouge fixe
+défaut du capteur de fin de course
+nettoyer et tester le capteur de fin de
+course
+Voyant rouge clignotant
+surcharge du moteur d'entraînement
+réduire la charge et mesurer
+l'intensité
+Voyant bleu fixe
+température du réducteur élevée
+contrôler le niveau d'huile du
+réducteur
+Voyant blanc clignotant
+graissage à échéance
+effectuer le graissage des paliers";CA-7630-5;;;;
+PUMP-A:voyant:0001:2;train;Quelle action effectuer quand PUMP-A affiche un voyant orange clignotant ?;"Manuel - Pompe centrifuge de refroidissement PUMP-A (version 1.0), page 2
+Manuel - Pompe centrifuge de refroidissement PUMP-A - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Panneau de commande de PUMP-A
+Figure 1 - Panneau de commande PUMP-A, voyant orange allumé.
+Signal
+Signification sur PUMP-A
+Action
+Voyant orange fixe
+température moteur élevée
+nettoyer les ailettes et contrôler la
+ventilation
+Voyant orange clignotant
+vibrations anormales du palier
+mesurer les vibrations et contrôler
+l'alignement
+Voyant rouge fixe
+maintenance préventive à échéance
+planifier l'entretien périodique
+Voyant rouge clignotant
+filtre d'aspiration encrassé
+remplacer la cartouche du filtre
+Voyant bleu fixe
+marche à sec détectée
+arrêter la pompe et réamorcer le
+circuit
+Voyant blanc clignotant
+surpression au refoulement
+contrôler l'ouverture de la vanne de
+refoulement";"Guide de dépannage - Pompe centrifuge de refroidissement PUMP-A (version 1.0), page 1
+Guide de dépannage - Pompe centrifuge de refroidissement PUMP-A - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Pompe centrifuge de
+refroidissement PUMP-A
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur PUMP-A et causes à contrôler.
+Symptôme : la pompe démarre puis s'arrête après quelques secondes. Cause la plus fréquente
+sur PUMP-A : un roulement côté commande endommagé. Confirmer par un contrôle avant de
+démonter.
+Symptôme : le débit chute progressivement. Cause la plus fréquente sur PUMP-A : une roue
+partiellement colmatée. Confirmer par un contrôle avant de démonter.
+Symptôme : la pompe émet un claquement régulier. Cause la plus fréquente sur PUMP-A : un
+accouplement élastique usé. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur ronfle sans tourner. Cause la plus fréquente sur PUMP-A : un
+condensateur de démarrage affaibli. Confirmer par un contrôle avant de démonter.
+Symptôme : la pression oscille en continu. Cause la plus fréquente sur PUMP-A : un purgeur d'air
+bloqué. Confirmer par un contrôle avant de démonter.
+Symptôme : du liquide s'écoule sous le socle. Cause la plus fréquente sur PUMP-A : un joint
+torique pincé au montage. Confirmer par un contrôle avant de démonter.";vibrations anormales du palier;;;;
+PUMP-B:caracteristique:0055:0;train;Quelle est la valeur de pression maximale de service pour PUMP-B ?;"Manuel - Pompe doseuse à membrane PUMP-B (version 1.0), page 1
+| Caractéristique | Valeur pour PUMP-B |
+| --- | --- |
+| Débit nominal | 58 m³/h |
+| Pression maximale de service | 7 bar |
+| Puissance du moteur | 16 kW |
+| Température maximale du fluide | 125 °C |
+| Vitesse de rotation nominale | 950 tr/min |
+| Niveau sonore à un mètre | 63 dB(A) |
+| Masse à vide | 419 kg |
+| Couple de serrage des boulons du corps | 69 N·m |
+| Seuil de vibration admissible | 36 µm |";"Manuel - Pompe immergée de relevage PUMP-C (version 1.0), page 1
+| Caractéristique | Valeur pour PUMP-C |
+| --- | --- |
+| Débit nominal | 9 m³/h |
+| Pression maximale de service | 3 bar |
+| Puissance du moteur | 43 kW |
+| Température maximale du fluide | 122 °C |
+| Vitesse de rotation nominale | 1046 tr/min |
+| Niveau sonore à un mètre | 83 dB(A) |
+| Masse à vide | 310 kg |
+| Couple de serrage des boulons du corps | 82 N·m |
+| Seuil de vibration admissible | 86 µm |";7 bar;;;;
+PUMP-B:symptome:0075:1;train;Pourquoi la pression oscille en continu avec PUMP-B ?;"Guide de dépannage - Pompe doseuse à membrane PUMP-B (version 1.0), page 1
+Guide de dépannage - Pompe doseuse à membrane PUMP-B - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Pompe doseuse à membrane
+PUMP-B
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur PUMP-B et causes à contrôler.
+Symptôme : la pompe démarre puis s'arrête après quelques secondes. Cause la plus fréquente
+sur PUMP-B : un accouplement élastique usé. Confirmer par un contrôle avant de démonter.
+Symptôme : le débit chute progressivement. Cause la plus fréquente sur PUMP-B : une roue
+partiellement colmatée. Confirmer par un contrôle avant de démonter.
+Symptôme : la pompe émet un claquement régulier. Cause la plus fréquente sur PUMP-B : un
+roulement côté commande endommagé. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur ronfle sans tourner. Cause la plus fréquente sur PUMP-B : une entrée d'air
+sur la conduite d'aspiration. Confirmer par un contrôle avant de démonter.
+Symptôme : la pression oscille en continu. Cause la plus fréquente sur PUMP-B : un
+condensateur de démarrage affaibli. Confirmer par un contrôle avant de démonter.
+Symptôme : du liquide s'écoule sous le socle. Cause la plus fréquente sur PUMP-B : un purgeur
+d'air bloqué. Confirmer par un contrôle avant de démonter.";"Guide de dépannage - Pompe immergée de relevage PUMP-C (version 1.0), page 1
+Guide de dépannage - Pompe immergée de relevage PUMP-C - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Pompe immergée de relevage
+PUMP-C
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur PUMP-C et causes à contrôler.
+Symptôme : la pompe démarre puis s'arrête après quelques secondes. Cause la plus fréquente
+sur PUMP-C : une vanne de dérivation mal réglée. Confirmer par un contrôle avant de démonter.
+Symptôme : le débit chute progressivement. Cause la plus fréquente sur PUMP-C : une entrée
+d'air sur la conduite d'aspiration. Confirmer par un contrôle avant de démonter.
+Symptôme : la pompe émet un claquement régulier. Cause la plus fréquente sur PUMP-C : un
+roulement côté commande endommagé. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur ronfle sans tourner. Cause la plus fréquente sur PUMP-C : un
+accouplement élastique usé. Confirmer par un contrôle avant de démonter.
+Symptôme : la pression oscille en continu. Cause la plus fréquente sur PUMP-C : un purgeur d'air
+bloqué. Confirmer par un contrôle avant de démonter.
+Symptôme : du liquide s'écoule sous le socle. Cause la plus fréquente sur PUMP-C : un
+condensateur de démarrage affaibli. Confirmer par un contrôle avant de démonter.";un condensateur de démarrage affaibli;;;;
+CONVEYOR-B:symptome:0278:0;train;Sur CONVEYOR-B, un grincement apparaît au démarrage. Quelle est la cause probable ?;"Guide de dépannage - Convoyeur à bande lourde CONVEYOR-B (version 1.0), page 1
+Guide de dépannage - Convoyeur à bande lourde CONVEYOR-B - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Convoyeur à bande lourde
+CONVEYOR-B
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur CONVEYOR-B et causes à contrôler.
+Symptôme : le convoyeur s'arrête sans message d'alarme. Cause la plus fréquente sur
+CONVEYOR-B : un guide latéral desserré. Confirmer par un contrôle avant de démonter.
+Symptôme : les produits se mettent en travers. Cause la plus fréquente sur CONVEYOR-B : une
+lubrification insuffisante de l'entraînement. Confirmer par un contrôle avant de démonter.
+Symptôme : un grincement apparaît au démarrage. Cause la plus fréquente sur CONVEYOR-B :
+un racleur trop appuyé. Confirmer par un contrôle avant de démonter.
+Symptôme : la vitesse varie sous charge. Cause la plus fréquente sur CONVEYOR-B : un rouleau
+de retour grippé. Confirmer par un contrôle avant de démonter.
+Symptôme : l'élément porteur dévie d'un côté. Cause la plus fréquente sur CONVEYOR-B : un
+connecteur de sécurité oxydé. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur chauffe à vide. Cause la plus fréquente sur CONVEYOR-B : un châssis
+hors niveau. Confirmer par un contrôle avant de démonter.";"Guide de dépannage - Convoyeur à bande légère CONVEYOR-A (version 1.0), page 1
+Guide de dépannage - Convoyeur à bande légère CONVEYOR-A - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Convoyeur à bande légère
+CONVEYOR-A
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur CONVEYOR-A et causes à contrôler.
+Symptôme : le convoyeur s'arrête sans message d'alarme. Cause la plus fréquente sur
+CONVEYOR-A : un frein qui reste partiellement serré. Confirmer par un contrôle avant de démonter.
+Symptôme : les produits se mettent en travers. Cause la plus fréquente sur CONVEYOR-A : un
+guide latéral desserré. Confirmer par un contrôle avant de démonter.
+Symptôme : un grincement apparaît au démarrage. Cause la plus fréquente sur CONVEYOR-A :
+un rouleau de retour grippé. Confirmer par un contrôle avant de démonter.
+Symptôme : la vitesse varie sous charge. Cause la plus fréquente sur CONVEYOR-A : un racleur
+trop appuyé. Confirmer par un contrôle avant de démonter.
+Symptôme : l'élément porteur dévie d'un côté. Cause la plus fréquente sur CONVEYOR-A : un
+connecteur de sécurité oxydé. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur chauffe à vide. Cause la plus fréquente sur CONVEYOR-A : un châssis
+hors niveau. Confirmer par un contrôle avant de démonter.";un racleur trop appuyé;;;;
+PUMP-B:intervalle:0066:2;train;Quand planifier vérification de l'alignement moteur-pompe sur PUMP-B ?;"Procédure de maintenance - Pompe doseuse à membrane PUMP-B (version 1.0), page 1
+Procédure de maintenance - Pompe doseuse à membrane PUMP-B - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Procédure de maintenance - Pompe doseuse à
+membrane PUMP-B
+Document synthétique de démonstration - équipement fictif
+Plan de maintenance préventive de PUMP-B.
+Opération
+Intervalle
+Contrôle de la garniture mécanique
+4000 heures
+Remplacement du filtre d'aspiration
+3650 heures
+Graissage des roulements
+4200 heures
+Vérification de l'alignement moteur-pompe
+5000 heures
+Étalonnage du capteur de pression
+4150 heures
+Vidange du carter
+1050 heures
+Nettoyage des ailettes du moteur
+1650 heures
+Essai de la soupape de sécurité
+1100 heures
+Déroulement
+1. Prévenir l'exploitation et arrêter PUMP-B.
+2. Consigner les énergies et vérifier l'absence de tension.
+3. Réaliser l'opération prévue puis noter les mesures relevées.
+4. Retirer la consignation et effectuer un essai à vide.";"Manuel - Pompe doseuse à membrane PUMP-B (version 1.0), page 2
+| Signal | Signification sur PUMP-B | Action |
+| --- | --- | --- |
+| Voyant orange fixe | vibrations anormales du palier | mesurer les vibrations et contrôler l'alignement |
+| Voyant orange clignotant | maintenance préventive à échéance | planifier l'entretien périodique |
+| Voyant rouge fixe | défaut du capteur de débit | contrôler le câblage du capteur de débit |
+| Voyant rouge clignotant | niveau de liquide trop bas | vérifier le niveau du réservoir d'alimentation |
+| Voyant bleu fixe | surpression au refoulement | contrôler l'ouverture de la vanne de refoulement |
+| Voyant blanc clignotant | température moteur élevée | nettoyer les ailettes et contrôler la ventilation |";5000 heures;;;;
+CONVEYOR-D:caracteristique:0347:2;validation;Quelle valeur le manuel de CONVEYOR-D donne-t-il pour inclinaison maximale ?;"Manuel - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 1
+| Caractéristique | Valeur pour CONVEYOR-D |
+| --- | --- |
+| Vitesse nominale de transport | 26 m/min |
+| Charge maximale par mètre | 290 kg/m |
+| Puissance du motoréducteur | 15 kW |
+| Longueur maximale d'un tronçon | 51 m |
+| Tension de réglage de l'entraînement | 379 N |
+| Niveau sonore à un mètre | 71 dB(A) |
+| Inclinaison maximale | 22 degrés |
+| Couple de serrage des paliers | 66 N·m |
+| Jeu latéral admissible | 3 mm |";"Procédure de maintenance - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 1
+| Opération | Intervalle |
+| --- | --- |
+| Contrôle de la tension d'entraînement | 2800 heures |
+| Graissage des paliers | 4100 heures |
+| Essai des arrêts d'urgence | 5500 heures |
+| Contrôle de l'usure des éléments porteurs | 1450 heures |
+| Nettoyage des cellules photoélectriques | 2050 heures |
+| Vidange du réducteur | 3350 heures |
+| Vérification des capots de protection | 4900 heures |
+| Contrôle de l'alignement | 1550 heures |";22 degrés;;;;
+PUMP-A:alarme:0007:2;train;Quelle action est recommandée pour E-12 sur PUMP-A ?;"Fiche des alarmes - Pompe centrifuge de refroidissement PUMP-A (version 1.0), page 1
+| Code | Signification sur PUMP-A | Action recommandée |
+| --- | --- | --- |
+| E-10 | joint d'étanchéité usé | remplacer le joint d'étanchéité |
+| E-12 | phase d'alimentation manquante | faire contrôler l'alimentation par un électricien |
+| E-20 | intensité moteur excessive | mesurer l'intensité et contrôler la roue |
+| E-31 | huile de lubrification dégradée | vidanger puis remplacer l'huile |
+| E-42 | court-circuit de la sonde de température | remplacer la sonde de température |
+| E-55 | clapet anti-retour bloqué | démonter et nettoyer le clapet anti-retour |
+| E-70 | vanne d'aspiration fermée | ouvrir la vanne d'aspiration |";"Procédure de maintenance - Pompe centrifuge de refroidissement PUMP-A (version 1.0), page 2
+Procédure de maintenance - Pompe centrifuge de refroidissement PUMP-A - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Pièces de rechange de PUMP-A
+Pièce
+Référence
+Garniture mécanique
+PA-9754-1
+Filtre d'aspiration
+PA-9636-2
+Roulement avant
+PA-9273-3
+Joint torique
+PA-4951-4
+Sonde de température
+PA-4802-5";phase d'alimentation manquante;;;;
+PUMP-E:alarme:0170:2;test;Quelle intervention prévoir après un E-10 sur PUMP-E ?;"Fiche des alarmes - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+| Code | Signification sur PUMP-E | Action recommandée |
+| --- | --- | --- |
+| E-10 | vanne d'aspiration fermée | ouvrir la vanne d'aspiration |
+| E-12 | phase d'alimentation manquante | faire contrôler l'alimentation par un électricien |
+| E-20 | huile de lubrification dégradée | vidanger puis remplacer l'huile |
+| E-31 | joint d'étanchéité usé | remplacer le joint d'étanchéité |
+| E-42 | débit inférieur au seuil minimal | rechercher une obstruction dans l'aspiration |
+| E-55 | cavitation détectée | augmenter la pression disponible à l'aspiration |
+| E-70 | tension d'alimentation instable | mesurer la tension aux bornes du coffret |";"Manuel - Pompe à engrenages pour huile PUMP-E (version 1.0), page 2
+Manuel - Pompe à engrenages pour huile PUMP-E - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Panneau de commande de PUMP-E
+Figure 1 - Panneau de commande PUMP-E, voyant orange allumé.
+Signal
+Signification sur PUMP-E
+Action
+Voyant orange fixe
+maintenance préventive à échéance
+planifier l'entretien périodique
+Voyant orange clignotant
+niveau de liquide trop bas
+vérifier le niveau du réservoir
+d'alimentation
+Voyant rouge fixe
+marche à sec détectée
+arrêter la pompe et réamorcer le
+circuit
+Voyant rouge clignotant
+fuite détectée à la garniture
+mécanique
+consigner la pompe et inspecter la
+garniture
+Voyant bleu fixe
+filtre d'aspiration encrassé
+remplacer la cartouche du filtre
+Voyant blanc clignotant
+vibrations anormales du palier
+mesurer les vibrations et contrôler
+l'alignement";vanne d'aspiration fermée;;;;
+CONVEYOR-C:alarme:0296:1;train;CONVEYOR-C affiche le code E-31, quelle est la cause ?;"Fiche des alarmes - Convoyeur à rouleaux motorisés CONVEYOR-C (version 1.0), page 1
+| Code | Signification sur CONVEYOR-C | Action recommandée |
+| --- | --- | --- |
+| E-10 | cellule photoélectrique masquée | nettoyer la cellule photoélectrique |
+| E-12 | rupture d'un maillon ou d'une agrafe | arrêter la ligne et remplacer la pièce rompue |
+| E-20 | tapis ou élément porteur déchiré | remplacer la section endommagée |
+| E-31 | variateur en défaut thermique | nettoyer le ventilateur du variateur |
+| E-42 | câble d'arrêt d'urgence distendu | retendre le câble d'arrêt d'urgence |
+| E-55 | glissement de l'entraînement | contrôler l'usure du tambour ou du pignon |
+| E-70 | perte du signal de l'encodeur | resserrer le connecteur de l'encodeur |";"Fiche des alarmes - Pompe centrifuge de refroidissement PUMP-A (version 1.0), page 1
+Fiche des alarmes - Pompe centrifuge de refroidissement PUMP-A - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Fiche des alarmes - Pompe centrifuge de
+refroidissement PUMP-A
+Document synthétique de démonstration - équipement fictif
+Codes affichés par le coffret de PUMP-A. Un même code peut avoir un autre sens sur un autre
+équipement.
+Code
+Signification sur PUMP-A
+Action recommandée
+E-10
+joint d'étanchéité usé
+remplacer le joint d'étanchéité
+E-12
+phase d'alimentation manquante
+faire contrôler l'alimentation par un
+électricien
+E-20
+intensité moteur excessive
+mesurer l'intensité et contrôler la roue
+E-31
+huile de lubrification dégradée
+vidanger puis remplacer l'huile
+E-42
+court-circuit de la sonde de température
+remplacer la sonde de température
+E-55
+clapet anti-retour bloqué
+démonter et nettoyer le clapet anti-retour
+E-70
+vanne d'aspiration fermée
+ouvrir la vanne d'aspiration";variateur en défaut thermique;;;;
+CONVEYOR-A:caracteristique:0225:1;train;CONVEYOR-A : couple de serrage des paliers ?;"Manuel - Convoyeur à bande légère CONVEYOR-A (version 1.0), page 1
+Manuel - Convoyeur à bande légère CONVEYOR-A - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Manuel - Convoyeur à bande légère CONVEYOR-A
+Document synthétique de démonstration - équipement fictif
+Ce manuel décrit l'équipement CONVEYOR-A, installé sous les identifiants CONVEYOR-A-005.
+Toute intervention exige la consignation électrique et mécanique de l'équipement par une personne
+habilitée.
+Caractéristiques techniques de CONVEYOR-A
+Caractéristique
+Valeur pour CONVEYOR-A
+Vitesse nominale de transport
+83 m/min
+Charge maximale par mètre
+193 kg/m
+Puissance du motoréducteur
+16 kW
+Longueur maximale d'un tronçon
+8 m
+Tension de réglage de l'entraînement
+356 N
+Niveau sonore à un mètre
+63 dB(A)
+Inclinaison maximale
+17 degrés
+Couple de serrage des paliers
+64 N·m
+Jeu latéral admissible
+2 mm";"Manuel - Convoyeur à bande lourde CONVEYOR-B (version 1.0), page 1
+Manuel - Convoyeur à bande lourde CONVEYOR-B - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Manuel - Convoyeur à bande lourde CONVEYOR-B
+Document synthétique de démonstration - équipement fictif
+Ce manuel décrit l'équipement CONVEYOR-B, installé sous les identifiants CONVEYOR-B-014.
+Toute intervention exige la consignation électrique et mécanique de l'équipement par une personne
+habilitée.
+Caractéristiques techniques de CONVEYOR-B
+Caractéristique
+Valeur pour CONVEYOR-B
+Vitesse nominale de transport
+17 m/min
+Charge maximale par mètre
+191 kg/m
+Puissance du motoréducteur
+7 kW
+Longueur maximale d'un tronçon
+46 m
+Tension de réglage de l'entraînement
+1663 N
+Niveau sonore à un mètre
+81 dB(A)
+Inclinaison maximale
+18 degrés
+Couple de serrage des paliers
+32 N·m
+Jeu latéral admissible
+16 mm";64 N·m;;;;
+PUMP-D:intervalle:0148:0;validation;Périodicité prévue pour vérification de l'alignement moteur-pompe, équipement PUMP-D ?;"Procédure de maintenance - Pompe à vide à palettes PUMP-D (version 1.0), page 1
+| Opération | Intervalle |
+| --- | --- |
+| Contrôle de la garniture mécanique | 2000 heures |
+| Remplacement du filtre d'aspiration | 5100 heures |
+| Graissage des roulements | 450 heures |
+| Vérification de l'alignement moteur-pompe | 3350 heures |
+| Étalonnage du capteur de pression | 2950 heures |
+| Vidange du carter | 3950 heures |
+| Nettoyage des ailettes du moteur | 1350 heures |
+| Essai de la soupape de sécurité | 5000 heures |";"Procédure de maintenance - Pompe à vide à palettes PUMP-D (version 1.0), page 2
+| Pièce | Référence |
+| --- | --- |
+| Garniture mécanique | PD-2155-1 |
+| Filtre d'aspiration | PD-4509-2 |
+| Roulement avant | PD-9551-3 |
+| Joint torique | PD-2162-4 |
+| Sonde de température | PD-5666-5 |";3350 heures;;;;
+CONVEYOR-B:alarme:0253:2;train;Quelle action est recommandée pour E-12 sur CONVEYOR-B ?;"Fiche des alarmes - Convoyeur à bande lourde CONVEYOR-B (version 1.0), page 1
+Fiche des alarmes - Convoyeur à bande lourde CONVEYOR-B - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Fiche des alarmes - Convoyeur à bande lourde
+CONVEYOR-B
+Document synthétique de démonstration - équipement fictif
+Codes affichés par le coffret de CONVEYOR-B. Un même code peut avoir un autre sens sur un autre
+équipement.
+Code
+Signification sur CONVEYOR-B
+Action recommandée
+E-10
+glissement de l'entraînement
+contrôler l'usure du tambour ou du pignon
+E-12
+accumulation de produits en sortie
+libérer la zone d'évacuation
+E-20
+câble d'arrêt d'urgence distendu
+retendre le câble d'arrêt d'urgence
+E-31
+frein moteur non desserré
+contrôler l'alimentation du frein
+E-42
+vitesse hors tolérance
+recalibrer la consigne de vitesse
+E-55
+rupture d'un maillon ou d'une agrafe
+arrêter la ligne et remplacer la pièce rompue
+E-70
+perte du signal de l'encodeur
+resserrer le connecteur de l'encodeur";"Procédure de maintenance - Convoyeur à bande lourde CONVEYOR-B (version 1.0), page 1
+Procédure de maintenance - Convoyeur à bande lourde CONVEYOR-B - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Procédure de maintenance - Convoyeur à bande
+lourde CONVEYOR-B
+Document synthétique de démonstration - équipement fictif
+Plan de maintenance préventive de CONVEYOR-B.
+Opération
+Intervalle
+Contrôle de la tension d'entraînement
+3600 heures
+Graissage des paliers
+3500 heures
+Essai des arrêts d'urgence
+5650 heures
+Contrôle de l'usure des éléments porteurs
+400 heures
+Nettoyage des cellules photoélectriques
+1500 heures
+Vidange du réducteur
+3650 heures
+Vérification des capots de protection
+650 heures
+Contrôle de l'alignement
+2600 heures
+Déroulement
+1. Prévenir l'exploitation et arrêter CONVEYOR-B.
+2. Consigner les énergies et vérifier l'absence de tension.
+3. Réaliser l'opération prévue puis noter les mesures relevées.
+4. Retirer la consignation et effectuer un essai à vide.";accumulation de produits en sortie;;;;
+CONVEYOR-C:symptome:0319:1;train;Pourquoi un grincement apparaît au démarrage avec CONVEYOR-C ?;"Guide de dépannage - Convoyeur à rouleaux motorisés CONVEYOR-C (version 1.0), page 1
+Guide de dépannage - Convoyeur à rouleaux motorisés CONVEYOR-C - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Convoyeur à rouleaux
+motorisés CONVEYOR-C
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur CONVEYOR-C et causes à contrôler.
+Symptôme : le convoyeur s'arrête sans message d'alarme. Cause la plus fréquente sur
+CONVEYOR-C : un connecteur de sécurité oxydé. Confirmer par un contrôle avant de démonter.
+Symptôme : les produits se mettent en travers. Cause la plus fréquente sur CONVEYOR-C : un
+racleur trop appuyé. Confirmer par un contrôle avant de démonter.
+Symptôme : un grincement apparaît au démarrage. Cause la plus fréquente sur CONVEYOR-C :
+une lubrification insuffisante de l'entraînement. Confirmer par un contrôle avant de démonter.
+Symptôme : la vitesse varie sous charge. Cause la plus fréquente sur CONVEYOR-C : un châssis
+hors niveau. Confirmer par un contrôle avant de démonter.
+Symptôme : l'élément porteur dévie d'un côté. Cause la plus fréquente sur CONVEYOR-C : un
+rouleau de retour grippé. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur chauffe à vide. Cause la plus fréquente sur CONVEYOR-C : un frein qui
+reste partiellement serré. Confirmer par un contrôle avant de démonter.";"Guide de dépannage - Convoyeur à bande lourde CONVEYOR-B (version 1.0), page 1
+Guide de dépannage - Convoyeur à bande lourde CONVEYOR-B - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Convoyeur à bande lourde
+CONVEYOR-B
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur CONVEYOR-B et causes à contrôler.
+Symptôme : le convoyeur s'arrête sans message d'alarme. Cause la plus fréquente sur
+CONVEYOR-B : un guide latéral desserré. Confirmer par un contrôle avant de démonter.
+Symptôme : les produits se mettent en travers. Cause la plus fréquente sur CONVEYOR-B : une
+lubrification insuffisante de l'entraînement. Confirmer par un contrôle avant de démonter.
+Symptôme : un grincement apparaît au démarrage. Cause la plus fréquente sur CONVEYOR-B :
+un racleur trop appuyé. Confirmer par un contrôle avant de démonter.
+Symptôme : la vitesse varie sous charge. Cause la plus fréquente sur CONVEYOR-B : un rouleau
+de retour grippé. Confirmer par un contrôle avant de démonter.
+Symptôme : l'élément porteur dévie d'un côté. Cause la plus fréquente sur CONVEYOR-B : un
+connecteur de sécurité oxydé. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur chauffe à vide. Cause la plus fréquente sur CONVEYOR-B : un châssis
+hors niveau. Confirmer par un contrôle avant de démonter.";une lubrification insuffisante de l'entraînement;;;;
+CONVEYOR-C:piece:0325:1;train;Référence courroie d'entraînement CONVEYOR-C ?;"Procédure de maintenance - Convoyeur à rouleaux motorisés CONVEYOR-C (version 1.0), page 2
+| Pièce | Référence |
+| --- | --- |
+| Capteur de fin de course | CC-1312-1 |
+| Palier de tête | CC-5313-2 |
+| Courroie d'entraînement | CC-8436-3 |
+| Cellule photoélectrique | CC-8065-4 |
+| Bouton d'arrêt d'urgence | CC-3166-5 |";"Procédure de maintenance - Convoyeur à bande légère CONVEYOR-A (version 1.0), page 2
+Procédure de maintenance - Convoyeur à bande légère CONVEYOR-A - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Pièces de rechange de CONVEYOR-A
+Pièce
+Référence
+Capteur de fin de course
+CA-9121-1
+Palier de tête
+CA-8466-2
+Courroie d'entraînement
+CA-1221-3
+Cellule photoélectrique
+CA-2015-4
+Bouton d'arrêt d'urgence
+CA-7630-5";CC-8436-3;;;;
+PUMP-D:alarme:0133:2;validation;Comment traiter le défaut E-42 de PUMP-D ?;"Fiche des alarmes - Pompe à vide à palettes PUMP-D (version 1.0), page 1
+Fiche des alarmes - Pompe à vide à palettes PUMP-D - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Fiche des alarmes - Pompe à vide à palettes PUMP-D
+Document synthétique de démonstration - équipement fictif
+Codes affichés par le coffret de PUMP-D. Un même code peut avoir un autre sens sur un autre
+équipement.
+Code
+Signification sur PUMP-D
+Action recommandée
+E-10
+perte de communication avec l'automate
+vérifier le câble de communication
+E-12
+débit inférieur au seuil minimal
+rechercher une obstruction dans l'aspiration
+E-20
+court-circuit de la sonde de température
+remplacer la sonde de température
+E-31
+joint d'étanchéité usé
+remplacer le joint d'étanchéité
+E-42
+huile de lubrification dégradée
+vidanger puis remplacer l'huile
+E-55
+cavitation détectée
+augmenter la pression disponible à
+l'aspiration
+E-70
+phase d'alimentation manquante
+faire contrôler l'alimentation par un
+électricien";"Procédure de maintenance - Pompe à vide à palettes PUMP-D (version 1.0), page 2
+Procédure de maintenance - Pompe à vide à palettes PUMP-D - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Pièces de rechange de PUMP-D
+Pièce
+Référence
+Garniture mécanique
+PD-2155-1
+Filtre d'aspiration
+PD-4509-2
+Roulement avant
+PD-9551-3
+Joint torique
+PD-2162-4
+Sonde de température
+PD-5666-5";huile de lubrification dégradée;;;;
+PUMP-E:intervalle:0186:1;test;Le plan préventif de PUMP-E fixe quelle échéance pour contrôle de la garniture mécanique ?;"Procédure de maintenance - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+| Opération | Intervalle |
+| --- | --- |
+| Contrôle de la garniture mécanique | 2850 heures |
+| Remplacement du filtre d'aspiration | 2350 heures |
+| Graissage des roulements | 2950 heures |
+| Vérification de l'alignement moteur-pompe | 950 heures |
+| Étalonnage du capteur de pression | 500 heures |
+| Vidange du carter | 600 heures |
+| Nettoyage des ailettes du moteur | 5300 heures |
+| Essai de la soupape de sécurité | 400 heures |";"Manuel - Pompe à engrenages pour huile PUMP-E (version 1.0), page 2
+Manuel - Pompe à engrenages pour huile PUMP-E - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Panneau de commande de PUMP-E
+Figure 1 - Panneau de commande PUMP-E, voyant orange allumé.
+Signal
+Signification sur PUMP-E
+Action
+Voyant orange fixe
+maintenance préventive à échéance
+planifier l'entretien périodique
+Voyant orange clignotant
+niveau de liquide trop bas
+vérifier le niveau du réservoir
+d'alimentation
+Voyant rouge fixe
+marche à sec détectée
+arrêter la pompe et réamorcer le
+circuit
+Voyant rouge clignotant
+fuite détectée à la garniture
+mécanique
+consigner la pompe et inspecter la
+garniture
+Voyant bleu fixe
+filtre d'aspiration encrassé
+remplacer la cartouche du filtre
+Voyant blanc clignotant
+vibrations anormales du palier
+mesurer les vibrations et contrôler
+l'alignement";2850 heures;;;;
+PUMP-B:alarme:0052:0;train;Que signifie l'alarme E-55 sur PUMP-B ?;"Fiche des alarmes - Pompe doseuse à membrane PUMP-B (version 1.0), page 1
+| Code | Signification sur PUMP-B | Action recommandée |
+| --- | --- | --- |
+| E-10 | joint d'étanchéité usé | remplacer le joint d'étanchéité |
+| E-12 | cavitation détectée | augmenter la pression disponible à l'aspiration |
+| E-20 | débit inférieur au seuil minimal | rechercher une obstruction dans l'aspiration |
+| E-31 | perte de communication avec l'automate | vérifier le câble de communication |
+| E-42 | vanne d'aspiration fermée | ouvrir la vanne d'aspiration |
+| E-55 | court-circuit de la sonde de température | remplacer la sonde de température |
+| E-70 | démarrages trop fréquents | allonger la temporisation entre deux démarrages |";"Fiche des alarmes - Convoyeur à bande lourde CONVEYOR-B (version 1.0), page 1
+Fiche des alarmes - Convoyeur à bande lourde CONVEYOR-B - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Fiche des alarmes - Convoyeur à bande lourde
+CONVEYOR-B
+Document synthétique de démonstration - équipement fictif
+Codes affichés par le coffret de CONVEYOR-B. Un même code peut avoir un autre sens sur un autre
+équipement.
+Code
+Signification sur CONVEYOR-B
+Action recommandée
+E-10
+glissement de l'entraînement
+contrôler l'usure du tambour ou du pignon
+E-12
+accumulation de produits en sortie
+libérer la zone d'évacuation
+E-20
+câble d'arrêt d'urgence distendu
+retendre le câble d'arrêt d'urgence
+E-31
+frein moteur non desserré
+contrôler l'alimentation du frein
+E-42
+vitesse hors tolérance
+recalibrer la consigne de vitesse
+E-55
+rupture d'un maillon ou d'une agrafe
+arrêter la ligne et remplacer la pièce rompue
+E-70
+perte du signal de l'encodeur
+resserrer le connecteur de l'encodeur";court-circuit de la sonde de température;;;;
+CONVEYOR-C:intervalle:0314:1;train;Quel est l'intervalle pour vidange du réducteur de CONVEYOR-C ?;"Procédure de maintenance - Convoyeur à rouleaux motorisés CONVEYOR-C (version 1.0), page 1
+| Opération | Intervalle |
+| --- | --- |
+| Contrôle de la tension d'entraînement | 4950 heures |
+| Graissage des paliers | 3100 heures |
+| Essai des arrêts d'urgence | 4150 heures |
+| Contrôle de l'usure des éléments porteurs | 5100 heures |
+| Nettoyage des cellules photoélectriques | 5850 heures |
+| Vidange du réducteur | 3200 heures |
+| Vérification des capots de protection | 4350 heures |
+| Contrôle de l'alignement | 250 heures |";"Procédure de maintenance - Convoyeur à bande légère CONVEYOR-A (version 1.0), page 1
+| Opération | Intervalle |
+| --- | --- |
+| Contrôle de la tension d'entraînement | 400 heures |
+| Graissage des paliers | 4550 heures |
+| Essai des arrêts d'urgence | 4450 heures |
+| Contrôle de l'usure des éléments porteurs | 2950 heures |
+| Nettoyage des cellules photoélectriques | 3550 heures |
+| Vidange du réducteur | 3750 heures |
+| Vérification des capots de protection | 3050 heures |
+| Contrôle de l'alignement | 4800 heures |";3200 heures;;;;
+PUMP-B:caracteristique:0061:0;train;Quelle est la valeur de couple de serrage des boulons du corps pour PUMP-B ?;"Manuel - Pompe doseuse à membrane PUMP-B (version 1.0), page 1
+| Caractéristique | Valeur pour PUMP-B |
+| --- | --- |
+| Débit nominal | 58 m³/h |
+| Pression maximale de service | 7 bar |
+| Puissance du moteur | 16 kW |
+| Température maximale du fluide | 125 °C |
+| Vitesse de rotation nominale | 950 tr/min |
+| Niveau sonore à un mètre | 63 dB(A) |
+| Masse à vide | 419 kg |
+| Couple de serrage des boulons du corps | 69 N·m |
+| Seuil de vibration admissible | 36 µm |";"Manuel - Pompe centrifuge de refroidissement PUMP-A (version 1.0), page 1
+| Caractéristique | Valeur pour PUMP-A |
+| --- | --- |
+| Débit nominal | 177 m³/h |
+| Pression maximale de service | 3 bar |
+| Puissance du moteur | 16 kW |
+| Température maximale du fluide | 114 °C |
+| Vitesse de rotation nominale | 1012 tr/min |
+| Niveau sonore à un mètre | 81 dB(A) |
+| Masse à vide | 242 kg |
+| Couple de serrage des boulons du corps | 23 N·m |
+| Seuil de vibration admissible | 51 µm |";69 N·m;;;;
+CONVEYOR-E:alarme:0380:1;test;Quel défaut se cache derrière E-55 pour CONVEYOR-E ?;"Fiche des alarmes - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 1
+Fiche des alarmes - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Fiche des alarmes - Convoyeur aérien à chaîne
+CONVEYOR-E
+Document synthétique de démonstration - équipement fictif
+Codes affichés par le coffret de CONVEYOR-E. Un même code peut avoir un autre sens sur un autre
+équipement.
+Code
+Signification sur CONVEYOR-E
+Action recommandée
+E-10
+niveau d'huile du réducteur insuffisant
+compléter l'huile du réducteur
+E-12
+palier de tête en surchauffe
+graisser ou remplacer le palier de tête
+E-20
+câble d'arrêt d'urgence distendu
+retendre le câble d'arrêt d'urgence
+E-31
+tapis ou élément porteur déchiré
+remplacer la section endommagée
+E-42
+vitesse hors tolérance
+recalibrer la consigne de vitesse
+E-55
+cellule photoélectrique masquée
+nettoyer la cellule photoélectrique
+E-70
+rupture d'un maillon ou d'une agrafe
+arrêter la ligne et remplacer la pièce rompue";"Fiche des alarmes - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+Fiche des alarmes - Pompe à engrenages pour huile PUMP-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Fiche des alarmes - Pompe à engrenages pour huile
+PUMP-E
+Document synthétique de démonstration - équipement fictif
+Codes affichés par le coffret de PUMP-E. Un même code peut avoir un autre sens sur un autre
+équipement.
+Code
+Signification sur PUMP-E
+Action recommandée
+E-10
+vanne d'aspiration fermée
+ouvrir la vanne d'aspiration
+E-12
+phase d'alimentation manquante
+faire contrôler l'alimentation par un
+électricien
+E-20
+huile de lubrification dégradée
+vidanger puis remplacer l'huile
+E-31
+joint d'étanchéité usé
+remplacer le joint d'étanchéité
+E-42
+débit inférieur au seuil minimal
+rechercher une obstruction dans l'aspiration
+E-55
+cavitation détectée
+augmenter la pression disponible à
+l'aspiration
+E-70
+tension d'alimentation instable
+mesurer la tension aux bornes du coffret";cellule photoélectrique masquée;;;;
+PUMP-E:piece:0203:0;test;Quel numéro de pièce faut-il demander pour joint torique sur PUMP-E ?;"Procédure de maintenance - Pompe à engrenages pour huile PUMP-E (version 1.0), page 2
+| Pièce | Référence |
+| --- | --- |
+| Garniture mécanique | PE-6239-1 |
+| Filtre d'aspiration | PE-7234-2 |
+| Roulement avant | PE-6651-3 |
+| Joint torique | PE-2561-4 |
+| Sonde de température | PE-9783-5 |";"Procédure de maintenance - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+Procédure de maintenance - Pompe à engrenages pour huile PUMP-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Procédure de maintenance - Pompe à engrenages
+pour huile PUMP-E
+Document synthétique de démonstration - équipement fictif
+Plan de maintenance préventive de PUMP-E.
+Opération
+Intervalle
+Contrôle de la garniture mécanique
+2850 heures
+Remplacement du filtre d'aspiration
+2350 heures
+Graissage des roulements
+2950 heures
+Vérification de l'alignement moteur-pompe
+950 heures
+Étalonnage du capteur de pression
+500 heures
+Vidange du carter
+600 heures
+Nettoyage des ailettes du moteur
+5300 heures
+Essai de la soupape de sécurité
+400 heures
+Déroulement
+1. Prévenir l'exploitation et arrêter PUMP-E.
+2. Consigner les énergies et vérifier l'absence de tension.
+3. Réaliser l'opération prévue puis noter les mesures relevées.
+4. Retirer la consignation et effectuer un essai à vide.";PE-2561-4;;;;
+CONVEYOR-B:symptome:0281:1;train;Pourquoi le moteur chauffe à vide avec CONVEYOR-B ?;"Guide de dépannage - Convoyeur à bande lourde CONVEYOR-B (version 1.0), page 1
+Guide de dépannage - Convoyeur à bande lourde CONVEYOR-B - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Convoyeur à bande lourde
+CONVEYOR-B
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur CONVEYOR-B et causes à contrôler.
+Symptôme : le convoyeur s'arrête sans message d'alarme. Cause la plus fréquente sur
+CONVEYOR-B : un guide latéral desserré. Confirmer par un contrôle avant de démonter.
+Symptôme : les produits se mettent en travers. Cause la plus fréquente sur CONVEYOR-B : une
+lubrification insuffisante de l'entraînement. Confirmer par un contrôle avant de démonter.
+Symptôme : un grincement apparaît au démarrage. Cause la plus fréquente sur CONVEYOR-B :
+un racleur trop appuyé. Confirmer par un contrôle avant de démonter.
+Symptôme : la vitesse varie sous charge. Cause la plus fréquente sur CONVEYOR-B : un rouleau
+de retour grippé. Confirmer par un contrôle avant de démonter.
+Symptôme : l'élément porteur dévie d'un côté. Cause la plus fréquente sur CONVEYOR-B : un
+connecteur de sécurité oxydé. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur chauffe à vide. Cause la plus fréquente sur CONVEYOR-B : un châssis
+hors niveau. Confirmer par un contrôle avant de démonter.";"Guide de dépannage - Convoyeur à rouleaux motorisés CONVEYOR-C (version 1.0), page 1
+Guide de dépannage - Convoyeur à rouleaux motorisés CONVEYOR-C - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Convoyeur à rouleaux
+motorisés CONVEYOR-C
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur CONVEYOR-C et causes à contrôler.
+Symptôme : le convoyeur s'arrête sans message d'alarme. Cause la plus fréquente sur
+CONVEYOR-C : un connecteur de sécurité oxydé. Confirmer par un contrôle avant de démonter.
+Symptôme : les produits se mettent en travers. Cause la plus fréquente sur CONVEYOR-C : un
+racleur trop appuyé. Confirmer par un contrôle avant de démonter.
+Symptôme : un grincement apparaît au démarrage. Cause la plus fréquente sur CONVEYOR-C :
+une lubrification insuffisante de l'entraînement. Confirmer par un contrôle avant de démonter.
+Symptôme : la vitesse varie sous charge. Cause la plus fréquente sur CONVEYOR-C : un châssis
+hors niveau. Confirmer par un contrôle avant de démonter.
+Symptôme : l'élément porteur dévie d'un côté. Cause la plus fréquente sur CONVEYOR-C : un
+rouleau de retour grippé. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur chauffe à vide. Cause la plus fréquente sur CONVEYOR-C : un frein qui
+reste partiellement serré. Confirmer par un contrôle avant de démonter.";un châssis hors niveau;;;;
+CONVEYOR-B:symptome:0278:1;train;Pourquoi un grincement apparaît au démarrage avec CONVEYOR-B ?;"Guide de dépannage - Convoyeur à bande lourde CONVEYOR-B (version 1.0), page 1
+Guide de dépannage - Convoyeur à bande lourde CONVEYOR-B - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Convoyeur à bande lourde
+CONVEYOR-B
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur CONVEYOR-B et causes à contrôler.
+Symptôme : le convoyeur s'arrête sans message d'alarme. Cause la plus fréquente sur
+CONVEYOR-B : un guide latéral desserré. Confirmer par un contrôle avant de démonter.
+Symptôme : les produits se mettent en travers. Cause la plus fréquente sur CONVEYOR-B : une
+lubrification insuffisante de l'entraînement. Confirmer par un contrôle avant de démonter.
+Symptôme : un grincement apparaît au démarrage. Cause la plus fréquente sur CONVEYOR-B :
+un racleur trop appuyé. Confirmer par un contrôle avant de démonter.
+Symptôme : la vitesse varie sous charge. Cause la plus fréquente sur CONVEYOR-B : un rouleau
+de retour grippé. Confirmer par un contrôle avant de démonter.
+Symptôme : l'élément porteur dévie d'un côté. Cause la plus fréquente sur CONVEYOR-B : un
+connecteur de sécurité oxydé. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur chauffe à vide. Cause la plus fréquente sur CONVEYOR-B : un châssis
+hors niveau. Confirmer par un contrôle avant de démonter.";"Guide de dépannage - Convoyeur à bande légère CONVEYOR-A (version 1.0), page 1
+Guide de dépannage - Convoyeur à bande légère CONVEYOR-A - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Convoyeur à bande légère
+CONVEYOR-A
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur CONVEYOR-A et causes à contrôler.
+Symptôme : le convoyeur s'arrête sans message d'alarme. Cause la plus fréquente sur
+CONVEYOR-A : un frein qui reste partiellement serré. Confirmer par un contrôle avant de démonter.
+Symptôme : les produits se mettent en travers. Cause la plus fréquente sur CONVEYOR-A : un
+guide latéral desserré. Confirmer par un contrôle avant de démonter.
+Symptôme : un grincement apparaît au démarrage. Cause la plus fréquente sur CONVEYOR-A :
+un rouleau de retour grippé. Confirmer par un contrôle avant de démonter.
+Symptôme : la vitesse varie sous charge. Cause la plus fréquente sur CONVEYOR-A : un racleur
+trop appuyé. Confirmer par un contrôle avant de démonter.
+Symptôme : l'élément porteur dévie d'un côté. Cause la plus fréquente sur CONVEYOR-A : un
+connecteur de sécurité oxydé. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur chauffe à vide. Cause la plus fréquente sur CONVEYOR-A : un châssis
+hors niveau. Confirmer par un contrôle avant de démonter.";un racleur trop appuyé;;;;
+CONVEYOR-D:intervalle:0353:0;validation;Périodicité prévue pour contrôle de l'usure des éléments porteurs, équipement CONVEYOR-D ?;"Procédure de maintenance - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 1
+Procédure de maintenance - Convoyeur à vis sans fin CONVEYOR-D - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Procédure de maintenance - Convoyeur à vis sans fin
+CONVEYOR-D
+Document synthétique de démonstration - équipement fictif
+Plan de maintenance préventive de CONVEYOR-D.
+Opération
+Intervalle
+Contrôle de la tension d'entraînement
+2800 heures
+Graissage des paliers
+4100 heures
+Essai des arrêts d'urgence
+5500 heures
+Contrôle de l'usure des éléments porteurs
+1450 heures
+Nettoyage des cellules photoélectriques
+2050 heures
+Vidange du réducteur
+3350 heures
+Vérification des capots de protection
+4900 heures
+Contrôle de l'alignement
+1550 heures
+Déroulement
+1. Prévenir l'exploitation et arrêter CONVEYOR-D.
+2. Consigner les énergies et vérifier l'absence de tension.
+3. Réaliser l'opération prévue puis noter les mesures relevées.
+4. Retirer la consignation et effectuer un essai à vide.";"Procédure de maintenance - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 2
+Procédure de maintenance - Convoyeur à vis sans fin CONVEYOR-D - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Pièces de rechange de CONVEYOR-D
+Pièce
+Référence
+Capteur de fin de course
+CD-9270-1
+Palier de tête
+CD-9684-2
+Courroie d'entraînement
+CD-3750-3
+Cellule photoélectrique
+CD-2915-4
+Bouton d'arrêt d'urgence
+CD-8020-5";1450 heures;;;;
+PUMP-C:caracteristique:0096:0;train;Quelle est la valeur de pression maximale de service pour PUMP-C ?;"Manuel - Pompe immergée de relevage PUMP-C (version 1.0), page 1
+| Caractéristique | Valeur pour PUMP-C |
+| --- | --- |
+| Débit nominal | 9 m³/h |
+| Pression maximale de service | 3 bar |
+| Puissance du moteur | 43 kW |
+| Température maximale du fluide | 122 °C |
+| Vitesse de rotation nominale | 1046 tr/min |
+| Niveau sonore à un mètre | 83 dB(A) |
+| Masse à vide | 310 kg |
+| Couple de serrage des boulons du corps | 82 N·m |
+| Seuil de vibration admissible | 86 µm |";"Manuel - Pompe centrifuge de refroidissement PUMP-A (version 1.0), page 1
+| Caractéristique | Valeur pour PUMP-A |
+| --- | --- |
+| Débit nominal | 177 m³/h |
+| Pression maximale de service | 3 bar |
+| Puissance du moteur | 16 kW |
+| Température maximale du fluide | 114 °C |
+| Vitesse de rotation nominale | 1012 tr/min |
+| Niveau sonore à un mètre | 81 dB(A) |
+| Masse à vide | 242 kg |
+| Couple de serrage des boulons du corps | 23 N·m |
+| Seuil de vibration admissible | 51 µm |";3 bar;;;;
+CONVEYOR-E:intervalle:0394:0;test;Au bout de quelle durée de fonctionnement prévoir contrôle de l'usure des éléments porteurs sur CONVEYOR-E ?;"Procédure de maintenance - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 1
+Procédure de maintenance - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Procédure de maintenance - Convoyeur aérien à
+chaîne CONVEYOR-E
+Document synthétique de démonstration - équipement fictif
+Plan de maintenance préventive de CONVEYOR-E.
+Opération
+Intervalle
+Contrôle de la tension d'entraînement
+5950 heures
+Graissage des paliers
+2200 heures
+Essai des arrêts d'urgence
+5750 heures
+Contrôle de l'usure des éléments porteurs
+400 heures
+Nettoyage des cellules photoélectriques
+2950 heures
+Vidange du réducteur
+4850 heures
+Vérification des capots de protection
+3550 heures
+Contrôle de l'alignement
+3700 heures
+Déroulement
+1. Prévenir l'exploitation et arrêter CONVEYOR-E.
+2. Consigner les énergies et vérifier l'absence de tension.
+3. Réaliser l'opération prévue puis noter les mesures relevées.
+4. Retirer la consignation et effectuer un essai à vide.";"Procédure de maintenance - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 2
+| Pièce | Référence |
+| --- | --- |
+| Capteur de fin de course | CE-6354-1 |
+| Palier de tête | CE-9143-2 |
+| Courroie d'entraînement | CE-2779-3 |
+| Cellule photoélectrique | CE-2879-4 |
+| Bouton d'arrêt d'urgence | CE-1228-5 |";400 heures;;;;
+CONVEYOR-C:voyant:0292:2;train;Quelle action effectuer quand CONVEYOR-C affiche un voyant blanc clignotant ?;"Manuel - Convoyeur à rouleaux motorisés CONVEYOR-C (version 1.0), page 2
+| Signal | Signification sur CONVEYOR-C | Action |
+| --- | --- | --- |
+| Voyant orange fixe | graissage à échéance | effectuer le graissage des paliers |
+| Voyant orange clignotant | surcharge du moteur d'entraînement | réduire la charge et mesurer l'intensité |
+| Voyant rouge fixe | capot de protection ouvert | refermer le capot et contrôler l'interrupteur |
+| Voyant rouge clignotant | défaut du capteur de fin de course | nettoyer et tester le capteur de fin de course |
+| Voyant bleu fixe | bande ou chaîne détendue | régler la tension selon la procédure |
+| Voyant blanc clignotant | mode manuel sélectionné | repasser en mode automatique après contrôle |";"Note technique CONVEYOR-C (version 0.9), page 1
+Note technique CONVEYOR-C - version 0.9 - page 1
+Document synthétique de démonstration - équipement fictif
+Note technique CONVEYOR-C
+Document synthétique de démonstration - équipement fictif
+Pour l'équipement CONVEYOR-C, la charge maximale par mètre à retenir est de 189 kg/m. Cette
+note n'a pas été rapprochée du manuel et sa validité reste à confirmer.";mode manuel sélectionné;;;;
+PUMP-A:caracteristique:0016:2;train;Je cherche la caractéristique « température maximale du fluide » de PUMP-A.;"Manuel - Pompe centrifuge de refroidissement PUMP-A (version 1.0), page 1
+| Caractéristique | Valeur pour PUMP-A |
+| --- | --- |
+| Débit nominal | 177 m³/h |
+| Pression maximale de service | 3 bar |
+| Puissance du moteur | 16 kW |
+| Température maximale du fluide | 114 °C |
+| Vitesse de rotation nominale | 1012 tr/min |
+| Niveau sonore à un mètre | 81 dB(A) |
+| Masse à vide | 242 kg |
+| Couple de serrage des boulons du corps | 23 N·m |
+| Seuil de vibration admissible | 51 µm |";"Procédure de maintenance - Pompe centrifuge de refroidissement PUMP-A (version 1.0), page 1
+| Opération | Intervalle |
+| --- | --- |
+| Contrôle de la garniture mécanique | 300 heures |
+| Remplacement du filtre d'aspiration | 4750 heures |
+| Graissage des roulements | 900 heures |
+| Vérification de l'alignement moteur-pompe | 5650 heures |
+| Étalonnage du capteur de pression | 5850 heures |
+| Vidange du carter | 5600 heures |
+| Nettoyage des ailettes du moteur | 1050 heures |
+| Essai de la soupape de sécurité | 1550 heures |";114 °C;;;;
+PUMP-D:voyant:0128:2;validation;Comment réagir à un voyant blanc clignotant sur PUMP-D ?;"Manuel - Pompe à vide à palettes PUMP-D (version 1.0), page 2
+| Signal | Signification sur PUMP-D | Action |
+| --- | --- | --- |
+| Voyant orange fixe | surpression au refoulement | contrôler l'ouverture de la vanne de refoulement |
+| Voyant orange clignotant | fuite détectée à la garniture mécanique | consigner la pompe et inspecter la garniture |
+| Voyant rouge fixe | filtre d'aspiration encrassé | remplacer la cartouche du filtre |
+| Voyant rouge clignotant | maintenance préventive à échéance | planifier l'entretien périodique |
+| Voyant bleu fixe | pilotage à distance actif | vérifier la supervision avant toute intervention |
+| Voyant blanc clignotant | marche à sec détectée | arrêter la pompe et réamorcer le circuit |";"Guide de dépannage - Pompe à vide à palettes PUMP-D (version 1.0), page 1
+Guide de dépannage - Pompe à vide à palettes PUMP-D - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Pompe à vide à palettes
+PUMP-D
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur PUMP-D et causes à contrôler.
+Symptôme : la pompe démarre puis s'arrête après quelques secondes. Cause la plus fréquente
+sur PUMP-D : un accouplement élastique usé. Confirmer par un contrôle avant de démonter.
+Symptôme : le débit chute progressivement. Cause la plus fréquente sur PUMP-D : un purgeur
+d'air bloqué. Confirmer par un contrôle avant de démonter.
+Symptôme : la pompe émet un claquement régulier. Cause la plus fréquente sur PUMP-D : une
+vanne de dérivation mal réglée. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur ronfle sans tourner. Cause la plus fréquente sur PUMP-D : un
+condensateur de démarrage affaibli. Confirmer par un contrôle avant de démonter.
+Symptôme : la pression oscille en continu. Cause la plus fréquente sur PUMP-D : une roue
+partiellement colmatée. Confirmer par un contrôle avant de démonter.
+Symptôme : du liquide s'écoule sous le socle. Cause la plus fréquente sur PUMP-D : un joint
+torique pincé au montage. Confirmer par un contrôle avant de démonter.";marche à sec détectée;;;;
+PUMP-D:voyant:0125:0;validation;PUMP-D : signification du voyant rouge fixe ?;"Manuel - Pompe à vide à palettes PUMP-D (version 1.0), page 2
+Manuel - Pompe à vide à palettes PUMP-D - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Panneau de commande de PUMP-D
+Figure 1 - Panneau de commande PUMP-D, voyant orange allumé.
+Signal
+Signification sur PUMP-D
+Action
+Voyant orange fixe
+surpression au refoulement
+contrôler l'ouverture de la vanne de
+refoulement
+Voyant orange clignotant
+fuite détectée à la garniture
+mécanique
+consigner la pompe et inspecter la
+garniture
+Voyant rouge fixe
+filtre d'aspiration encrassé
+remplacer la cartouche du filtre
+Voyant rouge clignotant
+maintenance préventive à échéance
+planifier l'entretien périodique
+Voyant bleu fixe
+pilotage à distance actif
+vérifier la supervision avant toute
+intervention
+Voyant blanc clignotant
+marche à sec détectée
+arrêter la pompe et réamorcer le
+circuit";"Manuel - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 2
+| Signal | Signification sur CONVEYOR-D | Action |
+| --- | --- | --- |
+| Voyant orange fixe | défaut d'alignement latéral | recentrer l'élément transporteur |
+| Voyant orange clignotant | température du réducteur élevée | contrôler le niveau d'huile du réducteur |
+| Voyant rouge fixe | mode manuel sélectionné | repasser en mode automatique après contrôle |
+| Voyant rouge clignotant | arrêt d'urgence enclenché | identifier la cause puis réarmer le bouton |
+| Voyant bleu fixe | surcharge du moteur d'entraînement | réduire la charge et mesurer l'intensité |
+| Voyant blanc clignotant | capot de protection ouvert | refermer le capot et contrôler l'interrupteur |";filtre d'aspiration encrassé;;;;
+CONVEYOR-D:intervalle:0355:2;validation;Fréquence de vidange du réducteur pour CONVEYOR-D ?;"Procédure de maintenance - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 1
+Procédure de maintenance - Convoyeur à vis sans fin CONVEYOR-D - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Procédure de maintenance - Convoyeur à vis sans fin
+CONVEYOR-D
+Document synthétique de démonstration - équipement fictif
+Plan de maintenance préventive de CONVEYOR-D.
+Opération
+Intervalle
+Contrôle de la tension d'entraînement
+2800 heures
+Graissage des paliers
+4100 heures
+Essai des arrêts d'urgence
+5500 heures
+Contrôle de l'usure des éléments porteurs
+1450 heures
+Nettoyage des cellules photoélectriques
+2050 heures
+Vidange du réducteur
+3350 heures
+Vérification des capots de protection
+4900 heures
+Contrôle de l'alignement
+1550 heures
+Déroulement
+1. Prévenir l'exploitation et arrêter CONVEYOR-D.
+2. Consigner les énergies et vérifier l'absence de tension.
+3. Réaliser l'opération prévue puis noter les mesures relevées.
+4. Retirer la consignation et effectuer un essai à vide.";"Manuel - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 3
+Manuel - Convoyeur à vis sans fin CONVEYOR-D - version 1.0 - page 3
+Document synthétique de démonstration - équipement fictif
+Schéma de principe de CONVEYOR-D
+1
+Motoréducteur M1
+2
+Entraînement T1
+3
+Module CONVEYOR-D
+4
+Capteur S1
+5
+Sortie Z2
+Schéma de principe CONVEYOR-D
+Figure 2 - Les cinq repères du schéma CONVEYOR-D suivent le sens du flux, du repère 1 au repère
+5. Le repère 4 désigne le capteur.";3350 heures;;;;
+CONVEYOR-D:voyant:0329:0;validation;CONVEYOR-D : signification du voyant orange clignotant ?;"Manuel - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 2
+Manuel - Convoyeur à vis sans fin CONVEYOR-D - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Panneau de commande de CONVEYOR-D
+Figure 1 - Panneau de commande CONVEYOR-D, voyant orange allumé.
+Signal
+Signification sur CONVEYOR-D
+Action
+Voyant orange fixe
+défaut d'alignement latéral
+recentrer l'élément transporteur
+Voyant orange clignotant
+température du réducteur élevée
+contrôler le niveau d'huile du
+réducteur
+Voyant rouge fixe
+mode manuel sélectionné
+repasser en mode automatique après
+contrôle
+Voyant rouge clignotant
+arrêt d'urgence enclenché
+identifier la cause puis réarmer le
+bouton
+Voyant bleu fixe
+surcharge du moteur d'entraînement
+réduire la charge et mesurer
+l'intensité
+Voyant blanc clignotant
+capot de protection ouvert
+refermer le capot et contrôler
+l'interrupteur";"Manuel - Pompe à vide à palettes PUMP-D (version 1.0), page 2
+| Signal | Signification sur PUMP-D | Action |
+| --- | --- | --- |
+| Voyant orange fixe | surpression au refoulement | contrôler l'ouverture de la vanne de refoulement |
+| Voyant orange clignotant | fuite détectée à la garniture mécanique | consigner la pompe et inspecter la garniture |
+| Voyant rouge fixe | filtre d'aspiration encrassé | remplacer la cartouche du filtre |
+| Voyant rouge clignotant | maintenance préventive à échéance | planifier l'entretien périodique |
+| Voyant bleu fixe | pilotage à distance actif | vérifier la supervision avant toute intervention |
+| Voyant blanc clignotant | marche à sec détectée | arrêter la pompe et réamorcer le circuit |";température du réducteur élevée;;;;
+PUMP-B:caracteristique:0061:2;train;Je cherche la caractéristique « couple de serrage des boulons du corps » de PUMP-B.;"Manuel - Pompe doseuse à membrane PUMP-B (version 1.0), page 1
+| Caractéristique | Valeur pour PUMP-B |
+| --- | --- |
+| Débit nominal | 58 m³/h |
+| Pression maximale de service | 7 bar |
+| Puissance du moteur | 16 kW |
+| Température maximale du fluide | 125 °C |
+| Vitesse de rotation nominale | 950 tr/min |
+| Niveau sonore à un mètre | 63 dB(A) |
+| Masse à vide | 419 kg |
+| Couple de serrage des boulons du corps | 69 N·m |
+| Seuil de vibration admissible | 36 µm |";"Procédure de maintenance - Pompe doseuse à membrane PUMP-B (version 1.0), page 2
+| Pièce | Référence |
+| --- | --- |
+| Garniture mécanique | PB-5585-1 |
+| Filtre d'aspiration | PB-6032-2 |
+| Roulement avant | PB-2943-3 |
+| Joint torique | PB-5123-4 |
+| Sonde de température | PB-4234-5 |";69 N·m;;;;
+PUMP-D:intervalle:0149:0;validation;Périodicité prévue pour étalonnage du capteur de pression, équipement PUMP-D ?;"Procédure de maintenance - Pompe à vide à palettes PUMP-D (version 1.0), page 1
+Procédure de maintenance - Pompe à vide à palettes PUMP-D - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Procédure de maintenance - Pompe à vide à palettes
+PUMP-D
+Document synthétique de démonstration - équipement fictif
+Plan de maintenance préventive de PUMP-D.
+Opération
+Intervalle
+Contrôle de la garniture mécanique
+2000 heures
+Remplacement du filtre d'aspiration
+5100 heures
+Graissage des roulements
+450 heures
+Vérification de l'alignement moteur-pompe
+3350 heures
+Étalonnage du capteur de pression
+2950 heures
+Vidange du carter
+3950 heures
+Nettoyage des ailettes du moteur
+1350 heures
+Essai de la soupape de sécurité
+5000 heures
+Déroulement
+1. Prévenir l'exploitation et arrêter PUMP-D.
+2. Consigner les énergies et vérifier l'absence de tension.
+3. Réaliser l'opération prévue puis noter les mesures relevées.
+4. Retirer la consignation et effectuer un essai à vide.";"Manuel - Pompe à vide à palettes PUMP-D (version 1.0), page 2
+Manuel - Pompe à vide à palettes PUMP-D - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Panneau de commande de PUMP-D
+Figure 1 - Panneau de commande PUMP-D, voyant orange allumé.
+Signal
+Signification sur PUMP-D
+Action
+Voyant orange fixe
+surpression au refoulement
+contrôler l'ouverture de la vanne de
+refoulement
+Voyant orange clignotant
+fuite détectée à la garniture
+mécanique
+consigner la pompe et inspecter la
+garniture
+Voyant rouge fixe
+filtre d'aspiration encrassé
+remplacer la cartouche du filtre
+Voyant rouge clignotant
+maintenance préventive à échéance
+planifier l'entretien périodique
+Voyant bleu fixe
+pilotage à distance actif
+vérifier la supervision avant toute
+intervention
+Voyant blanc clignotant
+marche à sec détectée
+arrêter la pompe et réamorcer le
+circuit";2950 heures;;;;
+CONVEYOR-E:symptome:0399:2;test;Aide au diagnostic de CONVEYOR-E, constat : le convoyeur s'arrête sans message d'alarme.;"Guide de dépannage - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 1
+Guide de dépannage - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Convoyeur aérien à chaîne
+CONVEYOR-E
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur CONVEYOR-E et causes à contrôler.
+Symptôme : le convoyeur s'arrête sans message d'alarme. Cause la plus fréquente sur
+CONVEYOR-E : une lubrification insuffisante de l'entraînement. Confirmer par un contrôle avant de
+démonter.
+Symptôme : les produits se mettent en travers. Cause la plus fréquente sur CONVEYOR-E : un
+châssis hors niveau. Confirmer par un contrôle avant de démonter.
+Symptôme : un grincement apparaît au démarrage. Cause la plus fréquente sur CONVEYOR-E :
+un paramètre de rampe trop court. Confirmer par un contrôle avant de démonter.
+Symptôme : la vitesse varie sous charge. Cause la plus fréquente sur CONVEYOR-E : un rouleau
+de retour grippé. Confirmer par un contrôle avant de démonter.
+Symptôme : l'élément porteur dévie d'un côté. Cause la plus fréquente sur CONVEYOR-E : un
+connecteur de sécurité oxydé. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur chauffe à vide. Cause la plus fréquente sur CONVEYOR-E : un frein qui
+reste partiellement serré. Confirmer par un contrôle avant de démonter.";"Procédure de maintenance - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 1
+| Opération | Intervalle |
+| --- | --- |
+| Contrôle de la tension d'entraînement | 5950 heures |
+| Graissage des paliers | 2200 heures |
+| Essai des arrêts d'urgence | 5750 heures |
+| Contrôle de l'usure des éléments porteurs | 400 heures |
+| Nettoyage des cellules photoélectriques | 2950 heures |
+| Vidange du réducteur | 4850 heures |
+| Vérification des capots de protection | 3550 heures |
+| Contrôle de l'alignement | 3700 heures |";une lubrification insuffisante de l'entraînement;;;;
+CONVEYOR-E:alarme:0378:1;test;Quel défaut se cache derrière E-31 pour CONVEYOR-E ?;"Fiche des alarmes - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 1
+Fiche des alarmes - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Fiche des alarmes - Convoyeur aérien à chaîne
+CONVEYOR-E
+Document synthétique de démonstration - équipement fictif
+Codes affichés par le coffret de CONVEYOR-E. Un même code peut avoir un autre sens sur un autre
+équipement.
+Code
+Signification sur CONVEYOR-E
+Action recommandée
+E-10
+niveau d'huile du réducteur insuffisant
+compléter l'huile du réducteur
+E-12
+palier de tête en surchauffe
+graisser ou remplacer le palier de tête
+E-20
+câble d'arrêt d'urgence distendu
+retendre le câble d'arrêt d'urgence
+E-31
+tapis ou élément porteur déchiré
+remplacer la section endommagée
+E-42
+vitesse hors tolérance
+recalibrer la consigne de vitesse
+E-55
+cellule photoélectrique masquée
+nettoyer la cellule photoélectrique
+E-70
+rupture d'un maillon ou d'une agrafe
+arrêter la ligne et remplacer la pièce rompue";"Fiche des alarmes - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+Fiche des alarmes - Pompe à engrenages pour huile PUMP-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Fiche des alarmes - Pompe à engrenages pour huile
+PUMP-E
+Document synthétique de démonstration - équipement fictif
+Codes affichés par le coffret de PUMP-E. Un même code peut avoir un autre sens sur un autre
+équipement.
+Code
+Signification sur PUMP-E
+Action recommandée
+E-10
+vanne d'aspiration fermée
+ouvrir la vanne d'aspiration
+E-12
+phase d'alimentation manquante
+faire contrôler l'alimentation par un
+électricien
+E-20
+huile de lubrification dégradée
+vidanger puis remplacer l'huile
+E-31
+joint d'étanchéité usé
+remplacer le joint d'étanchéité
+E-42
+débit inférieur au seuil minimal
+rechercher une obstruction dans l'aspiration
+E-55
+cavitation détectée
+augmenter la pression disponible à
+l'aspiration
+E-70
+tension d'alimentation instable
+mesurer la tension aux bornes du coffret";tapis ou élément porteur déchiré;;;;
+PUMP-E:alarme:0176:0;test;Le coffret de PUMP-E indique E-70, de quoi s'agit-il ?;"Fiche des alarmes - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+| Code | Signification sur PUMP-E | Action recommandée |
+| --- | --- | --- |
+| E-10 | vanne d'aspiration fermée | ouvrir la vanne d'aspiration |
+| E-12 | phase d'alimentation manquante | faire contrôler l'alimentation par un électricien |
+| E-20 | huile de lubrification dégradée | vidanger puis remplacer l'huile |
+| E-31 | joint d'étanchéité usé | remplacer le joint d'étanchéité |
+| E-42 | débit inférieur au seuil minimal | rechercher une obstruction dans l'aspiration |
+| E-55 | cavitation détectée | augmenter la pression disponible à l'aspiration |
+| E-70 | tension d'alimentation instable | mesurer la tension aux bornes du coffret |";"Fiche des alarmes - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 1
+Fiche des alarmes - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Fiche des alarmes - Convoyeur aérien à chaîne
+CONVEYOR-E
+Document synthétique de démonstration - équipement fictif
+Codes affichés par le coffret de CONVEYOR-E. Un même code peut avoir un autre sens sur un autre
+équipement.
+Code
+Signification sur CONVEYOR-E
+Action recommandée
+E-10
+niveau d'huile du réducteur insuffisant
+compléter l'huile du réducteur
+E-12
+palier de tête en surchauffe
+graisser ou remplacer le palier de tête
+E-20
+câble d'arrêt d'urgence distendu
+retendre le câble d'arrêt d'urgence
+E-31
+tapis ou élément porteur déchiré
+remplacer la section endommagée
+E-42
+vitesse hors tolérance
+recalibrer la consigne de vitesse
+E-55
+cellule photoélectrique masquée
+nettoyer la cellule photoélectrique
+E-70
+rupture d'un maillon ou d'une agrafe
+arrêter la ligne et remplacer la pièce rompue";tension d'alimentation instable;;;;
+PUMP-B:piece:0079:1;train;Référence roulement avant PUMP-B ?;"Procédure de maintenance - Pompe doseuse à membrane PUMP-B (version 1.0), page 2
+| Pièce | Référence |
+| --- | --- |
+| Garniture mécanique | PB-5585-1 |
+| Filtre d'aspiration | PB-6032-2 |
+| Roulement avant | PB-2943-3 |
+| Joint torique | PB-5123-4 |
+| Sonde de température | PB-4234-5 |";"Procédure de maintenance - Pompe immergée de relevage PUMP-C (version 1.0), page 2
+Procédure de maintenance - Pompe immergée de relevage PUMP-C - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Pièces de rechange de PUMP-C
+Pièce
+Référence
+Garniture mécanique
+PC-5716-1
+Filtre d'aspiration
+PC-9880-2
+Roulement avant
+PC-6970-3
+Joint torique
+PC-2483-4
+Sonde de température
+PC-9449-5";PB-2943-3;;;;
+CONVEYOR-D:voyant:0331:1;validation;Le panneau de CONVEYOR-D montre un voyant rouge clignotant. Pourquoi ?;"Manuel - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 2
+| Signal | Signification sur CONVEYOR-D | Action |
+| --- | --- | --- |
+| Voyant orange fixe | défaut d'alignement latéral | recentrer l'élément transporteur |
+| Voyant orange clignotant | température du réducteur élevée | contrôler le niveau d'huile du réducteur |
+| Voyant rouge fixe | mode manuel sélectionné | repasser en mode automatique après contrôle |
+| Voyant rouge clignotant | arrêt d'urgence enclenché | identifier la cause puis réarmer le bouton |
+| Voyant bleu fixe | surcharge du moteur d'entraînement | réduire la charge et mesurer l'intensité |
+| Voyant blanc clignotant | capot de protection ouvert | refermer le capot et contrôler l'interrupteur |";"Manuel - Pompe à vide à palettes PUMP-D (version 1.0), page 2
+| Signal | Signification sur PUMP-D | Action |
+| --- | --- | --- |
+| Voyant orange fixe | surpression au refoulement | contrôler l'ouverture de la vanne de refoulement |
+| Voyant orange clignotant | fuite détectée à la garniture mécanique | consigner la pompe et inspecter la garniture |
+| Voyant rouge fixe | filtre d'aspiration encrassé | remplacer la cartouche du filtre |
+| Voyant rouge clignotant | maintenance préventive à échéance | planifier l'entretien périodique |
+| Voyant bleu fixe | pilotage à distance actif | vérifier la supervision avant toute intervention |
+| Voyant blanc clignotant | marche à sec détectée | arrêter la pompe et réamorcer le circuit |";arrêt d'urgence enclenché;;;;
+PUMP-E:caracteristique:0181:2;test;Selon la documentation, vitesse de rotation nominale de PUMP-E est de combien ?;"Manuel - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+Manuel - Pompe à engrenages pour huile PUMP-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Manuel - Pompe à engrenages pour huile PUMP-E
+Document synthétique de démonstration - équipement fictif
+Ce manuel décrit l'équipement PUMP-E, installé sous les identifiants PUMP-E-020. Toute
+intervention exige la consignation électrique et mécanique de l'équipement par une personne
+habilitée.
+Caractéristiques techniques de PUMP-E
+Caractéristique
+Valeur pour PUMP-E
+Débit nominal
+157 m³/h
+Pression maximale de service
+3 bar
+Puissance du moteur
+40 kW
+Température maximale du fluide
+116 °C
+Vitesse de rotation nominale
+2134 tr/min
+Niveau sonore à un mètre
+64 dB(A)
+Masse à vide
+481 kg
+Couple de serrage des boulons du corps
+36 N·m
+Seuil de vibration admissible
+86 µm";"Procédure de maintenance - Pompe à engrenages pour huile PUMP-E (version 1.0), page 2
+Procédure de maintenance - Pompe à engrenages pour huile PUMP-E - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Pièces de rechange de PUMP-E
+Pièce
+Référence
+Garniture mécanique
+PE-6239-1
+Filtre d'aspiration
+PE-7234-2
+Roulement avant
+PE-6651-3
+Joint torique
+PE-2561-4
+Sonde de température
+PE-9783-5";2134 tr/min;;;;
+CONVEYOR-E:piece:0409:2;test;Donne la référence magasin de bouton d'arrêt d'urgence monté sur CONVEYOR-E.;"Procédure de maintenance - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 2
+Procédure de maintenance - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Pièces de rechange de CONVEYOR-E
+Pièce
+Référence
+Capteur de fin de course
+CE-6354-1
+Palier de tête
+CE-9143-2
+Courroie d'entraînement
+CE-2779-3
+Cellule photoélectrique
+CE-2879-4
+Bouton d'arrêt d'urgence
+CE-1228-5";"Procédure de maintenance - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 1
+Procédure de maintenance - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Procédure de maintenance - Convoyeur aérien à
+chaîne CONVEYOR-E
+Document synthétique de démonstration - équipement fictif
+Plan de maintenance préventive de CONVEYOR-E.
+Opération
+Intervalle
+Contrôle de la tension d'entraînement
+5950 heures
+Graissage des paliers
+2200 heures
+Essai des arrêts d'urgence
+5750 heures
+Contrôle de l'usure des éléments porteurs
+400 heures
+Nettoyage des cellules photoélectriques
+2950 heures
+Vidange du réducteur
+4850 heures
+Vérification des capots de protection
+3550 heures
+Contrôle de l'alignement
+3700 heures
+Déroulement
+1. Prévenir l'exploitation et arrêter CONVEYOR-E.
+2. Consigner les énergies et vérifier l'absence de tension.
+3. Réaliser l'opération prévue puis noter les mesures relevées.
+4. Retirer la consignation et effectuer un essai à vide.";CE-1228-5;;;;
+PUMP-D:intervalle:0148:2;validation;Fréquence de vérification de l'alignement moteur-pompe pour PUMP-D ?;"Procédure de maintenance - Pompe à vide à palettes PUMP-D (version 1.0), page 1
+Procédure de maintenance - Pompe à vide à palettes PUMP-D - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Procédure de maintenance - Pompe à vide à palettes
+PUMP-D
+Document synthétique de démonstration - équipement fictif
+Plan de maintenance préventive de PUMP-D.
+Opération
+Intervalle
+Contrôle de la garniture mécanique
+2000 heures
+Remplacement du filtre d'aspiration
+5100 heures
+Graissage des roulements
+450 heures
+Vérification de l'alignement moteur-pompe
+3350 heures
+Étalonnage du capteur de pression
+2950 heures
+Vidange du carter
+3950 heures
+Nettoyage des ailettes du moteur
+1350 heures
+Essai de la soupape de sécurité
+5000 heures
+Déroulement
+1. Prévenir l'exploitation et arrêter PUMP-D.
+2. Consigner les énergies et vérifier l'absence de tension.
+3. Réaliser l'opération prévue puis noter les mesures relevées.
+4. Retirer la consignation et effectuer un essai à vide.";"Manuel - Pompe à vide à palettes PUMP-D (version 1.0), page 2
+| Signal | Signification sur PUMP-D | Action |
+| --- | --- | --- |
+| Voyant orange fixe | surpression au refoulement | contrôler l'ouverture de la vanne de refoulement |
+| Voyant orange clignotant | fuite détectée à la garniture mécanique | consigner la pompe et inspecter la garniture |
+| Voyant rouge fixe | filtre d'aspiration encrassé | remplacer la cartouche du filtre |
+| Voyant rouge clignotant | maintenance préventive à échéance | planifier l'entretien périodique |
+| Voyant bleu fixe | pilotage à distance actif | vérifier la supervision avant toute intervention |
+| Voyant blanc clignotant | marche à sec détectée | arrêter la pompe et réamorcer le circuit |";3350 heures;;;;
+PUMP-E:symptome:0194:0;test;J'ai un souci avec PUMP-E : la pompe démarre puis s'arrête après quelques secondes. Que vérifier en premier ?;"Guide de dépannage - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+Guide de dépannage - Pompe à engrenages pour huile PUMP-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Pompe à engrenages pour huile
+PUMP-E
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur PUMP-E et causes à contrôler.
+Symptôme : la pompe démarre puis s'arrête après quelques secondes. Cause la plus fréquente
+sur PUMP-E : une roue partiellement colmatée. Confirmer par un contrôle avant de démonter.
+Symptôme : le débit chute progressivement. Cause la plus fréquente sur PUMP-E : un joint torique
+pincé au montage. Confirmer par un contrôle avant de démonter.
+Symptôme : la pompe émet un claquement régulier. Cause la plus fréquente sur PUMP-E : une
+entrée d'air sur la conduite d'aspiration. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur ronfle sans tourner. Cause la plus fréquente sur PUMP-E : un
+accouplement élastique usé. Confirmer par un contrôle avant de démonter.
+Symptôme : la pression oscille en continu. Cause la plus fréquente sur PUMP-E : un roulement
+côté commande endommagé. Confirmer par un contrôle avant de démonter.
+Symptôme : du liquide s'écoule sous le socle. Cause la plus fréquente sur PUMP-E : un purgeur
+d'air bloqué. Confirmer par un contrôle avant de démonter.";"Manuel - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+| Caractéristique | Valeur pour PUMP-E |
+| --- | --- |
+| Débit nominal | 157 m³/h |
+| Pression maximale de service | 3 bar |
+| Puissance du moteur | 40 kW |
+| Température maximale du fluide | 116 °C |
+| Vitesse de rotation nominale | 2134 tr/min |
+| Niveau sonore à un mètre | 64 dB(A) |
+| Masse à vide | 481 kg |
+| Couple de serrage des boulons du corps | 36 N·m |
+| Seuil de vibration admissible | 86 µm |";une roue partiellement colmatée;;;;
+CONVEYOR-B:alarme:0258:1;train;CONVEYOR-B affiche le code E-70, quelle est la cause ?;"Fiche des alarmes - Convoyeur à bande lourde CONVEYOR-B (version 1.0), page 1
+| Code | Signification sur CONVEYOR-B | Action recommandée |
+| --- | --- | --- |
+| E-10 | glissement de l'entraînement | contrôler l'usure du tambour ou du pignon |
+| E-12 | accumulation de produits en sortie | libérer la zone d'évacuation |
+| E-20 | câble d'arrêt d'urgence distendu | retendre le câble d'arrêt d'urgence |
+| E-31 | frein moteur non desserré | contrôler l'alimentation du frein |
+| E-42 | vitesse hors tolérance | recalibrer la consigne de vitesse |
+| E-55 | rupture d'un maillon ou d'une agrafe | arrêter la ligne et remplacer la pièce rompue |
+| E-70 | perte du signal de l'encodeur | resserrer le connecteur de l'encodeur |";"Fiche des alarmes - Pompe immergée de relevage PUMP-C (version 1.0), page 1
+| Code | Signification sur PUMP-C | Action recommandée |
+| --- | --- | --- |
+| E-10 | vanne d'aspiration fermée | ouvrir la vanne d'aspiration |
+| E-12 | perte de communication avec l'automate | vérifier le câble de communication |
+| E-20 | clapet anti-retour bloqué | démonter et nettoyer le clapet anti-retour |
+| E-31 | intensité moteur excessive | mesurer l'intensité et contrôler la roue |
+| E-42 | cavitation détectée | augmenter la pression disponible à l'aspiration |
+| E-55 | court-circuit de la sonde de température | remplacer la sonde de température |
+| E-70 | tension d'alimentation instable | mesurer la tension aux bornes du coffret |";perte du signal de l'encodeur;;;;
+PUMP-D:piece:0163:2;validation;Pièce de rechange PUMP-D, sonde de température : quel numéro ?;"Procédure de maintenance - Pompe à vide à palettes PUMP-D (version 1.0), page 2
+| Pièce | Référence |
+| --- | --- |
+| Garniture mécanique | PD-2155-1 |
+| Filtre d'aspiration | PD-4509-2 |
+| Roulement avant | PD-9551-3 |
+| Joint torique | PD-2162-4 |
+| Sonde de température | PD-5666-5 |";"Procédure de maintenance - Pompe à vide à palettes PUMP-D (version 1.0), page 1
+Procédure de maintenance - Pompe à vide à palettes PUMP-D - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Procédure de maintenance - Pompe à vide à palettes
+PUMP-D
+Document synthétique de démonstration - équipement fictif
+Plan de maintenance préventive de PUMP-D.
+Opération
+Intervalle
+Contrôle de la garniture mécanique
+2000 heures
+Remplacement du filtre d'aspiration
+5100 heures
+Graissage des roulements
+450 heures
+Vérification de l'alignement moteur-pompe
+3350 heures
+Étalonnage du capteur de pression
+2950 heures
+Vidange du carter
+3950 heures
+Nettoyage des ailettes du moteur
+1350 heures
+Essai de la soupape de sécurité
+5000 heures
+Déroulement
+1. Prévenir l'exploitation et arrêter PUMP-D.
+2. Consigner les énergies et vérifier l'absence de tension.
+3. Réaliser l'opération prévue puis noter les mesures relevées.
+4. Retirer la consignation et effectuer un essai à vide.";PD-5666-5;;;;
+CONVEYOR-E:caracteristique:0385:0;test;Peux-tu m'indiquer longueur maximale d'un tronçon de l'équipement CONVEYOR-E ?;"Manuel - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 1
+| Caractéristique | Valeur pour CONVEYOR-E |
+| --- | --- |
+| Vitesse nominale de transport | 95 m/min |
+| Charge maximale par mètre | 191 kg/m |
+| Puissance du motoréducteur | 26 kW |
+| Longueur maximale d'un tronçon | 31 m |
+| Tension de réglage de l'entraînement | 1882 N |
+| Niveau sonore à un mètre | 59 dB(A) |
+| Inclinaison maximale | 28 degrés |
+| Couple de serrage des paliers | 106 N·m |
+| Jeu latéral admissible | 26 mm |";"Manuel - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 2
+| Signal | Signification sur CONVEYOR-E | Action |
+| --- | --- | --- |
+| Voyant orange fixe | température du réducteur élevée | contrôler le niveau d'huile du réducteur |
+| Voyant orange clignotant | défaut du capteur de fin de course | nettoyer et tester le capteur de fin de course |
+| Voyant rouge fixe | surcharge du moteur d'entraînement | réduire la charge et mesurer l'intensité |
+| Voyant rouge clignotant | capot de protection ouvert | refermer le capot et contrôler l'interrupteur |
+| Voyant bleu fixe | graissage à échéance | effectuer le graissage des paliers |
+| Voyant blanc clignotant | bourrage en zone de transfert | consigner le convoyeur et dégager les produits |";31 m;;;;
+CONVEYOR-D:piece:0368:0;validation;Quel code article pour bouton d'arrêt d'urgence de CONVEYOR-D ?;"Procédure de maintenance - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 2
+Procédure de maintenance - Convoyeur à vis sans fin CONVEYOR-D - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Pièces de rechange de CONVEYOR-D
+Pièce
+Référence
+Capteur de fin de course
+CD-9270-1
+Palier de tête
+CD-9684-2
+Courroie d'entraînement
+CD-3750-3
+Cellule photoélectrique
+CD-2915-4
+Bouton d'arrêt d'urgence
+CD-8020-5";"Manuel - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 3
+Manuel - Convoyeur à vis sans fin CONVEYOR-D - version 1.0 - page 3
+Document synthétique de démonstration - équipement fictif
+Schéma de principe de CONVEYOR-D
+1
+Motoréducteur M1
+2
+Entraînement T1
+3
+Module CONVEYOR-D
+4
+Capteur S1
+5
+Sortie Z2
+Schéma de principe CONVEYOR-D
+Figure 2 - Les cinq repères du schéma CONVEYOR-D suivent le sens du flux, du repère 1 au repère
+5. Le repère 4 désigne le capteur.";CD-8020-5;;;;
+PUMP-E:intervalle:0186:0;test;Au bout de quelle durée de fonctionnement prévoir contrôle de la garniture mécanique sur PUMP-E ?;"Procédure de maintenance - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+| Opération | Intervalle |
+| --- | --- |
+| Contrôle de la garniture mécanique | 2850 heures |
+| Remplacement du filtre d'aspiration | 2350 heures |
+| Graissage des roulements | 2950 heures |
+| Vérification de l'alignement moteur-pompe | 950 heures |
+| Étalonnage du capteur de pression | 500 heures |
+| Vidange du carter | 600 heures |
+| Nettoyage des ailettes du moteur | 5300 heures |
+| Essai de la soupape de sécurité | 400 heures |";"Manuel - Pompe à engrenages pour huile PUMP-E (version 1.0), page 2
+| Signal | Signification sur PUMP-E | Action |
+| --- | --- | --- |
+| Voyant orange fixe | maintenance préventive à échéance | planifier l'entretien périodique |
+| Voyant orange clignotant | niveau de liquide trop bas | vérifier le niveau du réservoir d'alimentation |
+| Voyant rouge fixe | marche à sec détectée | arrêter la pompe et réamorcer le circuit |
+| Voyant rouge clignotant | fuite détectée à la garniture mécanique | consigner la pompe et inspecter la garniture |
+| Voyant bleu fixe | filtre d'aspiration encrassé | remplacer la cartouche du filtre |
+| Voyant blanc clignotant | vibrations anormales du palier | mesurer les vibrations et contrôler l'alignement |";2850 heures;;;;
+PUMP-E:intervalle:0189:1;test;Le plan préventif de PUMP-E fixe quelle échéance pour vérification de l'alignement moteur-pompe ?;"Procédure de maintenance - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+| Opération | Intervalle |
+| --- | --- |
+| Contrôle de la garniture mécanique | 2850 heures |
+| Remplacement du filtre d'aspiration | 2350 heures |
+| Graissage des roulements | 2950 heures |
+| Vérification de l'alignement moteur-pompe | 950 heures |
+| Étalonnage du capteur de pression | 500 heures |
+| Vidange du carter | 600 heures |
+| Nettoyage des ailettes du moteur | 5300 heures |
+| Essai de la soupape de sécurité | 400 heures |";"Guide de dépannage - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+Guide de dépannage - Pompe à engrenages pour huile PUMP-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Pompe à engrenages pour huile
+PUMP-E
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur PUMP-E et causes à contrôler.
+Symptôme : la pompe démarre puis s'arrête après quelques secondes. Cause la plus fréquente
+sur PUMP-E : une roue partiellement colmatée. Confirmer par un contrôle avant de démonter.
+Symptôme : le débit chute progressivement. Cause la plus fréquente sur PUMP-E : un joint torique
+pincé au montage. Confirmer par un contrôle avant de démonter.
+Symptôme : la pompe émet un claquement régulier. Cause la plus fréquente sur PUMP-E : une
+entrée d'air sur la conduite d'aspiration. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur ronfle sans tourner. Cause la plus fréquente sur PUMP-E : un
+accouplement élastique usé. Confirmer par un contrôle avant de démonter.
+Symptôme : la pression oscille en continu. Cause la plus fréquente sur PUMP-E : un roulement
+côté commande endommagé. Confirmer par un contrôle avant de démonter.
+Symptôme : du liquide s'écoule sous le socle. Cause la plus fréquente sur PUMP-E : un purgeur
+d'air bloqué. Confirmer par un contrôle avant de démonter.";950 heures;;;;
+PUMP-A:caracteristique:0017:0;train;Quelle est la valeur de vitesse de rotation nominale pour PUMP-A ?;"Manuel - Pompe centrifuge de refroidissement PUMP-A (version 1.0), page 1
+Manuel - Pompe centrifuge de refroidissement PUMP-A - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Manuel - Pompe centrifuge de refroidissement
+PUMP-A
+Document synthétique de démonstration - équipement fictif
+Ce manuel décrit l'équipement PUMP-A, installé sous les identifiants PUMP-A-001, PUMP-A-002.
+Toute intervention exige la consignation électrique et mécanique de l'équipement par une personne
+habilitée.
+Caractéristiques techniques de PUMP-A
+Caractéristique
+Valeur pour PUMP-A
+Débit nominal
+177 m³/h
+Pression maximale de service
+3 bar
+Puissance du moteur
+16 kW
+Température maximale du fluide
+114 °C
+Vitesse de rotation nominale
+1012 tr/min
+Niveau sonore à un mètre
+81 dB(A)
+Masse à vide
+242 kg
+Couple de serrage des boulons du corps
+23 N·m
+Seuil de vibration admissible
+51 µm";"Manuel - Pompe immergée de relevage PUMP-C (version 1.0), page 1
+| Caractéristique | Valeur pour PUMP-C |
+| --- | --- |
+| Débit nominal | 9 m³/h |
+| Pression maximale de service | 3 bar |
+| Puissance du moteur | 43 kW |
+| Température maximale du fluide | 122 °C |
+| Vitesse de rotation nominale | 1046 tr/min |
+| Niveau sonore à un mètre | 83 dB(A) |
+| Masse à vide | 310 kg |
+| Couple de serrage des boulons du corps | 82 N·m |
+| Seuil de vibration admissible | 86 µm |";1012 tr/min;;;;
+CONVEYOR-E:intervalle:0392:2;test;graissage des paliers : quelle fréquence sur CONVEYOR-E ?;"Procédure de maintenance - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 1
+Procédure de maintenance - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Procédure de maintenance - Convoyeur aérien à
+chaîne CONVEYOR-E
+Document synthétique de démonstration - équipement fictif
+Plan de maintenance préventive de CONVEYOR-E.
+Opération
+Intervalle
+Contrôle de la tension d'entraînement
+5950 heures
+Graissage des paliers
+2200 heures
+Essai des arrêts d'urgence
+5750 heures
+Contrôle de l'usure des éléments porteurs
+400 heures
+Nettoyage des cellules photoélectriques
+2950 heures
+Vidange du réducteur
+4850 heures
+Vérification des capots de protection
+3550 heures
+Contrôle de l'alignement
+3700 heures
+Déroulement
+1. Prévenir l'exploitation et arrêter CONVEYOR-E.
+2. Consigner les énergies et vérifier l'absence de tension.
+3. Réaliser l'opération prévue puis noter les mesures relevées.
+4. Retirer la consignation et effectuer un essai à vide.";"Manuel - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 1
+Manuel - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Manuel - Convoyeur aérien à chaîne CONVEYOR-E
+Document synthétique de démonstration - équipement fictif
+Ce manuel décrit l'équipement CONVEYOR-E, installé sous les identifiants CONVEYOR-E-042.
+Toute intervention exige la consignation électrique et mécanique de l'équipement par une personne
+habilitée.
+Caractéristiques techniques de CONVEYOR-E
+Caractéristique
+Valeur pour CONVEYOR-E
+Vitesse nominale de transport
+95 m/min
+Charge maximale par mètre
+191 kg/m
+Puissance du motoréducteur
+26 kW
+Longueur maximale d'un tronçon
+31 m
+Tension de réglage de l'entraînement
+1882 N
+Niveau sonore à un mètre
+59 dB(A)
+Inclinaison maximale
+28 degrés
+Couple de serrage des paliers
+106 N·m
+Jeu latéral admissible
+26 mm";2200 heures;;;;
+CONVEYOR-A:symptome:0235:0;train;Sur CONVEYOR-A, le convoyeur s'arrête sans message d'alarme. Quelle est la cause probable ?;"Guide de dépannage - Convoyeur à bande légère CONVEYOR-A (version 1.0), page 1
+Guide de dépannage - Convoyeur à bande légère CONVEYOR-A - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Convoyeur à bande légère
+CONVEYOR-A
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur CONVEYOR-A et causes à contrôler.
+Symptôme : le convoyeur s'arrête sans message d'alarme. Cause la plus fréquente sur
+CONVEYOR-A : un frein qui reste partiellement serré. Confirmer par un contrôle avant de démonter.
+Symptôme : les produits se mettent en travers. Cause la plus fréquente sur CONVEYOR-A : un
+guide latéral desserré. Confirmer par un contrôle avant de démonter.
+Symptôme : un grincement apparaît au démarrage. Cause la plus fréquente sur CONVEYOR-A :
+un rouleau de retour grippé. Confirmer par un contrôle avant de démonter.
+Symptôme : la vitesse varie sous charge. Cause la plus fréquente sur CONVEYOR-A : un racleur
+trop appuyé. Confirmer par un contrôle avant de démonter.
+Symptôme : l'élément porteur dévie d'un côté. Cause la plus fréquente sur CONVEYOR-A : un
+connecteur de sécurité oxydé. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur chauffe à vide. Cause la plus fréquente sur CONVEYOR-A : un châssis
+hors niveau. Confirmer par un contrôle avant de démonter.";"Guide de dépannage - Convoyeur à bande lourde CONVEYOR-B (version 1.0), page 1
+Guide de dépannage - Convoyeur à bande lourde CONVEYOR-B - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Convoyeur à bande lourde
+CONVEYOR-B
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur CONVEYOR-B et causes à contrôler.
+Symptôme : le convoyeur s'arrête sans message d'alarme. Cause la plus fréquente sur
+CONVEYOR-B : un guide latéral desserré. Confirmer par un contrôle avant de démonter.
+Symptôme : les produits se mettent en travers. Cause la plus fréquente sur CONVEYOR-B : une
+lubrification insuffisante de l'entraînement. Confirmer par un contrôle avant de démonter.
+Symptôme : un grincement apparaît au démarrage. Cause la plus fréquente sur CONVEYOR-B :
+un racleur trop appuyé. Confirmer par un contrôle avant de démonter.
+Symptôme : la vitesse varie sous charge. Cause la plus fréquente sur CONVEYOR-B : un rouleau
+de retour grippé. Confirmer par un contrôle avant de démonter.
+Symptôme : l'élément porteur dévie d'un côté. Cause la plus fréquente sur CONVEYOR-B : un
+connecteur de sécurité oxydé. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur chauffe à vide. Cause la plus fréquente sur CONVEYOR-B : un châssis
+hors niveau. Confirmer par un contrôle avant de démonter.";un frein qui reste partiellement serré;;;;
+PUMP-C:alarme:0088:0;train;Que signifie l'alarme E-10 sur PUMP-C ?;"Fiche des alarmes - Pompe immergée de relevage PUMP-C (version 1.0), page 1
+| Code | Signification sur PUMP-C | Action recommandée |
+| --- | --- | --- |
+| E-10 | vanne d'aspiration fermée | ouvrir la vanne d'aspiration |
+| E-12 | perte de communication avec l'automate | vérifier le câble de communication |
+| E-20 | clapet anti-retour bloqué | démonter et nettoyer le clapet anti-retour |
+| E-31 | intensité moteur excessive | mesurer l'intensité et contrôler la roue |
+| E-42 | cavitation détectée | augmenter la pression disponible à l'aspiration |
+| E-55 | court-circuit de la sonde de température | remplacer la sonde de température |
+| E-70 | tension d'alimentation instable | mesurer la tension aux bornes du coffret |";"Fiche des alarmes - Convoyeur à rouleaux motorisés CONVEYOR-C (version 1.0), page 1
+Fiche des alarmes - Convoyeur à rouleaux motorisés CONVEYOR-C - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Fiche des alarmes - Convoyeur à rouleaux motorisés
+CONVEYOR-C
+Document synthétique de démonstration - équipement fictif
+Codes affichés par le coffret de CONVEYOR-C. Un même code peut avoir un autre sens sur un autre
+équipement.
+Code
+Signification sur CONVEYOR-C
+Action recommandée
+E-10
+cellule photoélectrique masquée
+nettoyer la cellule photoélectrique
+E-12
+rupture d'un maillon ou d'une agrafe
+arrêter la ligne et remplacer la pièce rompue
+E-20
+tapis ou élément porteur déchiré
+remplacer la section endommagée
+E-31
+variateur en défaut thermique
+nettoyer le ventilateur du variateur
+E-42
+câble d'arrêt d'urgence distendu
+retendre le câble d'arrêt d'urgence
+E-55
+glissement de l'entraînement
+contrôler l'usure du tambour ou du pignon
+E-70
+perte du signal de l'encodeur
+resserrer le connecteur de l'encodeur";vanne d'aspiration fermée;;;;
+PUMP-A:symptome:0033:1;train;Pourquoi le moteur ronfle sans tourner avec PUMP-A ?;"Guide de dépannage - Pompe centrifuge de refroidissement PUMP-A (version 1.0), page 1
+Guide de dépannage - Pompe centrifuge de refroidissement PUMP-A - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Pompe centrifuge de
+refroidissement PUMP-A
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur PUMP-A et causes à contrôler.
+Symptôme : la pompe démarre puis s'arrête après quelques secondes. Cause la plus fréquente
+sur PUMP-A : un roulement côté commande endommagé. Confirmer par un contrôle avant de
+démonter.
+Symptôme : le débit chute progressivement. Cause la plus fréquente sur PUMP-A : une roue
+partiellement colmatée. Confirmer par un contrôle avant de démonter.
+Symptôme : la pompe émet un claquement régulier. Cause la plus fréquente sur PUMP-A : un
+accouplement élastique usé. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur ronfle sans tourner. Cause la plus fréquente sur PUMP-A : un
+condensateur de démarrage affaibli. Confirmer par un contrôle avant de démonter.
+Symptôme : la pression oscille en continu. Cause la plus fréquente sur PUMP-A : un purgeur d'air
+bloqué. Confirmer par un contrôle avant de démonter.
+Symptôme : du liquide s'écoule sous le socle. Cause la plus fréquente sur PUMP-A : un joint
+torique pincé au montage. Confirmer par un contrôle avant de démonter.";"Guide de dépannage - Pompe immergée de relevage PUMP-C (version 1.0), page 1
+Guide de dépannage - Pompe immergée de relevage PUMP-C - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Pompe immergée de relevage
+PUMP-C
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur PUMP-C et causes à contrôler.
+Symptôme : la pompe démarre puis s'arrête après quelques secondes. Cause la plus fréquente
+sur PUMP-C : une vanne de dérivation mal réglée. Confirmer par un contrôle avant de démonter.
+Symptôme : le débit chute progressivement. Cause la plus fréquente sur PUMP-C : une entrée
+d'air sur la conduite d'aspiration. Confirmer par un contrôle avant de démonter.
+Symptôme : la pompe émet un claquement régulier. Cause la plus fréquente sur PUMP-C : un
+roulement côté commande endommagé. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur ronfle sans tourner. Cause la plus fréquente sur PUMP-C : un
+accouplement élastique usé. Confirmer par un contrôle avant de démonter.
+Symptôme : la pression oscille en continu. Cause la plus fréquente sur PUMP-C : un purgeur d'air
+bloqué. Confirmer par un contrôle avant de démonter.
+Symptôme : du liquide s'écoule sous le socle. Cause la plus fréquente sur PUMP-C : un
+condensateur de démarrage affaibli. Confirmer par un contrôle avant de démonter.";un condensateur de démarrage affaibli;;;;
+PUMP-E:intervalle:0193:0;test;Au bout de quelle durée de fonctionnement prévoir essai de la soupape de sécurité sur PUMP-E ?;"Procédure de maintenance - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+| Opération | Intervalle |
+| --- | --- |
+| Contrôle de la garniture mécanique | 2850 heures |
+| Remplacement du filtre d'aspiration | 2350 heures |
+| Graissage des roulements | 2950 heures |
+| Vérification de l'alignement moteur-pompe | 950 heures |
+| Étalonnage du capteur de pression | 500 heures |
+| Vidange du carter | 600 heures |
+| Nettoyage des ailettes du moteur | 5300 heures |
+| Essai de la soupape de sécurité | 400 heures |";"Fiche des alarmes - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+| Code | Signification sur PUMP-E | Action recommandée |
+| --- | --- | --- |
+| E-10 | vanne d'aspiration fermée | ouvrir la vanne d'aspiration |
+| E-12 | phase d'alimentation manquante | faire contrôler l'alimentation par un électricien |
+| E-20 | huile de lubrification dégradée | vidanger puis remplacer l'huile |
+| E-31 | joint d'étanchéité usé | remplacer le joint d'étanchéité |
+| E-42 | débit inférieur au seuil minimal | rechercher une obstruction dans l'aspiration |
+| E-55 | cavitation détectée | augmenter la pression disponible à l'aspiration |
+| E-70 | tension d'alimentation instable | mesurer la tension aux bornes du coffret |";400 heures;;;;
+CONVEYOR-D:alarme:0334:0;validation;Code E-10 de CONVEYOR-D : explication ?;"Fiche des alarmes - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 1
+Fiche des alarmes - Convoyeur à vis sans fin CONVEYOR-D - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Fiche des alarmes - Convoyeur à vis sans fin
+CONVEYOR-D
+Document synthétique de démonstration - équipement fictif
+Codes affichés par le coffret de CONVEYOR-D. Un même code peut avoir un autre sens sur un autre
+équipement.
+Code
+Signification sur CONVEYOR-D
+Action recommandée
+E-10
+palier de tête en surchauffe
+graisser ou remplacer le palier de tête
+E-12
+cellule photoélectrique masquée
+nettoyer la cellule photoélectrique
+E-20
+variateur en défaut thermique
+nettoyer le ventilateur du variateur
+E-31
+glissement de l'entraînement
+contrôler l'usure du tambour ou du pignon
+E-42
+rupture d'un maillon ou d'une agrafe
+arrêter la ligne et remplacer la pièce rompue
+E-55
+câble d'arrêt d'urgence distendu
+retendre le câble d'arrêt d'urgence
+E-70
+niveau d'huile du réducteur insuffisant
+compléter l'huile du réducteur";"Fiche des alarmes - Pompe à vide à palettes PUMP-D (version 1.0), page 1
+| Code | Signification sur PUMP-D | Action recommandée |
+| --- | --- | --- |
+| E-10 | perte de communication avec l'automate | vérifier le câble de communication |
+| E-12 | débit inférieur au seuil minimal | rechercher une obstruction dans l'aspiration |
+| E-20 | court-circuit de la sonde de température | remplacer la sonde de température |
+| E-31 | joint d'étanchéité usé | remplacer le joint d'étanchéité |
+| E-42 | huile de lubrification dégradée | vidanger puis remplacer l'huile |
+| E-55 | cavitation détectée | augmenter la pression disponible à l'aspiration |
+| E-70 | phase d'alimentation manquante | faire contrôler l'alimentation par un électricien |";palier de tête en surchauffe;;;;
+CONVEYOR-D:symptome:0361:2;validation;Quelle cause chercher si la vitesse varie sous charge sur CONVEYOR-D ?;"Guide de dépannage - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 1
+Guide de dépannage - Convoyeur à vis sans fin CONVEYOR-D - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Convoyeur à vis sans fin
+CONVEYOR-D
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur CONVEYOR-D et causes à contrôler.
+Symptôme : le convoyeur s'arrête sans message d'alarme. Cause la plus fréquente sur
+CONVEYOR-D : un frein qui reste partiellement serré. Confirmer par un contrôle avant de démonter.
+Symptôme : les produits se mettent en travers. Cause la plus fréquente sur CONVEYOR-D : un
+châssis hors niveau. Confirmer par un contrôle avant de démonter.
+Symptôme : un grincement apparaît au démarrage. Cause la plus fréquente sur CONVEYOR-D :
+un guide latéral desserré. Confirmer par un contrôle avant de démonter.
+Symptôme : la vitesse varie sous charge. Cause la plus fréquente sur CONVEYOR-D : un
+connecteur de sécurité oxydé. Confirmer par un contrôle avant de démonter.
+Symptôme : l'élément porteur dévie d'un côté. Cause la plus fréquente sur CONVEYOR-D : une
+lubrification insuffisante de l'entraînement. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur chauffe à vide. Cause la plus fréquente sur CONVEYOR-D : un racleur trop
+appuyé. Confirmer par un contrôle avant de démonter.";"Rapport d'inspection CONVEYOR-D (version 1.0), page 1
+Rapport d'inspection CONVEYOR-D
+Document synthétique de démonstration - équipement fictif
+Équipement contrôlé
+: CONVEYOR-D-030
+Le jeu de la vis mesuré est de 3,6 mm. Le palier arrière est à
+surveiller.
+Contrôle réalisé équipement consigné, par un technicien fictif.";un connecteur de sécurité oxydé;;;;
+PUMP-C:caracteristique:0097:0;train;Quelle est la valeur de puissance du moteur pour PUMP-C ?;"Manuel - Pompe immergée de relevage PUMP-C (version 1.0), page 1
+Manuel - Pompe immergée de relevage PUMP-C - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Manuel - Pompe immergée de relevage PUMP-C
+Document synthétique de démonstration - équipement fictif
+Ce manuel décrit l'équipement PUMP-C, installé sous les identifiants PUMP-C-007. Toute
+intervention exige la consignation électrique et mécanique de l'équipement par une personne
+habilitée.
+Caractéristiques techniques de PUMP-C
+Caractéristique
+Valeur pour PUMP-C
+Débit nominal
+9 m³/h
+Pression maximale de service
+3 bar
+Puissance du moteur
+43 kW
+Température maximale du fluide
+122 °C
+Vitesse de rotation nominale
+1046 tr/min
+Niveau sonore à un mètre
+83 dB(A)
+Masse à vide
+310 kg
+Couple de serrage des boulons du corps
+82 N·m
+Seuil de vibration admissible
+86 µm";"Manuel - Pompe centrifuge de refroidissement PUMP-A (version 1.0), page 1
+Manuel - Pompe centrifuge de refroidissement PUMP-A - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Manuel - Pompe centrifuge de refroidissement
+PUMP-A
+Document synthétique de démonstration - équipement fictif
+Ce manuel décrit l'équipement PUMP-A, installé sous les identifiants PUMP-A-001, PUMP-A-002.
+Toute intervention exige la consignation électrique et mécanique de l'équipement par une personne
+habilitée.
+Caractéristiques techniques de PUMP-A
+Caractéristique
+Valeur pour PUMP-A
+Débit nominal
+177 m³/h
+Pression maximale de service
+3 bar
+Puissance du moteur
+16 kW
+Température maximale du fluide
+114 °C
+Vitesse de rotation nominale
+1012 tr/min
+Niveau sonore à un mètre
+81 dB(A)
+Masse à vide
+242 kg
+Couple de serrage des boulons du corps
+23 N·m
+Seuil de vibration admissible
+51 µm";43 kW;;;;
+PUMP-E:voyant:0165:0;test;Un voyant orange clignotant vient de s'allumer sur PUMP-E, quel est le problème ?;"Manuel - Pompe à engrenages pour huile PUMP-E (version 1.0), page 2
+Manuel - Pompe à engrenages pour huile PUMP-E - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Panneau de commande de PUMP-E
+Figure 1 - Panneau de commande PUMP-E, voyant orange allumé.
+Signal
+Signification sur PUMP-E
+Action
+Voyant orange fixe
+maintenance préventive à échéance
+planifier l'entretien périodique
+Voyant orange clignotant
+niveau de liquide trop bas
+vérifier le niveau du réservoir
+d'alimentation
+Voyant rouge fixe
+marche à sec détectée
+arrêter la pompe et réamorcer le
+circuit
+Voyant rouge clignotant
+fuite détectée à la garniture
+mécanique
+consigner la pompe et inspecter la
+garniture
+Voyant bleu fixe
+filtre d'aspiration encrassé
+remplacer la cartouche du filtre
+Voyant blanc clignotant
+vibrations anormales du palier
+mesurer les vibrations et contrôler
+l'alignement";"Manuel - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 2
+| Signal | Signification sur CONVEYOR-E | Action |
+| --- | --- | --- |
+| Voyant orange fixe | température du réducteur élevée | contrôler le niveau d'huile du réducteur |
+| Voyant orange clignotant | défaut du capteur de fin de course | nettoyer et tester le capteur de fin de course |
+| Voyant rouge fixe | surcharge du moteur d'entraînement | réduire la charge et mesurer l'intensité |
+| Voyant rouge clignotant | capot de protection ouvert | refermer le capot et contrôler l'interrupteur |
+| Voyant bleu fixe | graissage à échéance | effectuer le graissage des paliers |
+| Voyant blanc clignotant | bourrage en zone de transfert | consigner le convoyeur et dégager les produits |";niveau de liquide trop bas;;;;
+CONVEYOR-A:symptome:0238:0;train;Sur CONVEYOR-A, la vitesse varie sous charge. Quelle est la cause probable ?;"Guide de dépannage - Convoyeur à bande légère CONVEYOR-A (version 1.0), page 1
+Guide de dépannage - Convoyeur à bande légère CONVEYOR-A - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Convoyeur à bande légère
+CONVEYOR-A
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur CONVEYOR-A et causes à contrôler.
+Symptôme : le convoyeur s'arrête sans message d'alarme. Cause la plus fréquente sur
+CONVEYOR-A : un frein qui reste partiellement serré. Confirmer par un contrôle avant de démonter.
+Symptôme : les produits se mettent en travers. Cause la plus fréquente sur CONVEYOR-A : un
+guide latéral desserré. Confirmer par un contrôle avant de démonter.
+Symptôme : un grincement apparaît au démarrage. Cause la plus fréquente sur CONVEYOR-A :
+un rouleau de retour grippé. Confirmer par un contrôle avant de démonter.
+Symptôme : la vitesse varie sous charge. Cause la plus fréquente sur CONVEYOR-A : un racleur
+trop appuyé. Confirmer par un contrôle avant de démonter.
+Symptôme : l'élément porteur dévie d'un côté. Cause la plus fréquente sur CONVEYOR-A : un
+connecteur de sécurité oxydé. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur chauffe à vide. Cause la plus fréquente sur CONVEYOR-A : un châssis
+hors niveau. Confirmer par un contrôle avant de démonter.";"Guide de dépannage - Convoyeur à bande lourde CONVEYOR-B (version 1.0), page 1
+Guide de dépannage - Convoyeur à bande lourde CONVEYOR-B - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Convoyeur à bande lourde
+CONVEYOR-B
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur CONVEYOR-B et causes à contrôler.
+Symptôme : le convoyeur s'arrête sans message d'alarme. Cause la plus fréquente sur
+CONVEYOR-B : un guide latéral desserré. Confirmer par un contrôle avant de démonter.
+Symptôme : les produits se mettent en travers. Cause la plus fréquente sur CONVEYOR-B : une
+lubrification insuffisante de l'entraînement. Confirmer par un contrôle avant de démonter.
+Symptôme : un grincement apparaît au démarrage. Cause la plus fréquente sur CONVEYOR-B :
+un racleur trop appuyé. Confirmer par un contrôle avant de démonter.
+Symptôme : la vitesse varie sous charge. Cause la plus fréquente sur CONVEYOR-B : un rouleau
+de retour grippé. Confirmer par un contrôle avant de démonter.
+Symptôme : l'élément porteur dévie d'un côté. Cause la plus fréquente sur CONVEYOR-B : un
+connecteur de sécurité oxydé. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur chauffe à vide. Cause la plus fréquente sur CONVEYOR-B : un châssis
+hors niveau. Confirmer par un contrôle avant de démonter.";un racleur trop appuyé;;;;
+PUMP-C:voyant:0083:0;train;Que signifie le voyant orange clignotant de PUMP-C ?;"Manuel - Pompe immergée de relevage PUMP-C (version 1.0), page 2
+| Signal | Signification sur PUMP-C | Action |
+| --- | --- | --- |
+| Voyant orange fixe | niveau de liquide trop bas | vérifier le niveau du réservoir d'alimentation |
+| Voyant orange clignotant | surpression au refoulement | contrôler l'ouverture de la vanne de refoulement |
+| Voyant rouge fixe | pilotage à distance actif | vérifier la supervision avant toute intervention |
+| Voyant rouge clignotant | marche à sec détectée | arrêter la pompe et réamorcer le circuit |
+| Voyant bleu fixe | vibrations anormales du palier | mesurer les vibrations et contrôler l'alignement |
+| Voyant blanc clignotant | maintenance préventive à échéance | planifier l'entretien périodique |";"Manuel - Convoyeur à bande légère CONVEYOR-A (version 1.0), page 2
+| Signal | Signification sur CONVEYOR-A | Action |
+| --- | --- | --- |
+| Voyant orange fixe | bourrage en zone de transfert | consigner le convoyeur et dégager les produits |
+| Voyant orange clignotant | capot de protection ouvert | refermer le capot et contrôler l'interrupteur |
+| Voyant rouge fixe | défaut du capteur de fin de course | nettoyer et tester le capteur de fin de course |
+| Voyant rouge clignotant | surcharge du moteur d'entraînement | réduire la charge et mesurer l'intensité |
+| Voyant bleu fixe | température du réducteur élevée | contrôler le niveau d'huile du réducteur |
+| Voyant blanc clignotant | graissage à échéance | effectuer le graissage des paliers |";surpression au refoulement;;;;
+CONVEYOR-D:intervalle:0352:2;validation;Fréquence de essai des arrêts d'urgence pour CONVEYOR-D ?;"Procédure de maintenance - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 1
+| Opération | Intervalle |
+| --- | --- |
+| Contrôle de la tension d'entraînement | 2800 heures |
+| Graissage des paliers | 4100 heures |
+| Essai des arrêts d'urgence | 5500 heures |
+| Contrôle de l'usure des éléments porteurs | 1450 heures |
+| Nettoyage des cellules photoélectriques | 2050 heures |
+| Vidange du réducteur | 3350 heures |
+| Vérification des capots de protection | 4900 heures |
+| Contrôle de l'alignement | 1550 heures |";"Manuel - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 2
+Manuel - Convoyeur à vis sans fin CONVEYOR-D - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Panneau de commande de CONVEYOR-D
+Figure 1 - Panneau de commande CONVEYOR-D, voyant orange allumé.
+Signal
+Signification sur CONVEYOR-D
+Action
+Voyant orange fixe
+défaut d'alignement latéral
+recentrer l'élément transporteur
+Voyant orange clignotant
+température du réducteur élevée
+contrôler le niveau d'huile du
+réducteur
+Voyant rouge fixe
+mode manuel sélectionné
+repasser en mode automatique après
+contrôle
+Voyant rouge clignotant
+arrêt d'urgence enclenché
+identifier la cause puis réarmer le
+bouton
+Voyant bleu fixe
+surcharge du moteur d'entraînement
+réduire la charge et mesurer
+l'intensité
+Voyant blanc clignotant
+capot de protection ouvert
+refermer le capot et contrôler
+l'interrupteur";5500 heures;;;;
+CONVEYOR-D:symptome:0361:1;validation;CONVEYOR-D : la vitesse varie sous charge, d'où vient la panne ?;"Guide de dépannage - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 1
+Guide de dépannage - Convoyeur à vis sans fin CONVEYOR-D - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Guide de dépannage - Convoyeur à vis sans fin
+CONVEYOR-D
+Document synthétique de démonstration - équipement fictif
+Symptômes observés sur CONVEYOR-D et causes à contrôler.
+Symptôme : le convoyeur s'arrête sans message d'alarme. Cause la plus fréquente sur
+CONVEYOR-D : un frein qui reste partiellement serré. Confirmer par un contrôle avant de démonter.
+Symptôme : les produits se mettent en travers. Cause la plus fréquente sur CONVEYOR-D : un
+châssis hors niveau. Confirmer par un contrôle avant de démonter.
+Symptôme : un grincement apparaît au démarrage. Cause la plus fréquente sur CONVEYOR-D :
+un guide latéral desserré. Confirmer par un contrôle avant de démonter.
+Symptôme : la vitesse varie sous charge. Cause la plus fréquente sur CONVEYOR-D : un
+connecteur de sécurité oxydé. Confirmer par un contrôle avant de démonter.
+Symptôme : l'élément porteur dévie d'un côté. Cause la plus fréquente sur CONVEYOR-D : une
+lubrification insuffisante de l'entraînement. Confirmer par un contrôle avant de démonter.
+Symptôme : le moteur chauffe à vide. Cause la plus fréquente sur CONVEYOR-D : un racleur trop
+appuyé. Confirmer par un contrôle avant de démonter.";"Fiche des alarmes - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 1
+| Code | Signification sur CONVEYOR-D | Action recommandée |
+| --- | --- | --- |
+| E-10 | palier de tête en surchauffe | graisser ou remplacer le palier de tête |
+| E-12 | cellule photoélectrique masquée | nettoyer la cellule photoélectrique |
+| E-20 | variateur en défaut thermique | nettoyer le ventilateur du variateur |
+| E-31 | glissement de l'entraînement | contrôler l'usure du tambour ou du pignon |
+| E-42 | rupture d'un maillon ou d'une agrafe | arrêter la ligne et remplacer la pièce rompue |
+| E-55 | câble d'arrêt d'urgence distendu | retendre le câble d'arrêt d'urgence |
+| E-70 | niveau d'huile du réducteur insuffisant | compléter l'huile du réducteur |";un connecteur de sécurité oxydé;;;;
+CONVEYOR-E:voyant:0372:1;test;À quoi correspond le voyant rouge clignotant pour l'équipement CONVEYOR-E ?;"Manuel - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 2
+Manuel - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Panneau de commande de CONVEYOR-E
+Figure 1 - Panneau de commande CONVEYOR-E, voyant orange allumé.
+Signal
+Signification sur CONVEYOR-E
+Action
+Voyant orange fixe
+température du réducteur élevée
+contrôler le niveau d'huile du
+réducteur
+Voyant orange clignotant
+défaut du capteur de fin de course
+nettoyer et tester le capteur de fin de
+course
+Voyant rouge fixe
+surcharge du moteur d'entraînement
+réduire la charge et mesurer
+l'intensité
+Voyant rouge clignotant
+capot de protection ouvert
+refermer le capot et contrôler
+l'interrupteur
+Voyant bleu fixe
+graissage à échéance
+effectuer le graissage des paliers
+Voyant blanc clignotant
+bourrage en zone de transfert
+consigner le convoyeur et dégager
+les produits";"Manuel - Pompe à engrenages pour huile PUMP-E (version 1.0), page 2
+| Signal | Signification sur PUMP-E | Action |
+| --- | --- | --- |
+| Voyant orange fixe | maintenance préventive à échéance | planifier l'entretien périodique |
+| Voyant orange clignotant | niveau de liquide trop bas | vérifier le niveau du réservoir d'alimentation |
+| Voyant rouge fixe | marche à sec détectée | arrêter la pompe et réamorcer le circuit |
+| Voyant rouge clignotant | fuite détectée à la garniture mécanique | consigner la pompe et inspecter la garniture |
+| Voyant bleu fixe | filtre d'aspiration encrassé | remplacer la cartouche du filtre |
+| Voyant blanc clignotant | vibrations anormales du palier | mesurer les vibrations et contrôler l'alignement |";capot de protection ouvert;;;;
+CONVEYOR-B:alarme:0253:1;train;CONVEYOR-B affiche le code E-12, quelle est la cause ?;"Fiche des alarmes - Convoyeur à bande lourde CONVEYOR-B (version 1.0), page 1
+| Code | Signification sur CONVEYOR-B | Action recommandée |
+| --- | --- | --- |
+| E-10 | glissement de l'entraînement | contrôler l'usure du tambour ou du pignon |
+| E-12 | accumulation de produits en sortie | libérer la zone d'évacuation |
+| E-20 | câble d'arrêt d'urgence distendu | retendre le câble d'arrêt d'urgence |
+| E-31 | frein moteur non desserré | contrôler l'alimentation du frein |
+| E-42 | vitesse hors tolérance | recalibrer la consigne de vitesse |
+| E-55 | rupture d'un maillon ou d'une agrafe | arrêter la ligne et remplacer la pièce rompue |
+| E-70 | perte du signal de l'encodeur | resserrer le connecteur de l'encodeur |";"Fiche des alarmes - Convoyeur à bande légère CONVEYOR-A (version 1.0), page 1
+| Code | Signification sur CONVEYOR-A | Action recommandée |
+| --- | --- | --- |
+| E-10 | cellule photoélectrique masquée | nettoyer la cellule photoélectrique |
+| E-12 | câble d'arrêt d'urgence distendu | retendre le câble d'arrêt d'urgence |
+| E-20 | glissement de l'entraînement | contrôler l'usure du tambour ou du pignon |
+| E-31 | tapis ou élément porteur déchiré | remplacer la section endommagée |
+| E-42 | vitesse hors tolérance | recalibrer la consigne de vitesse |
+| E-55 | niveau d'huile du réducteur insuffisant | compléter l'huile du réducteur |
+| E-70 | accumulation de produits en sortie | libérer la zone d'évacuation |";accumulation de produits en sortie;;;;
+CONVEYOR-E:caracteristique:0382:0;test;Peux-tu m'indiquer vitesse nominale de transport de l'équipement CONVEYOR-E ?;"Manuel - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 1
+Manuel - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Manuel - Convoyeur aérien à chaîne CONVEYOR-E
+Document synthétique de démonstration - équipement fictif
+Ce manuel décrit l'équipement CONVEYOR-E, installé sous les identifiants CONVEYOR-E-042.
+Toute intervention exige la consignation électrique et mécanique de l'équipement par une personne
+habilitée.
+Caractéristiques techniques de CONVEYOR-E
+Caractéristique
+Valeur pour CONVEYOR-E
+Vitesse nominale de transport
+95 m/min
+Charge maximale par mètre
+191 kg/m
+Puissance du motoréducteur
+26 kW
+Longueur maximale d'un tronçon
+31 m
+Tension de réglage de l'entraînement
+1882 N
+Niveau sonore à un mètre
+59 dB(A)
+Inclinaison maximale
+28 degrés
+Couple de serrage des paliers
+106 N·m
+Jeu latéral admissible
+26 mm";"Procédure de maintenance - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 2
+| Pièce | Référence |
+| --- | --- |
+| Capteur de fin de course | CE-6354-1 |
+| Palier de tête | CE-9143-2 |
+| Courroie d'entraînement | CE-2779-3 |
+| Cellule photoélectrique | CE-2879-4 |
+| Bouton d'arrêt d'urgence | CE-1228-5 |";95 m/min;;;;
+PUMP-D:intervalle:0151:1;validation;Après combien d'heures réaliser nettoyage des ailettes du moteur sur PUMP-D ?;"Procédure de maintenance - Pompe à vide à palettes PUMP-D (version 1.0), page 1
+Procédure de maintenance - Pompe à vide à palettes PUMP-D - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Procédure de maintenance - Pompe à vide à palettes
+PUMP-D
+Document synthétique de démonstration - équipement fictif
+Plan de maintenance préventive de PUMP-D.
+Opération
+Intervalle
+Contrôle de la garniture mécanique
+2000 heures
+Remplacement du filtre d'aspiration
+5100 heures
+Graissage des roulements
+450 heures
+Vérification de l'alignement moteur-pompe
+3350 heures
+Étalonnage du capteur de pression
+2950 heures
+Vidange du carter
+3950 heures
+Nettoyage des ailettes du moteur
+1350 heures
+Essai de la soupape de sécurité
+5000 heures
+Déroulement
+1. Prévenir l'exploitation et arrêter PUMP-D.
+2. Consigner les énergies et vérifier l'absence de tension.
+3. Réaliser l'opération prévue puis noter les mesures relevées.
+4. Retirer la consignation et effectuer un essai à vide.";"Manuel - Pompe à vide à palettes PUMP-D (version 1.0), page 1
+| Caractéristique | Valeur pour PUMP-D |
+| --- | --- |
+| Débit nominal | 36 m³/h |
+| Pression maximale de service | 17 bar |
+| Puissance du moteur | 44 kW |
+| Température maximale du fluide | 110 °C |
+| Vitesse de rotation nominale | 2770 tr/min |
+| Niveau sonore à un mètre | 58 dB(A) |
+| Masse à vide | 459 kg |
+| Couple de serrage des boulons du corps | 71 N·m |
+| Seuil de vibration admissible | 36 µm |";1350 heures;;;;
+CONVEYOR-C:voyant:0292:0;train;Que signifie le voyant blanc clignotant de CONVEYOR-C ?;"Manuel - Convoyeur à rouleaux motorisés CONVEYOR-C (version 1.0), page 2
+Manuel - Convoyeur à rouleaux motorisés CONVEYOR-C - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Panneau de commande de CONVEYOR-C
+Figure 1 - Panneau de commande CONVEYOR-C, voyant orange allumé.
+Signal
+Signification sur CONVEYOR-C
+Action
+Voyant orange fixe
+graissage à échéance
+effectuer le graissage des paliers
+Voyant orange clignotant
+surcharge du moteur d'entraînement
+réduire la charge et mesurer
+l'intensité
+Voyant rouge fixe
+capot de protection ouvert
+refermer le capot et contrôler
+l'interrupteur
+Voyant rouge clignotant
+défaut du capteur de fin de course
+nettoyer et tester le capteur de fin de
+course
+Voyant bleu fixe
+bande ou chaîne détendue
+régler la tension selon la procédure
+Voyant blanc clignotant
+mode manuel sélectionné
+repasser en mode automatique après
+contrôle";"Manuel - Convoyeur à bande lourde CONVEYOR-B (version 1.0), page 2
+| Signal | Signification sur CONVEYOR-B | Action |
+| --- | --- | --- |
+| Voyant orange fixe | bande ou chaîne détendue | régler la tension selon la procédure |
+| Voyant orange clignotant | bourrage en zone de transfert | consigner le convoyeur et dégager les produits |
+| Voyant rouge fixe | graissage à échéance | effectuer le graissage des paliers |
+| Voyant rouge clignotant | mode manuel sélectionné | repasser en mode automatique après contrôle |
+| Voyant bleu fixe | arrêt d'urgence enclenché | identifier la cause puis réarmer le bouton |
+| Voyant blanc clignotant | défaut d'alignement latéral | recentrer l'élément transporteur |";mode manuel sélectionné;;;;
+CONVEYOR-E:voyant:0374:0;test;Un voyant blanc clignotant vient de s'allumer sur CONVEYOR-E, quel est le problème ?;"Manuel - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 2
+Manuel - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Panneau de commande de CONVEYOR-E
+Figure 1 - Panneau de commande CONVEYOR-E, voyant orange allumé.
+Signal
+Signification sur CONVEYOR-E
+Action
+Voyant orange fixe
+température du réducteur élevée
+contrôler le niveau d'huile du
+réducteur
+Voyant orange clignotant
+défaut du capteur de fin de course
+nettoyer et tester le capteur de fin de
+course
+Voyant rouge fixe
+surcharge du moteur d'entraînement
+réduire la charge et mesurer
+l'intensité
+Voyant rouge clignotant
+capot de protection ouvert
+refermer le capot et contrôler
+l'interrupteur
+Voyant bleu fixe
+graissage à échéance
+effectuer le graissage des paliers
+Voyant blanc clignotant
+bourrage en zone de transfert
+consigner le convoyeur et dégager
+les produits";"Manuel - Pompe à engrenages pour huile PUMP-E (version 1.0), page 2
+Manuel - Pompe à engrenages pour huile PUMP-E - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Panneau de commande de PUMP-E
+Figure 1 - Panneau de commande PUMP-E, voyant orange allumé.
+Signal
+Signification sur PUMP-E
+Action
+Voyant orange fixe
+maintenance préventive à échéance
+planifier l'entretien périodique
+Voyant orange clignotant
+niveau de liquide trop bas
+vérifier le niveau du réservoir
+d'alimentation
+Voyant rouge fixe
+marche à sec détectée
+arrêter la pompe et réamorcer le
+circuit
+Voyant rouge clignotant
+fuite détectée à la garniture
+mécanique
+consigner la pompe et inspecter la
+garniture
+Voyant bleu fixe
+filtre d'aspiration encrassé
+remplacer la cartouche du filtre
+Voyant blanc clignotant
+vibrations anormales du palier
+mesurer les vibrations et contrôler
+l'alignement";bourrage en zone de transfert;;;;
+PUMP-E:caracteristique:0178:1;test;Pour régler PUMP-E, quelle est la donnée pression maximale de service ?;"Manuel - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+Manuel - Pompe à engrenages pour huile PUMP-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Manuel - Pompe à engrenages pour huile PUMP-E
+Document synthétique de démonstration - équipement fictif
+Ce manuel décrit l'équipement PUMP-E, installé sous les identifiants PUMP-E-020. Toute
+intervention exige la consignation électrique et mécanique de l'équipement par une personne
+habilitée.
+Caractéristiques techniques de PUMP-E
+Caractéristique
+Valeur pour PUMP-E
+Débit nominal
+157 m³/h
+Pression maximale de service
+3 bar
+Puissance du moteur
+40 kW
+Température maximale du fluide
+116 °C
+Vitesse de rotation nominale
+2134 tr/min
+Niveau sonore à un mètre
+64 dB(A)
+Masse à vide
+481 kg
+Couple de serrage des boulons du corps
+36 N·m
+Seuil de vibration admissible
+86 µm";"Procédure de maintenance - Pompe à engrenages pour huile PUMP-E (version 1.0), page 2
+Procédure de maintenance - Pompe à engrenages pour huile PUMP-E - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Pièces de rechange de PUMP-E
+Pièce
+Référence
+Garniture mécanique
+PE-6239-1
+Filtre d'aspiration
+PE-7234-2
+Roulement avant
+PE-6651-3
+Joint torique
+PE-2561-4
+Sonde de température
+PE-9783-5";3 bar;;;;
+CONVEYOR-D:piece:0367:2;validation;Pièce de rechange CONVEYOR-D, cellule photoélectrique : quel numéro ?;"Procédure de maintenance - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 2
+Procédure de maintenance - Convoyeur à vis sans fin CONVEYOR-D - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Pièces de rechange de CONVEYOR-D
+Pièce
+Référence
+Capteur de fin de course
+CD-9270-1
+Palier de tête
+CD-9684-2
+Courroie d'entraînement
+CD-3750-3
+Cellule photoélectrique
+CD-2915-4
+Bouton d'arrêt d'urgence
+CD-8020-5";"Procédure de maintenance - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 1
+Procédure de maintenance - Convoyeur à vis sans fin CONVEYOR-D - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Procédure de maintenance - Convoyeur à vis sans fin
+CONVEYOR-D
+Document synthétique de démonstration - équipement fictif
+Plan de maintenance préventive de CONVEYOR-D.
+Opération
+Intervalle
+Contrôle de la tension d'entraînement
+2800 heures
+Graissage des paliers
+4100 heures
+Essai des arrêts d'urgence
+5500 heures
+Contrôle de l'usure des éléments porteurs
+1450 heures
+Nettoyage des cellules photoélectriques
+2050 heures
+Vidange du réducteur
+3350 heures
+Vérification des capots de protection
+4900 heures
+Contrôle de l'alignement
+1550 heures
+Déroulement
+1. Prévenir l'exploitation et arrêter CONVEYOR-D.
+2. Consigner les énergies et vérifier l'absence de tension.
+3. Réaliser l'opération prévue puis noter les mesures relevées.
+4. Retirer la consignation et effectuer un essai à vide.";CD-2915-4;;;;
+CONVEYOR-D:alarme:0336:1;validation;Pourquoi CONVEYOR-D signale-t-il E-20 ?;"Fiche des alarmes - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 1
+Fiche des alarmes - Convoyeur à vis sans fin CONVEYOR-D - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Fiche des alarmes - Convoyeur à vis sans fin
+CONVEYOR-D
+Document synthétique de démonstration - équipement fictif
+Codes affichés par le coffret de CONVEYOR-D. Un même code peut avoir un autre sens sur un autre
+équipement.
+Code
+Signification sur CONVEYOR-D
+Action recommandée
+E-10
+palier de tête en surchauffe
+graisser ou remplacer le palier de tête
+E-12
+cellule photoélectrique masquée
+nettoyer la cellule photoélectrique
+E-20
+variateur en défaut thermique
+nettoyer le ventilateur du variateur
+E-31
+glissement de l'entraînement
+contrôler l'usure du tambour ou du pignon
+E-42
+rupture d'un maillon ou d'une agrafe
+arrêter la ligne et remplacer la pièce rompue
+E-55
+câble d'arrêt d'urgence distendu
+retendre le câble d'arrêt d'urgence
+E-70
+niveau d'huile du réducteur insuffisant
+compléter l'huile du réducteur";"Fiche des alarmes - Pompe à vide à palettes PUMP-D (version 1.0), page 1
+| Code | Signification sur PUMP-D | Action recommandée |
+| --- | --- | --- |
+| E-10 | perte de communication avec l'automate | vérifier le câble de communication |
+| E-12 | débit inférieur au seuil minimal | rechercher une obstruction dans l'aspiration |
+| E-20 | court-circuit de la sonde de température | remplacer la sonde de température |
+| E-31 | joint d'étanchéité usé | remplacer le joint d'étanchéité |
+| E-42 | huile de lubrification dégradée | vidanger puis remplacer l'huile |
+| E-55 | cavitation détectée | augmenter la pression disponible à l'aspiration |
+| E-70 | phase d'alimentation manquante | faire contrôler l'alimentation par un électricien |";variateur en défaut thermique;;;;
+CONVEYOR-A:caracteristique:0220:0;train;Quelle est la valeur de puissance du motoréducteur pour CONVEYOR-A ?;"Manuel - Convoyeur à bande légère CONVEYOR-A (version 1.0), page 1
+| Caractéristique | Valeur pour CONVEYOR-A |
+| --- | --- |
+| Vitesse nominale de transport | 83 m/min |
+| Charge maximale par mètre | 193 kg/m |
+| Puissance du motoréducteur | 16 kW |
+| Longueur maximale d'un tronçon | 8 m |
+| Tension de réglage de l'entraînement | 356 N |
+| Niveau sonore à un mètre | 63 dB(A) |
+| Inclinaison maximale | 17 degrés |
+| Couple de serrage des paliers | 64 N·m |
+| Jeu latéral admissible | 2 mm |";"Manuel - Convoyeur à rouleaux motorisés CONVEYOR-C (version 1.0), page 1
+| Caractéristique | Valeur pour CONVEYOR-C |
+| --- | --- |
+| Vitesse nominale de transport | 28 m/min |
+| Charge maximale par mètre | 142 kg/m |
+| Puissance du motoréducteur | 12 kW |
+| Longueur maximale d'un tronçon | 8 m |
+| Tension de réglage de l'entraînement | 216 N |
+| Niveau sonore à un mètre | 68 dB(A) |
+| Inclinaison maximale | 30 degrés |
+| Couple de serrage des paliers | 30 N·m |
+| Jeu latéral admissible | 22 mm |";16 kW;;;;
+CONVEYOR-B:piece:0282:2;train;Je dois commander : capteur de fin de course pour CONVEYOR-B.;"Procédure de maintenance - Convoyeur à bande lourde CONVEYOR-B (version 1.0), page 2
+| Pièce | Référence |
+| --- | --- |
+| Capteur de fin de course | CB-2171-1 |
+| Palier de tête | CB-4809-2 |
+| Courroie d'entraînement | CB-1269-3 |
+| Cellule photoélectrique | CB-2690-4 |
+| Bouton d'arrêt d'urgence | CB-9198-5 |";"Manuel - Convoyeur à bande lourde CONVEYOR-B (version 1.0), page 1
+Manuel - Convoyeur à bande lourde CONVEYOR-B - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Manuel - Convoyeur à bande lourde CONVEYOR-B
+Document synthétique de démonstration - équipement fictif
+Ce manuel décrit l'équipement CONVEYOR-B, installé sous les identifiants CONVEYOR-B-014.
+Toute intervention exige la consignation électrique et mécanique de l'équipement par une personne
+habilitée.
+Caractéristiques techniques de CONVEYOR-B
+Caractéristique
+Valeur pour CONVEYOR-B
+Vitesse nominale de transport
+17 m/min
+Charge maximale par mètre
+191 kg/m
+Puissance du motoréducteur
+7 kW
+Longueur maximale d'un tronçon
+46 m
+Tension de réglage de l'entraînement
+1663 N
+Niveau sonore à un mètre
+81 dB(A)
+Inclinaison maximale
+18 degrés
+Couple de serrage des paliers
+32 N·m
+Jeu latéral admissible
+16 mm";CB-2171-1;;;;
+CONVEYOR-B:caracteristique:0265:1;train;CONVEYOR-B : inclinaison maximale ?;"Manuel - Convoyeur à bande lourde CONVEYOR-B (version 1.0), page 1
+| Caractéristique | Valeur pour CONVEYOR-B |
+| --- | --- |
+| Vitesse nominale de transport | 17 m/min |
+| Charge maximale par mètre | 191 kg/m |
+| Puissance du motoréducteur | 7 kW |
+| Longueur maximale d'un tronçon | 46 m |
+| Tension de réglage de l'entraînement | 1663 N |
+| Niveau sonore à un mètre | 81 dB(A) |
+| Inclinaison maximale | 18 degrés |
+| Couple de serrage des paliers | 32 N·m |
+| Jeu latéral admissible | 16 mm |";"Manuel - Convoyeur à bande légère CONVEYOR-A (version 1.0), page 1
+| Caractéristique | Valeur pour CONVEYOR-A |
+| --- | --- |
+| Vitesse nominale de transport | 83 m/min |
+| Charge maximale par mètre | 193 kg/m |
+| Puissance du motoréducteur | 16 kW |
+| Longueur maximale d'un tronçon | 8 m |
+| Tension de réglage de l'entraînement | 356 N |
+| Niveau sonore à un mètre | 63 dB(A) |
+| Inclinaison maximale | 17 degrés |
+| Couple de serrage des paliers | 64 N·m |
+| Jeu latéral admissible | 2 mm |";18 degrés;;;;
+PUMP-A:alarme:0006:0;train;Que signifie l'alarme E-10 sur PUMP-A ?;"Fiche des alarmes - Pompe centrifuge de refroidissement PUMP-A (version 1.0), page 1
+| Code | Signification sur PUMP-A | Action recommandée |
+| --- | --- | --- |
+| E-10 | joint d'étanchéité usé | remplacer le joint d'étanchéité |
+| E-12 | phase d'alimentation manquante | faire contrôler l'alimentation par un électricien |
+| E-20 | intensité moteur excessive | mesurer l'intensité et contrôler la roue |
+| E-31 | huile de lubrification dégradée | vidanger puis remplacer l'huile |
+| E-42 | court-circuit de la sonde de température | remplacer la sonde de température |
+| E-55 | clapet anti-retour bloqué | démonter et nettoyer le clapet anti-retour |
+| E-70 | vanne d'aspiration fermée | ouvrir la vanne d'aspiration |";"Fiche des alarmes - Convoyeur à bande légère CONVEYOR-A (version 1.0), page 1
+| Code | Signification sur CONVEYOR-A | Action recommandée |
+| --- | --- | --- |
+| E-10 | cellule photoélectrique masquée | nettoyer la cellule photoélectrique |
+| E-12 | câble d'arrêt d'urgence distendu | retendre le câble d'arrêt d'urgence |
+| E-20 | glissement de l'entraînement | contrôler l'usure du tambour ou du pignon |
+| E-31 | tapis ou élément porteur déchiré | remplacer la section endommagée |
+| E-42 | vitesse hors tolérance | recalibrer la consigne de vitesse |
+| E-55 | niveau d'huile du réducteur insuffisant | compléter l'huile du réducteur |
+| E-70 | accumulation de produits en sortie | libérer la zone d'évacuation |";joint d'étanchéité usé;;;;
+PUMP-A:intervalle:0022:1;train;Quel est l'intervalle pour contrôle de la garniture mécanique de PUMP-A ?;"Procédure de maintenance - Pompe centrifuge de refroidissement PUMP-A (version 1.0), page 1
+Procédure de maintenance - Pompe centrifuge de refroidissement PUMP-A - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Procédure de maintenance - Pompe centrifuge de
+refroidissement PUMP-A
+Document synthétique de démonstration - équipement fictif
+Plan de maintenance préventive de PUMP-A.
+Opération
+Intervalle
+Contrôle de la garniture mécanique
+300 heures
+Remplacement du filtre d'aspiration
+4750 heures
+Graissage des roulements
+900 heures
+Vérification de l'alignement moteur-pompe
+5650 heures
+Étalonnage du capteur de pression
+5850 heures
+Vidange du carter
+5600 heures
+Nettoyage des ailettes du moteur
+1050 heures
+Essai de la soupape de sécurité
+1550 heures
+Déroulement
+1. Prévenir l'exploitation et arrêter PUMP-A.
+2. Consigner les énergies et vérifier l'absence de tension.
+3. Réaliser l'opération prévue puis noter les mesures relevées.
+4. Retirer la consignation et effectuer un essai à vide.";"Procédure de maintenance - Pompe immergée de relevage PUMP-C (version 1.0), page 1
+Procédure de maintenance - Pompe immergée de relevage PUMP-C - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Procédure de maintenance - Pompe immergée de
+relevage PUMP-C
+Document synthétique de démonstration - équipement fictif
+Plan de maintenance préventive de PUMP-C.
+Opération
+Intervalle
+Contrôle de la garniture mécanique
+800 heures
+Remplacement du filtre d'aspiration
+3300 heures
+Graissage des roulements
+1100 heures
+Vérification de l'alignement moteur-pompe
+4500 heures
+Étalonnage du capteur de pression
+150 heures
+Vidange du carter
+3600 heures
+Nettoyage des ailettes du moteur
+2200 heures
+Essai de la soupape de sécurité
+3550 heures
+Déroulement
+1. Prévenir l'exploitation et arrêter PUMP-C.
+2. Consigner les énergies et vérifier l'absence de tension.
+3. Réaliser l'opération prévue puis noter les mesures relevées.
+4. Retirer la consignation et effectuer un essai à vide.";300 heures;;;;
+PUMP-C:caracteristique:0102:0;train;Quelle est la valeur de couple de serrage des boulons du corps pour PUMP-C ?;"Manuel - Pompe immergée de relevage PUMP-C (version 1.0), page 1
+Manuel - Pompe immergée de relevage PUMP-C - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Manuel - Pompe immergée de relevage PUMP-C
+Document synthétique de démonstration - équipement fictif
+Ce manuel décrit l'équipement PUMP-C, installé sous les identifiants PUMP-C-007. Toute
+intervention exige la consignation électrique et mécanique de l'équipement par une personne
+habilitée.
+Caractéristiques techniques de PUMP-C
+Caractéristique
+Valeur pour PUMP-C
+Débit nominal
+9 m³/h
+Pression maximale de service
+3 bar
+Puissance du moteur
+43 kW
+Température maximale du fluide
+122 °C
+Vitesse de rotation nominale
+1046 tr/min
+Niveau sonore à un mètre
+83 dB(A)
+Masse à vide
+310 kg
+Couple de serrage des boulons du corps
+82 N·m
+Seuil de vibration admissible
+86 µm";"Manuel - Pompe doseuse à membrane PUMP-B (version 1.0), page 1
+Manuel - Pompe doseuse à membrane PUMP-B - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Manuel - Pompe doseuse à membrane PUMP-B
+Document synthétique de démonstration - équipement fictif
+Ce manuel décrit l'équipement PUMP-B, installé sous les identifiants PUMP-B-003. Toute
+intervention exige la consignation électrique et mécanique de l'équipement par une personne
+habilitée.
+Caractéristiques techniques de PUMP-B
+Caractéristique
+Valeur pour PUMP-B
+Débit nominal
+58 m³/h
+Pression maximale de service
+7 bar
+Puissance du moteur
+16 kW
+Température maximale du fluide
+125 °C
+Vitesse de rotation nominale
+950 tr/min
+Niveau sonore à un mètre
+63 dB(A)
+Masse à vide
+419 kg
+Couple de serrage des boulons du corps
+69 N·m
+Seuil de vibration admissible
+36 µm";82 N·m;;;;
+CONVEYOR-E:piece:0407:2;test;Donne la référence magasin de courroie d'entraînement monté sur CONVEYOR-E.;"Procédure de maintenance - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 2
+Procédure de maintenance - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Pièces de rechange de CONVEYOR-E
+Pièce
+Référence
+Capteur de fin de course
+CE-6354-1
+Palier de tête
+CE-9143-2
+Courroie d'entraînement
+CE-2779-3
+Cellule photoélectrique
+CE-2879-4
+Bouton d'arrêt d'urgence
+CE-1228-5";"Procédure de maintenance - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 1
+| Opération | Intervalle |
+| --- | --- |
+| Contrôle de la tension d'entraînement | 5950 heures |
+| Graissage des paliers | 2200 heures |
+| Essai des arrêts d'urgence | 5750 heures |
+| Contrôle de l'usure des éléments porteurs | 400 heures |
+| Nettoyage des cellules photoélectriques | 2950 heures |
+| Vidange du réducteur | 4850 heures |
+| Vérification des capots de protection | 3550 heures |
+| Contrôle de l'alignement | 3700 heures |";CE-2779-3;;;;
+CONVEYOR-D:intervalle:0353:2;validation;Fréquence de contrôle de l'usure des éléments porteurs pour CONVEYOR-D ?;"Procédure de maintenance - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 1
+| Opération | Intervalle |
+| --- | --- |
+| Contrôle de la tension d'entraînement | 2800 heures |
+| Graissage des paliers | 4100 heures |
+| Essai des arrêts d'urgence | 5500 heures |
+| Contrôle de l'usure des éléments porteurs | 1450 heures |
+| Nettoyage des cellules photoélectriques | 2050 heures |
+| Vidange du réducteur | 3350 heures |
+| Vérification des capots de protection | 4900 heures |
+| Contrôle de l'alignement | 1550 heures |";"Procédure de maintenance - Convoyeur à vis sans fin CONVEYOR-D (version 1.0), page 2
+| Pièce | Référence |
+| --- | --- |
+| Capteur de fin de course | CD-9270-1 |
+| Palier de tête | CD-9684-2 |
+| Courroie d'entraînement | CD-3750-3 |
+| Cellule photoélectrique | CD-2915-4 |
+| Bouton d'arrêt d'urgence | CD-8020-5 |";1450 heures;;;;
+PUMP-E:intervalle:0192:2;test;nettoyage des ailettes du moteur : quelle fréquence sur PUMP-E ?;"Procédure de maintenance - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+Procédure de maintenance - Pompe à engrenages pour huile PUMP-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Procédure de maintenance - Pompe à engrenages
+pour huile PUMP-E
+Document synthétique de démonstration - équipement fictif
+Plan de maintenance préventive de PUMP-E.
+Opération
+Intervalle
+Contrôle de la garniture mécanique
+2850 heures
+Remplacement du filtre d'aspiration
+2350 heures
+Graissage des roulements
+2950 heures
+Vérification de l'alignement moteur-pompe
+950 heures
+Étalonnage du capteur de pression
+500 heures
+Vidange du carter
+600 heures
+Nettoyage des ailettes du moteur
+5300 heures
+Essai de la soupape de sécurité
+400 heures
+Déroulement
+1. Prévenir l'exploitation et arrêter PUMP-E.
+2. Consigner les énergies et vérifier l'absence de tension.
+3. Réaliser l'opération prévue puis noter les mesures relevées.
+4. Retirer la consignation et effectuer un essai à vide.";"Manuel - Pompe à engrenages pour huile PUMP-E (version 1.0), page 2
+Manuel - Pompe à engrenages pour huile PUMP-E - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Panneau de commande de PUMP-E
+Figure 1 - Panneau de commande PUMP-E, voyant orange allumé.
+Signal
+Signification sur PUMP-E
+Action
+Voyant orange fixe
+maintenance préventive à échéance
+planifier l'entretien périodique
+Voyant orange clignotant
+niveau de liquide trop bas
+vérifier le niveau du réservoir
+d'alimentation
+Voyant rouge fixe
+marche à sec détectée
+arrêter la pompe et réamorcer le
+circuit
+Voyant rouge clignotant
+fuite détectée à la garniture
+mécanique
+consigner la pompe et inspecter la
+garniture
+Voyant bleu fixe
+filtre d'aspiration encrassé
+remplacer la cartouche du filtre
+Voyant blanc clignotant
+vibrations anormales du palier
+mesurer les vibrations et contrôler
+l'alignement";5300 heures;;;;
+PUMP-E:alarme:0170:0;test;Le coffret de PUMP-E indique E-10, de quoi s'agit-il ?;"Fiche des alarmes - Pompe à engrenages pour huile PUMP-E (version 1.0), page 1
+Fiche des alarmes - Pompe à engrenages pour huile PUMP-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Fiche des alarmes - Pompe à engrenages pour huile
+PUMP-E
+Document synthétique de démonstration - équipement fictif
+Codes affichés par le coffret de PUMP-E. Un même code peut avoir un autre sens sur un autre
+équipement.
+Code
+Signification sur PUMP-E
+Action recommandée
+E-10
+vanne d'aspiration fermée
+ouvrir la vanne d'aspiration
+E-12
+phase d'alimentation manquante
+faire contrôler l'alimentation par un
+électricien
+E-20
+huile de lubrification dégradée
+vidanger puis remplacer l'huile
+E-31
+joint d'étanchéité usé
+remplacer le joint d'étanchéité
+E-42
+débit inférieur au seuil minimal
+rechercher une obstruction dans l'aspiration
+E-55
+cavitation détectée
+augmenter la pression disponible à
+l'aspiration
+E-70
+tension d'alimentation instable
+mesurer la tension aux bornes du coffret";"Fiche des alarmes - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 1
+Fiche des alarmes - Convoyeur aérien à chaîne CONVEYOR-E - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Fiche des alarmes - Convoyeur aérien à chaîne
+CONVEYOR-E
+Document synthétique de démonstration - équipement fictif
+Codes affichés par le coffret de CONVEYOR-E. Un même code peut avoir un autre sens sur un autre
+équipement.
+Code
+Signification sur CONVEYOR-E
+Action recommandée
+E-10
+niveau d'huile du réducteur insuffisant
+compléter l'huile du réducteur
+E-12
+palier de tête en surchauffe
+graisser ou remplacer le palier de tête
+E-20
+câble d'arrêt d'urgence distendu
+retendre le câble d'arrêt d'urgence
+E-31
+tapis ou élément porteur déchiré
+remplacer la section endommagée
+E-42
+vitesse hors tolérance
+recalibrer la consigne de vitesse
+E-55
+cellule photoélectrique masquée
+nettoyer la cellule photoélectrique
+E-70
+rupture d'un maillon ou d'une agrafe
+arrêter la ligne et remplacer la pièce rompue";vanne d'aspiration fermée;;;;
+CONVEYOR-C:piece:0327:2;train;Je dois commander : bouton d'arrêt d'urgence pour CONVEYOR-C.;"Procédure de maintenance - Convoyeur à rouleaux motorisés CONVEYOR-C (version 1.0), page 2
+Procédure de maintenance - Convoyeur à rouleaux motorisés CONVEYOR-C - version 1.0 - page 2
+Document synthétique de démonstration - équipement fictif
+Pièces de rechange de CONVEYOR-C
+Pièce
+Référence
+Capteur de fin de course
+CC-1312-1
+Palier de tête
+CC-5313-2
+Courroie d'entraînement
+CC-8436-3
+Cellule photoélectrique
+CC-8065-4
+Bouton d'arrêt d'urgence
+CC-3166-5";"Manuel - Convoyeur à rouleaux motorisés CONVEYOR-C (version 1.0), page 1
+Manuel - Convoyeur à rouleaux motorisés CONVEYOR-C - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Manuel - Convoyeur à rouleaux motorisés
+CONVEYOR-C
+Document synthétique de démonstration - équipement fictif
+Ce manuel décrit l'équipement CONVEYOR-C, installé sous les identifiants CONVEYOR-C-021.
+Toute intervention exige la consignation électrique et mécanique de l'équipement par une personne
+habilitée.
+Caractéristiques techniques de CONVEYOR-C
+Caractéristique
+Valeur pour CONVEYOR-C
+Vitesse nominale de transport
+28 m/min
+Charge maximale par mètre
+142 kg/m
+Puissance du motoréducteur
+12 kW
+Longueur maximale d'un tronçon
+8 m
+Tension de réglage de l'entraînement
+216 N
+Niveau sonore à un mètre
+68 dB(A)
+Inclinaison maximale
+30 degrés
+Couple de serrage des paliers
+30 N·m
+Jeu latéral admissible
+22 mm";CC-3166-5;;;;
+CONVEYOR-A:caracteristique:0218:1;train;CONVEYOR-A : vitesse nominale de transport ?;"Manuel - Convoyeur à bande légère CONVEYOR-A (version 1.0), page 1
+Manuel - Convoyeur à bande légère CONVEYOR-A - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Manuel - Convoyeur à bande légère CONVEYOR-A
+Document synthétique de démonstration - équipement fictif
+Ce manuel décrit l'équipement CONVEYOR-A, installé sous les identifiants CONVEYOR-A-005.
+Toute intervention exige la consignation électrique et mécanique de l'équipement par une personne
+habilitée.
+Caractéristiques techniques de CONVEYOR-A
+Caractéristique
+Valeur pour CONVEYOR-A
+Vitesse nominale de transport
+83 m/min
+Charge maximale par mètre
+193 kg/m
+Puissance du motoréducteur
+16 kW
+Longueur maximale d'un tronçon
+8 m
+Tension de réglage de l'entraînement
+356 N
+Niveau sonore à un mètre
+63 dB(A)
+Inclinaison maximale
+17 degrés
+Couple de serrage des paliers
+64 N·m
+Jeu latéral admissible
+2 mm";"Manuel - Convoyeur à rouleaux motorisés CONVEYOR-C (version 1.0), page 1
+Manuel - Convoyeur à rouleaux motorisés CONVEYOR-C - version 1.0 - page 1
+Document synthétique de démonstration - équipement fictif
+Manuel - Convoyeur à rouleaux motorisés
+CONVEYOR-C
+Document synthétique de démonstration - équipement fictif
+Ce manuel décrit l'équipement CONVEYOR-C, installé sous les identifiants CONVEYOR-C-021.
+Toute intervention exige la consignation électrique et mécanique de l'équipement par une personne
+habilitée.
+Caractéristiques techniques de CONVEYOR-C
+Caractéristique
+Valeur pour CONVEYOR-C
+Vitesse nominale de transport
+28 m/min
+Charge maximale par mètre
+142 kg/m
+Puissance du motoréducteur
+12 kW
+Longueur maximale d'un tronçon
+8 m
+Tension de réglage de l'entraînement
+216 N
+Niveau sonore à un mètre
+68 dB(A)
+Inclinaison maximale
+30 degrés
+Couple de serrage des paliers
+30 N·m
+Jeu latéral admissible
+22 mm";83 m/min;;;;
+CONVEYOR-B:caracteristique:0259:1;train;CONVEYOR-B : vitesse nominale de transport ?;"Manuel - Convoyeur à bande lourde CONVEYOR-B (version 1.0), page 1
+| Caractéristique | Valeur pour CONVEYOR-B |
+| --- | --- |
+| Vitesse nominale de transport | 17 m/min |
+| Charge maximale par mètre | 191 kg/m |
+| Puissance du motoréducteur | 7 kW |
+| Longueur maximale d'un tronçon | 46 m |
+| Tension de réglage de l'entraînement | 1663 N |
+| Niveau sonore à un mètre | 81 dB(A) |
+| Inclinaison maximale | 18 degrés |
+| Couple de serrage des paliers | 32 N·m |
+| Jeu latéral admissible | 16 mm |";"Manuel - Convoyeur à rouleaux motorisés CONVEYOR-C (version 1.0), page 1
+| Caractéristique | Valeur pour CONVEYOR-C |
+| --- | --- |
+| Vitesse nominale de transport | 28 m/min |
+| Charge maximale par mètre | 142 kg/m |
+| Puissance du motoréducteur | 12 kW |
+| Longueur maximale d'un tronçon | 8 m |
+| Tension de réglage de l'entraînement | 216 N |
+| Niveau sonore à un mètre | 68 dB(A) |
+| Inclinaison maximale | 30 degrés |
+| Couple de serrage des paliers | 30 N·m |
+| Jeu latéral admissible | 22 mm |";17 m/min;;;;
+PUMP-E:voyant:0167:1;test;À quoi correspond le voyant rouge clignotant pour l'équipement PUMP-E ?;"Manuel - Pompe à engrenages pour huile PUMP-E (version 1.0), page 2
+| Signal | Signification sur PUMP-E | Action |
+| --- | --- | --- |
+| Voyant orange fixe | maintenance préventive à échéance | planifier l'entretien périodique |
+| Voyant orange clignotant | niveau de liquide trop bas | vérifier le niveau du réservoir d'alimentation |
+| Voyant rouge fixe | marche à sec détectée | arrêter la pompe et réamorcer le circuit |
+| Voyant rouge clignotant | fuite détectée à la garniture mécanique | consigner la pompe et inspecter la garniture |
+| Voyant bleu fixe | filtre d'aspiration encrassé | remplacer la cartouche du filtre |
+| Voyant blanc clignotant | vibrations anormales du palier | mesurer les vibrations et contrôler l'alignement |";"Manuel - Convoyeur aérien à chaîne CONVEYOR-E (version 1.0), page 2
+| Signal | Signification sur CONVEYOR-E | Action |
+| --- | --- | --- |
+| Voyant orange fixe | température du réducteur élevée | contrôler le niveau d'huile du réducteur |
+| Voyant orange clignotant | défaut du capteur de fin de course | nettoyer et tester le capteur de fin de course |
+| Voyant rouge fixe | surcharge du moteur d'entraînement | réduire la charge et mesurer l'intensité |
+| Voyant rouge clignotant | capot de protection ouvert | refermer le capot et contrôler l'interrupteur |
+| Voyant bleu fixe | graissage à échéance | effectuer le graissage des paliers |
+| Voyant blanc clignotant | bourrage en zone de transfert | consigner le convoyeur et dégager les produits |";fuite détectée à la garniture mécanique;;;;

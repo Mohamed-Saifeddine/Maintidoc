@@ -1,0 +1,4 @@
+{
+  "variant": "adapte",
+  "criterion": "nDCG@5 sur la validation"
+}
