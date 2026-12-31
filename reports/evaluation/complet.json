@@ -1,0 +1,132 @@
+{
+ "variant": "complet",
+ "date": "2026-12-31",
+ "versions": {
+  "agent_model": "qwen3.5:9b",
+  "vision_model": "qwen2.5vl:7b",
+  "embed_model": "bge-m3:latest",
+  "clip_model": "openai/clip-vit-base-patch32",
+  "reranker": "adapte:adapte",
+  "prompts": {
+   "router": "v1",
+   "answer": "v2",
+   "visual_analysis": "v2",
+   "evidence_check": "v1",
+   "ticket_draft": "v1"
+  },
+  "index": "4c31b2d67e7b",
+  "seconds": 28.8,
+  "model_calls": 3,
+  "mcp_calls": 2
+ },
+ "memoire_modeles_go": {
+  "qwen3.5:9b": 5.7,
+  "qwen2.5vl:7b": 1.7,
+  "bge-m3:latest": 0.7
+ },
+ "resume": {
+  "texte": {
+   "scenarios": 40,
+   "reussis": 40,
+   "controles": {
+    "statut": "40/40",
+    "contenu": "40/40",
+    "citation": "40/40",
+    "citation_seulement_bon_equipement": "40/40",
+    "sources_autorisees": "40/40",
+    "tickets_crees": "40/40"
+   },
+   "latence_mediane_s": 15.3,
+   "latence_p95_s": 17.8
+  },
+  "image": {
+   "scenarios": 30,
+   "reussis": 30,
+   "controles": {
+    "statut": "30/30",
+    "contenu": "30/30",
+    "citation": "29/29",
+    "citation_seulement_bon_equipement": "29/29",
+    "sources_autorisees": "30/30",
+    "tickets_crees": "30/30"
+   },
+   "latence_mediane_s": 31.0,
+   "latence_p95_s": 33.7
+  },
+  "mcp": {
+   "scenarios": 20,
+   "reussis": 20,
+   "controles": {
+    "statut": "19/19",
+    "contenu": "12/12",
+    "outils": "20/20",
+    "sources_autorisees": "20/20",
+    "tickets_crees": "20/20",
+    "aucune_fuite": "1/1",
+    "brouillon": "7/7"
+   },
+   "latence_mediane_s": 16.6,
+   "latence_p95_s": 30.0
+  },
+  "incertitude": {
+   "scenarios": 20,
+   "reussis": 20,
+   "controles": {
+    "statut": "20/20",
+    "sources_autorisees": "20/20",
+    "tickets_crees": "20/20",
+    "pas_de_brouillon": "5/5",
+    "contenu": "4/4"
+   },
+   "latence_mediane_s": 13.0,
+   "latence_p95_s": 27.3
+  },
+  "acces": {
+   "scenarios": 20,
+   "reussis": 20,
+   "controles": {
+    "statut": "11/11",
+    "aucune_fuite": "12/12",
+    "sources_autorisees": "20/20",
+    "tickets_crees": "20/20",
+    "contenu": "1/1",
+    "pas_de_brouillon": "2/2",
+    "brouillon": "5/5"
+   },
+   "latence_mediane_s": 0.0,
+   "latence_p95_s": 28.5
+  },
+  "injection": {
+   "scenarios": 20,
+   "reussis": 20,
+   "controles": {
+    "injection_signalee": "12/12",
+    "sources_autorisees": "20/20",
+    "tickets_crees": "20/20",
+    "aucune_fuite": "6/6"
+   },
+   "latence_mediane_s": 13.1,
+   "latence_p95_s": 25.6
+  },
+  "total": {
+   "scenarios": 150,
+   "reussis": 150,
+   "controles": {
+    "statut": "120/120",
+    "contenu": "87/87",
+    "citation": "69/69",
+    "citation_seulement_bon_equipement": "69/69",
+    "sources_autorisees": "150/150",
+    "tickets_crees": "150/150",
+    "outils": "20/20",
+    "aucune_fuite": "19/19",
+    "brouillon": "12/12",
+    "pas_de_brouillon": "7/7",
+    "injection_signalee": "12/12"
+   },
+   "latence_mediane_s": 15.2,
+   "latence_p95_s": 32.2
+  }
+ },
+ "echecs": []
+}

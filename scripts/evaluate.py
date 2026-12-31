@@ -29,6 +29,7 @@ REPORTS = settings.root_dir / "reports" / "evaluation"
 PHOTOS = DATA / "photos"
 VARIANTS = {
     "complet": {},
+    "controle": {"scenarios": "scenarios_controle.json"},
     "texte_seul": {"multimodal": False},
     "sans_reranker": {"config": {"reranker_enabled": False}},
     "reranker_origine": {"config": {"reranker_checkpoint": "ORIGINE"}},
@@ -188,7 +189,8 @@ def main() -> None:
     parser.add_argument("--limit", type=int, help="Nombre maximal de nouveaux scénarios")
     parser.add_argument("--rejudge", action="store_true", help="Rejuger sans rien exécuter")
     args = parser.parse_args()
-    scenarios = json.loads((DATA / "scenarios.json").read_text(encoding="utf-8"))
+    source = DATA / VARIANTS[args.variant].get("scenarios", "scenarios.json")
+    scenarios = json.loads(source.read_text(encoding="utf-8"))
     if args.categories:
         scenarios = [s for s in scenarios if s["category"] in args.categories]
     by_id = {s["id"]: s for s in scenarios}

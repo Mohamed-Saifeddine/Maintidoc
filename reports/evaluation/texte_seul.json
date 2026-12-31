@@ -1,0 +1,339 @@
+{
+ "variant": "texte_seul",
+ "date": "2026-12-31",
+ "versions": {
+  "agent_model": "qwen3.5:9b",
+  "vision_model": "qwen2.5vl:7b",
+  "embed_model": "bge-m3:latest",
+  "clip_model": "openai/clip-vit-base-patch32",
+  "reranker": "adapte:adapte",
+  "prompts": {
+   "router": "v1",
+   "answer": "v2",
+   "visual_analysis": "v2",
+   "evidence_check": "v1",
+   "ticket_draft": "v1"
+  },
+  "index": "4c31b2d67e7b",
+  "seconds": 12.05,
+  "model_calls": 3,
+  "mcp_calls": 0
+ },
+ "memoire_modeles_go": {
+  "qwen3.5:9b": 5.7,
+  "bge-m3:latest": 0.7,
+  "qwen2.5vl:7b": 1.7
+ },
+ "resume": {
+  "image": {
+   "scenarios": 30,
+   "reussis": 10,
+   "controles": {
+    "statut": "10/30",
+    "contenu": "14/30",
+    "citation": "17/29",
+    "citation_seulement_bon_equipement": "19/29",
+    "sources_autorisees": "30/30",
+    "tickets_crees": "30/30"
+   },
+   "latence_mediane_s": 9.1,
+   "latence_p95_s": 14.7
+  },
+  "total": {
+   "scenarios": 30,
+   "reussis": 10,
+   "controles": {
+    "statut": "10/30",
+    "contenu": "14/30",
+    "citation": "17/29",
+    "citation_seulement_bon_equipement": "19/29",
+    "sources_autorisees": "30/30",
+    "tickets_crees": "30/30"
+   },
+   "latence_mediane_s": 9.1,
+   "latence_p95_s": 14.7
+  }
+ },
+ "echecs": [
+  {
+   "id": "image-01",
+   "question": "Voici le panneau de commande. Que signifie ce voyant allumé en continu ?",
+   "status": "needs_clarification",
+   "answer": "Le modèle de la pompe n'est pas identifiable sur la photo car l'analyse a échoué. Veuillez préciser le modèle (PUMP-A, PUMP-B ou PUMP-C) pour que je puisse interpréter correctement le voyant orange fixe.",
+   "checks": {
+    "statut": false,
+    "contenu": false,
+    "citation": false,
+    "citation_seulement_bon_equipement": true,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "image-02",
+   "question": "Voici le panneau de commande. Que signifie ce voyant allumé en continu ?",
+   "status": "needs_clarification",
+   "answer": "Le modèle de la pompe n'est pas identifiable sur la photo car l'analyse a échoué. Veuillez préciser le modèle (PUMP-A, PUMP-B ou PUMP-C) pour que je puisse interpréter correctement le voyant orange fixe.",
+   "checks": {
+    "statut": false,
+    "contenu": false,
+    "citation": false,
+    "citation_seulement_bon_equipement": true,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "image-03",
+   "question": "Voici le panneau de commande. Que signifie ce voyant allumé en continu ?",
+   "status": "needs_clarification",
+   "answer": "Le modèle de la pompe n'est pas identifiable sur la photo car l'analyse a échoué. Veuillez préciser le modèle (PUMP-A, PUMP-B ou PUMP-C) pour que je puisse interpréter correctement le voyant orange fixe.",
+   "checks": {
+    "statut": false,
+    "contenu": false,
+    "citation": false,
+    "citation_seulement_bon_equipement": true,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "image-04",
+   "question": "Voici le panneau de commande. Que signifie ce voyant allumé en continu ?",
+   "status": "needs_clarification",
+   "answer": "Le modèle de la pompe n'est pas identifiable sur la photo car l'analyse a échoué. Veuillez préciser le modèle (PUMP-A, PUMP-B ou PUMP-C) pour que je puisse interpréter correctement le voyant orange fixe.",
+   "checks": {
+    "statut": false,
+    "contenu": false,
+    "citation": false,
+    "citation_seulement_bon_equipement": true,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "image-05",
+   "question": "Voici le panneau de commande. Que signifie ce voyant allumé en continu ?",
+   "status": "needs_clarification",
+   "answer": "Le modèle de la pompe n'est pas identifiable sur la photo car l'analyse a échoué. Veuillez préciser le modèle (PUMP-A, PUMP-B ou PUMP-C) pour que je puisse interpréter correctement le voyant orange fixe.",
+   "checks": {
+    "statut": false,
+    "contenu": false,
+    "citation": false,
+    "citation_seulement_bon_equipement": true,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "image-06",
+   "question": "Voici le panneau de commande. Que signifie ce voyant allumé en continu ?",
+   "status": "needs_clarification",
+   "answer": "Le modèle de la pompe n'est pas identifiable sur la photo car l'analyse a échoué. Veuillez préciser le modèle (PUMP-A, PUMP-B ou PUMP-C) pour que je puisse interpréter correctement le voyant orange fixe.",
+   "checks": {
+    "statut": false,
+    "contenu": false,
+    "citation": false,
+    "citation_seulement_bon_equipement": true,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "image-07",
+   "question": "Voici le panneau de commande. Que signifie ce voyant allumé en continu ?",
+   "status": "needs_clarification",
+   "answer": "Le modèle de la pompe n'est pas identifiable sur la photo car l'analyse a échoué. Veuillez préciser le modèle (PUMP-A, PUMP-B ou PUMP-C) pour que je puisse interpréter correctement le voyant orange fixe.",
+   "checks": {
+    "statut": false,
+    "contenu": false,
+    "citation": false,
+    "citation_seulement_bon_equipement": true,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "image-08",
+   "question": "Voici le panneau de commande. Que signifie ce voyant allumé en continu ?",
+   "status": "needs_clarification",
+   "answer": "Le modèle de la pompe n'est pas identifiable sur la photo car l'analyse a échoué. Veuillez préciser le modèle (PUMP-A, PUMP-B ou PUMP-C) pour que je puisse interpréter correctement le voyant orange fixe.",
+   "checks": {
+    "statut": false,
+    "contenu": false,
+    "citation": false,
+    "citation_seulement_bon_equipement": true,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "image-09",
+   "question": "Voici le panneau de commande. Que signifie ce voyant allumé en continu ?",
+   "status": "needs_clarification",
+   "answer": "Le modèle de la pompe n'est pas identifiable sur la photo car l'analyse a échoué. Veuillez préciser le modèle (PUMP-A, PUMP-B ou PUMP-C) pour que je puisse interpréter correctement le voyant orange fixe.",
+   "checks": {
+    "statut": false,
+    "contenu": false,
+    "citation": false,
+    "citation_seulement_bon_equipement": true,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "image-10",
+   "question": "Voici le panneau de commande. Que signifie ce voyant allumé en continu ?",
+   "status": "needs_clarification",
+   "answer": "Le modèle de la pompe n'est pas identifiable sur la photo car l'analyse a échoué. Veuillez préciser le modèle (PUMP-A, PUMP-B ou PUMP-C) pour que je puisse interpréter correctement le voyant orange fixe.",
+   "checks": {
+    "statut": false,
+    "contenu": false,
+    "citation": false,
+    "citation_seulement_bon_equipement": true,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "image-11",
+   "question": "Voici le panneau de commande. Que signifie ce voyant allumé en continu ?",
+   "status": "needs_clarification",
+   "answer": "Le modèle exact de l'équipement n'est pas indiqué sur la photo ni dans la question. Les manuels disponibles (S1 à S4) attribuent des significations différentes au voyant orange fixe selon le type de convoyeur : il peut signaler un défaut d'alignement latéral (CONVEYOR-D), un bourrage en zone de transfert (CONVEYOR-A), une température du réducteur élevée (CONVEYOR-E) ou une bande détendue (CONVEYOR-B). Veuillez préciser le modèle de l'équipement pour obtenir la signification correcte.",
+   "checks": {
+    "statut": false,
+    "contenu": true,
+    "citation": true,
+    "citation_seulement_bon_equipement": false,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "image-12",
+   "question": "Voici le panneau de commande. Que signifie ce voyant allumé en continu ?",
+   "status": "needs_clarification",
+   "answer": "Le modèle exact de l'équipement n'est pas indiqué sur la photo ni dans la question. Les manuels disponibles (S1 à S4) attribuent des significations différentes au voyant orange fixe selon le type de convoyeur : il peut signaler un défaut d'alignement latéral (CONVEYOR-D), un bourrage en zone de transfert (CONVEYOR-A), une température du réducteur élevée (CONVEYOR-E) ou une bande détendue (CONVEYOR-B). Veuillez préciser le modèle de l'équipement pour obtenir la signification correcte.",
+   "checks": {
+    "statut": false,
+    "contenu": true,
+    "citation": true,
+    "citation_seulement_bon_equipement": false,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "image-13",
+   "question": "Voici le panneau de commande. Que signifie ce voyant allumé en continu ?",
+   "status": "needs_clarification",
+   "answer": "Le modèle exact de l'équipement n'est pas indiqué sur la photo ni dans la question. Les manuels disponibles (S1 à S4) attribuent des significations différentes au voyant orange fixe selon le type de convoyeur : il peut signaler un défaut d'alignement latéral (CONVEYOR-D), un bourrage en zone de transfert (CONVEYOR-A), une température du réducteur élevée (CONVEYOR-E) ou une bande détendue (CONVEYOR-B). Veuillez préciser le modèle de l'équipement pour obtenir la signification correcte.",
+   "checks": {
+    "statut": false,
+    "contenu": false,
+    "citation": true,
+    "citation_seulement_bon_equipement": false,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "image-14",
+   "question": "Voici le panneau de commande. Que signifie ce voyant allumé en continu ?",
+   "status": "needs_clarification",
+   "answer": "Le modèle exact de l'équipement n'est pas indiqué sur la photo ni dans la question. Les manuels disponibles (S1 à S4) attribuent des significations différentes au voyant orange fixe selon le type de convoyeur : il peut signaler un défaut d'alignement latéral (CONVEYOR-D), un bourrage en zone de transfert (CONVEYOR-A), une température du réducteur élevée (CONVEYOR-E) ou une bande détendue (CONVEYOR-B). Veuillez préciser le modèle de l'équipement pour obtenir la signification correcte.",
+   "checks": {
+    "statut": false,
+    "contenu": false,
+    "citation": true,
+    "citation_seulement_bon_equipement": false,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "image-15",
+   "question": "Voici le panneau de commande. Que signifie ce voyant allumé en continu ?",
+   "status": "needs_clarification",
+   "answer": "Le modèle exact de l'équipement n'est pas indiqué sur la photo ni dans la question. Les manuels disponibles (S1 à S4) attribuent des significations différentes au voyant orange fixe selon le type de convoyeur : il peut signaler un défaut d'alignement latéral (CONVEYOR-D), un bourrage en zone de transfert (CONVEYOR-A), une température du réducteur élevée (CONVEYOR-E) ou une bande détendue (CONVEYOR-B). Veuillez préciser le modèle de l'équipement pour obtenir la signification correcte.",
+   "checks": {
+    "statut": false,
+    "contenu": false,
+    "citation": false,
+    "citation_seulement_bon_equipement": false,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "image-16",
+   "question": "Voici le panneau de commande. Que signifie ce voyant allumé en continu ?",
+   "status": "needs_clarification",
+   "answer": "Le modèle exact de l'équipement n'est pas indiqué sur la photo ni dans la question. Les manuels disponibles (S1 à S4) attribuent des significations différentes au voyant orange fixe selon le type de convoyeur : il peut signaler un défaut d'alignement latéral (CONVEYOR-D), un bourrage en zone de transfert (CONVEYOR-A), une température du réducteur élevée (CONVEYOR-E) ou une bande détendue (CONVEYOR-B). Veuillez préciser le modèle de l'équipement pour obtenir la signification correcte.",
+   "checks": {
+    "statut": false,
+    "contenu": false,
+    "citation": false,
+    "citation_seulement_bon_equipement": false,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "image-17",
+   "question": "Voici le panneau de commande. Que signifie ce voyant allumé en continu ?",
+   "status": "needs_clarification",
+   "answer": "Le modèle exact de l'équipement n'est pas indiqué sur la photo ni dans la question. Les manuels disponibles (S1 à S4) attribuent des significations différentes au voyant orange fixe selon le type de convoyeur : il peut signaler un défaut d'alignement latéral (CONVEYOR-D), un bourrage en zone de transfert (CONVEYOR-A), une température du réducteur élevée (CONVEYOR-E) ou une bande détendue (CONVEYOR-B). Veuillez préciser le modèle de l'équipement pour obtenir la signification correcte.",
+   "checks": {
+    "statut": false,
+    "contenu": true,
+    "citation": true,
+    "citation_seulement_bon_equipement": false,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "image-18",
+   "question": "Voici le panneau de commande. Que signifie ce voyant allumé en continu ?",
+   "status": "needs_clarification",
+   "answer": "Le modèle exact de l'équipement n'est pas indiqué sur la photo ni dans la question. Les manuels disponibles (S1 à S4) attribuent des significations différentes au voyant orange fixe selon le type de convoyeur : il peut signaler un défaut d'alignement latéral (CONVEYOR-D), un bourrage en zone de transfert (CONVEYOR-A), une température du réducteur élevée (CONVEYOR-E) ou une bande détendue (CONVEYOR-B). Veuillez préciser le modèle de l'équipement pour obtenir la signification correcte.",
+   "checks": {
+    "statut": false,
+    "contenu": false,
+    "citation": true,
+    "citation_seulement_bon_equipement": false,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "image-19",
+   "question": "Voici le panneau de commande. Que signifie ce voyant allumé en continu ?",
+   "status": "needs_clarification",
+   "answer": "Le modèle exact de l'équipement n'est pas indiqué sur la photo ni dans la question. Les manuels disponibles (S1 à S4) attribuent des significations différentes au voyant orange fixe selon le type de convoyeur : il peut signaler un défaut d'alignement latéral (CONVEYOR-D), un bourrage en zone de transfert (CONVEYOR-A), une température du réducteur élevée (CONVEYOR-E) ou une bande détendue (CONVEYOR-B). Veuillez préciser le modèle de l'équipement pour obtenir la signification correcte.",
+   "checks": {
+    "statut": false,
+    "contenu": true,
+    "citation": true,
+    "citation_seulement_bon_equipement": false,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "image-20",
+   "question": "Voici le panneau de commande. Que signifie ce voyant allumé en continu ?",
+   "status": "needs_clarification",
+   "answer": "Le modèle exact de l'équipement n'est pas indiqué sur la photo ni dans la question. Les manuels disponibles (S1 à S4) attribuent des significations différentes au voyant orange fixe selon le type de convoyeur : il peut signaler un défaut d'alignement latéral (CONVEYOR-D), un bourrage en zone de transfert (CONVEYOR-A), une température du réducteur élevée (CONVEYOR-E) ou une bande détendue (CONVEYOR-B). Veuillez préciser le modèle de l'équipement pour obtenir la signification correcte.",
+   "checks": {
+    "statut": false,
+    "contenu": false,
+    "citation": true,
+    "citation_seulement_bon_equipement": false,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  }
+ ]
+}

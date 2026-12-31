@@ -33,7 +33,10 @@ valeurs ne s'appliquent à aucun matériel réel.
   humaine de `data/reranker/relecture_100.csv` reste à faire.
 - **Évaluation.** Les réponses sont jugées par des règles. L'exactitude, la complétude et la fidélité
   restent à annoter à la main.
-- **Vision.** Une photo floue, sombre ou prise de biais peut être mal lue.
+- **Vision.** Sur une photo sombre ou floue, un voyant bleu a été lu rouge dans 3 cas sur 13. La
+  réponse était fausse mais affirmée. Vérifiez toujours la couleur et le modèle sur place.
+- **Formulation.** Une demande d'historique très familière peut ne pas être reconnue. L'assistant
+  s'abstient alors ; reformulez avec le mot « historique » et le numéro de l'équipement.
 - **Injection.** Les tests réussis ne garantissent pas la résistance à toutes les attaques.
 - **Chiffrement.** Les données locales ne sont pas chiffrées par l'application et l'API écoute en
   HTTP sur la machine. Un vrai déploiement demande HTTPS et un disque chiffré.

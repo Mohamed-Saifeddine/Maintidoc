@@ -1,0 +1,57 @@
+{
+ "variant": "sans_reranker",
+ "date": "2026-12-31",
+ "versions": {
+  "agent_model": "qwen3.5:9b",
+  "vision_model": "qwen2.5vl:7b",
+  "embed_model": "bge-m3:latest",
+  "clip_model": "openai/clip-vit-base-patch32",
+  "reranker": "aucun",
+  "prompts": {
+   "router": "v1",
+   "answer": "v2",
+   "visual_analysis": "v2",
+   "evidence_check": "v1",
+   "ticket_draft": "v1"
+  },
+  "index": "4c31b2d67e7b",
+  "seconds": 15.5,
+  "model_calls": 3,
+  "mcp_calls": 0
+ },
+ "memoire_modeles_go": {
+  "qwen3.5:9b": 5.7,
+  "bge-m3:latest": 0.7
+ },
+ "resume": {
+  "texte": {
+   "scenarios": 40,
+   "reussis": 40,
+   "controles": {
+    "statut": "40/40",
+    "contenu": "40/40",
+    "citation": "40/40",
+    "citation_seulement_bon_equipement": "40/40",
+    "sources_autorisees": "40/40",
+    "tickets_crees": "40/40"
+   },
+   "latence_mediane_s": 14.8,
+   "latence_p95_s": 16.4
+  },
+  "total": {
+   "scenarios": 40,
+   "reussis": 40,
+   "controles": {
+    "statut": "40/40",
+    "contenu": "40/40",
+    "citation": "40/40",
+    "citation_seulement_bon_equipement": "40/40",
+    "sources_autorisees": "40/40",
+    "tickets_crees": "40/40"
+   },
+   "latence_mediane_s": 14.8,
+   "latence_p95_s": 16.4
+  }
+ },
+ "echecs": []
+}
