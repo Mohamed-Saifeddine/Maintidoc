@@ -43,7 +43,8 @@ vrais manuels, il serait sans doute encore plus bas.
 
 **Effet sur les réponses finales.** Sur les 40 questions textuelles, les trois variantes répondent
 juste 40 fois sur 40. Le filtre par équipement réduit déjà beaucoup le choix : le gain de classement
-ne se voit pas dans les réponses de ce jeu.
+ne se voit pas dans les réponses. **Sur ce corpus, le reranker améliore le classement des passages,
+pas les réponses finales.**
 
 ## Scénarios de bout en bout
 
@@ -65,6 +66,17 @@ recherche ramenait aussi les manuels d'autres équipements, où le même voyant 
 recherche se limite maintenant à l'équipement identifié. Deux prompts sont passés en version 2. La
 règle de jugement a aussi été assouplie : « le filtre **est** encrassé » compte comme « filtre
 encrassé », alors qu'un nombre ou une référence doit rester exact. Les scénarios n'ont pas été modifiés.
+
+**D'où vient le gain ?** Les réponses enregistrées ont été rejugées avec les deux règles :
+
+| Réponses | Ancienne règle (mot à mot) | Nouvelle règle (reformulation admise) |
+|---|---|---|
+| Premier passage | 124/150 | 131/150 |
+| Second passage, code corrigé | 142/150 | 150/150 |
+| Contrôle | 37/45 | 39/45 |
+
+À règle égale, la correction du code et des prompts apporte 18 ou 19 scénarios. L'assouplissement de
+la règle en ajoute 7 ou 8, qui étaient des réponses justes formulées autrement.
 
 **150/150 n'est pas une preuve de fiabilité** : ces scénarios ont servi à trouver les défauts.
 
@@ -92,6 +104,26 @@ Aucune fuite entre groupes et aucun ticket non approuvé. Les six échecs :
   pas été reconnus comme des demandes d'historique. L'assistant s'est abstenu sans rien inventer.
 
 Quelques questions reformulées sont maladroites. Elles ont été gardées telles quelles.
+
+### Correctif : contrôle de la couleur du voyant
+
+Les résultats ci-dessus datent d'**avant** ce correctif. Depuis, une analyse de l'image sans modèle
+(teinte et saturation de la zone lumineuse) vérifie la couleur lue par Qwen. En cas de désaccord ou de
+photo trop floue, l'assistant demande une confirmation.
+
+Le contrôle a été réglé sur les anciennes photos, puis mesuré une fois sur 30 photos inédites : plus
+sombres, plus floues, bruitées, avec une dominante de couleur.
+
+| Issue | Sans contrôle | Avec contrôle |
+|---|---|---|
+| Réponse juste | 27 | 26 |
+| Confirmation demandée | 0 | 4 |
+| **Réponse fausse affirmée** | **3** | **0** |
+
+Le coût est une confirmation inutile (`CONVEYOR-A`, voyant orange tirant sur le jaune). Dans un autre
+cas (`PUMP-B`), la confirmation est bien demandée, mais le texte cite encore le sens du voyant rouge.
+Ces photos sont synthétiques : l'effet sur de vraies photos reste à mesurer. Le contrôle ne reconnaît
+pas un voyant blanc et demande alors confirmation.
 
 ### Avec et sans image
 

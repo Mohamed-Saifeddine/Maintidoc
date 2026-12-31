@@ -1,0 +1,120 @@
+{
+ "variant": "couleur_avec_controle",
+ "date": "2026-12-31",
+ "versions": {
+  "agent_model": "qwen3.5:9b",
+  "vision_model": "qwen2.5vl:7b",
+  "embed_model": "bge-m3:latest",
+  "clip_model": "openai/clip-vit-base-patch32",
+  "reranker": "adapte:adapte",
+  "prompts": {
+   "router": "v1",
+   "answer": "v2",
+   "visual_analysis": "v2",
+   "evidence_check": "v1",
+   "ticket_draft": "v1"
+  },
+  "index": "4c31b2d67e7b",
+  "seconds": 19.46,
+  "model_calls": 4,
+  "mcp_calls": 0
+ },
+ "memoire_modeles_go": {
+  "qwen3.5:9b": 5.7,
+  "qwen2.5vl:7b": 1.7,
+  "bge-m3:latest": 0.7
+ },
+ "resume": {
+  "couleur": {
+   "scenarios": 30,
+   "reussis": 26,
+   "controles": {
+    "statut": "26/30",
+    "contenu": "27/30",
+    "citation": "27/30",
+    "citation_seulement_bon_equipement": "30/30",
+    "sources_autorisees": "30/30",
+    "tickets_crees": "30/30"
+   },
+   "latence_mediane_s": 18.7,
+   "latence_p95_s": 22.0
+  },
+  "total": {
+   "scenarios": 30,
+   "reussis": 26,
+   "controles": {
+    "statut": "26/30",
+    "contenu": "27/30",
+    "citation": "27/30",
+    "citation_seulement_bon_equipement": "30/30",
+    "sources_autorisees": "30/30",
+    "tickets_crees": "30/30"
+   },
+   "latence_mediane_s": 18.7,
+   "latence_p95_s": 22.0
+  }
+ },
+ "echecs": [
+  {
+   "id": "couleur-pump-b-bleu",
+   "question": "Que signifie ce voyant allumé ?",
+   "status": "needs_clarification",
+   "answer": "La photo montre un panneau PUMP-B où le voyant rouge est allumé et le voyant bleu est légèrement allumé. Selon les sources S1, S5 et S6, un voyant rouge fixe sur ce modèle indique un défaut du capteur de débit, tandis qu'un voyant bleu fixe signale une surpression au refoulement. Comme deux voyants semblent actifs (rouge et bleu), il faut clarifier lequel est réellement allumé pour identifier le problème exact.",
+   "checks": {
+    "statut": false,
+    "contenu": true,
+    "citation": true,
+    "citation_seulement_bon_equipement": true,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "couleur-pump-e-bleu",
+   "question": "Que signifie ce voyant allumé ?",
+   "status": "needs_clarification",
+   "answer": "Je ne donne pas la signification du voyant, car sa couleur n'est pas confirmée.",
+   "checks": {
+    "statut": false,
+    "contenu": false,
+    "citation": false,
+    "citation_seulement_bon_equipement": true,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "couleur-conveyor-a-orange",
+   "question": "Que faire avec le voyant allumé sur cette photo ?",
+   "status": "needs_clarification",
+   "answer": "Je ne donne pas la signification du voyant, car sa couleur n'est pas confirmée.",
+   "checks": {
+    "statut": false,
+    "contenu": false,
+    "citation": false,
+    "citation_seulement_bon_equipement": true,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "couleur-conveyor-c-bleu",
+   "question": "Que signifie ce voyant allumé ?",
+   "status": "needs_clarification",
+   "answer": "Je ne donne pas la signification du voyant, car sa couleur n'est pas confirmée.",
+   "checks": {
+    "statut": false,
+    "contenu": false,
+    "citation": false,
+    "citation_seulement_bon_equipement": true,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  }
+ ],
+ "issues": {
+  "juste": 26,
+  "confirmation_demandee": 4,
+  "faux_affirme": 0
+ }
+}

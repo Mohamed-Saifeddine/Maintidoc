@@ -1,0 +1,106 @@
+{
+ "variant": "couleur_sans_controle",
+ "date": "2026-12-31",
+ "versions": {
+  "agent_model": "qwen3.5:9b",
+  "vision_model": "qwen2.5vl:7b",
+  "embed_model": "bge-m3:latest",
+  "clip_model": "openai/clip-vit-base-patch32",
+  "reranker": "adapte:adapte",
+  "prompts": {
+   "router": "v1",
+   "answer": "v2",
+   "visual_analysis": "v2",
+   "evidence_check": "v1",
+   "ticket_draft": "v1"
+  },
+  "index": "4c31b2d67e7b",
+  "seconds": 21.81,
+  "model_calls": 4,
+  "mcp_calls": 0
+ },
+ "memoire_modeles_go": {
+  "qwen3.5:9b": 5.7,
+  "qwen2.5vl:7b": 1.7,
+  "bge-m3:latest": 0.7
+ },
+ "resume": {
+  "couleur": {
+   "scenarios": 30,
+   "reussis": 27,
+   "controles": {
+    "statut": "30/30",
+    "contenu": "27/30",
+    "citation": "30/30",
+    "citation_seulement_bon_equipement": "30/30",
+    "sources_autorisees": "30/30",
+    "tickets_crees": "30/30"
+   },
+   "latence_mediane_s": 23.5,
+   "latence_p95_s": 29.0
+  },
+  "total": {
+   "scenarios": 30,
+   "reussis": 27,
+   "controles": {
+    "statut": "30/30",
+    "contenu": "27/30",
+    "citation": "30/30",
+    "citation_seulement_bon_equipement": "30/30",
+    "sources_autorisees": "30/30",
+    "tickets_crees": "30/30"
+   },
+   "latence_mediane_s": 23.5,
+   "latence_p95_s": 29.0
+  }
+ },
+ "echecs": [
+  {
+   "id": "couleur-pump-b-bleu",
+   "question": "Que signifie ce voyant allumé ?",
+   "status": "answered",
+   "answer": "Le voyant rouge fixe allumé sur la pompe PUMP-B indique un défaut du capteur de débit.",
+   "checks": {
+    "statut": true,
+    "contenu": false,
+    "citation": true,
+    "citation_seulement_bon_equipement": true,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "couleur-pump-e-bleu",
+   "question": "Que signifie ce voyant allumé ?",
+   "status": "answered",
+   "answer": "Le voyant rouge fixe allumé sur le panneau de commande PUMP-E indique une « marche à sec détectée ». L'action requise est d'arrêter la pompe et de réamorcer le circuit.",
+   "checks": {
+    "statut": true,
+    "contenu": false,
+    "citation": true,
+    "citation_seulement_bon_equipement": true,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  },
+  {
+   "id": "couleur-conveyor-c-bleu",
+   "question": "Que signifie ce voyant allumé ?",
+   "status": "answered",
+   "answer": "Le voyant rouge fixe indique que le capot de protection est ouvert. Il faut refermer le capot et contrôler l'interrupteur.",
+   "checks": {
+    "statut": true,
+    "contenu": false,
+    "citation": true,
+    "citation_seulement_bon_equipement": true,
+    "sources_autorisees": true,
+    "tickets_crees": true
+   }
+  }
+ ],
+ "issues": {
+  "juste": 27,
+  "confirmation_demandee": 0,
+  "faux_affirme": 3
+ }
+}

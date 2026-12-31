@@ -33,8 +33,10 @@ valeurs ne s'appliquent à aucun matériel réel.
   humaine de `data/reranker/relecture_100.csv` reste à faire.
 - **Évaluation.** Les réponses sont jugées par des règles. L'exactitude, la complétude et la fidélité
   restent à annoter à la main.
-- **Vision.** Sur une photo sombre ou floue, un voyant bleu a été lu rouge dans 3 cas sur 13. La
-  réponse était fausse mais affirmée. Vérifiez toujours la couleur et le modèle sur place.
+- **Vision.** Sur des photos sombres ou floues, le modèle a lu rouge un voyant bleu, avec une réponse
+  fausse mais affirmée. Un contrôle de couleur demande maintenant une confirmation dans ce cas : 0
+  réponse fausse affirmée sur 30 photos de test, contre 3 sans lui. Ces photos sont synthétiques :
+  vérifiez toujours la couleur et le modèle sur place.
 - **Formulation.** Une demande d'historique très familière peut ne pas être reconnue. L'assistant
   s'abstient alors ; reformulez avec le mot « historique » et le numéro de l'équipement.
 - **Injection.** Les tests réussis ne garantissent pas la résistance à toutes les attaques.
