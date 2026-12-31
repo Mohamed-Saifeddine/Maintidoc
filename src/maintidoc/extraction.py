@@ -8,7 +8,7 @@ from pathlib import Path
 import pdfplumber
 import pymupdf
 from llama_index.core.node_parser import SentenceSplitter
-from llama_index.readers.file import PyMuPDFReader
+from llama_index.core.schema import Document
 
 from maintidoc.config import Settings
 from maintidoc.embeddings import OllamaVisionCaptioner
@@ -113,13 +113,13 @@ class MultimodalPDFExtractor:
     def _extract_text(
         self, path: Path, doc_id: str
     ) -> tuple[list[DocumentElement], dict[int, str]]:
-        documents = PyMuPDFReader().load(file_path=path)
+        with pymupdf.open(path) as pdf:
+            texts = [page.get_text() for page in pdf]
         elements: list[DocumentElement] = []
         page_texts: dict[int, str] = {}
-        for page_index, document in enumerate(documents, start=1):
-            page = int(document.metadata.get("page_label") or page_index)
-            page_texts[page] = document.text
-            nodes = self.splitter.get_nodes_from_documents([document])
+        for page, text in enumerate(texts, start=1):
+            page_texts[page] = text
+            nodes = self.splitter.get_nodes_from_documents([Document(text=text)])
             for chunk_index, node in enumerate(nodes, start=1):
                 content = node.get_content().strip()
                 if not content:

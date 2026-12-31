@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import mimetypes
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -104,6 +104,13 @@ class MetadataStore:
         with self.engine.connect() as connection:
             rows = connection.execute(sa.select(EVENTS).order_by(EVENTS.c.id.desc()).limit(limit))
             return [dict(row._mapping) for row in rows]
+
+    def purge(self, days: int) -> None:
+        """Applique la durée de conservation aux journaux."""
+        limit = datetime.now(UTC) - timedelta(days=days)
+        with self.engine.begin() as connection:
+            for table in (EVENTS, RUNS):
+                connection.execute(sa.delete(table).where(table.c.at < limit))
 
     def index_version(self, config: Settings) -> str:
         """Empreinte du corpus indexé et des réglages d'indexation."""

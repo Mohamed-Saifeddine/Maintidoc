@@ -10,17 +10,17 @@ readme = "README.md"
 requires-python = ">=3.11,<3.14"
 dependencies = [
   "fastapi>=0.115,<1",
+  "fsspec>=2026.6",
   "httpx>=0.27,<1",
   "langchain>=1.0,<2",
   "langchain-ollama>=1.0,<2",
   "langgraph>=1.0,<2",
   "llama-index-core>=0.12,<1",
-  "llama-index-readers-file>=0.4,<1",
   "mcp>=2,<3",
   "minio>=7.2,<8",
   "numpy>=1.26,<3",
   "pdfplumber>=0.11,<1",
-  "pillow>=10,<13",
+  "pillow>=13,<14",
   "psycopg[binary]>=3.1,<4",
   "pydantic>=2.9,<3",
   "pymupdf>=1.24,<2",
@@ -47,9 +47,18 @@ corpus = [
 ]
 train = [
     "accelerate>=1,<2",
-    "datasets>=3,<5",
+    "datasets>=5,<6",
     "mlflow>=3,<4",
 ]
+
+# Sous Linux (Docker, CI), la version CPU évite plusieurs gigaoctets de bibliothèques CUDA.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
 
 [tool.setuptools.packages.find]
 where = ["src"]

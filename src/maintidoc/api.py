@@ -70,6 +70,8 @@ class Services:
         self.users = UserDirectory(config.users_path)
         self.metadata = MetadataStore(config.database_url)
         self.files = file_store(config)
+        self.metadata.purge(config.log_retention_days)
+        purge_photos(config)
         self.quota = RateLimiter(config.user_requests_per_hour, 3600)
         self.login_limit = RateLimiter(10, 300)
         # Un seul GPU : les demandes sont traitées l'une après l'autre.
@@ -84,6 +86,14 @@ class Services:
             if self._workflow is None:
                 self._workflow = DocumentWorkflow(self.config, metadata=self.metadata)
             return self._workflow
+
+
+def purge_photos(config: Settings) -> None:
+    """Supprime les photos envoyées à l'API après leur durée de conservation."""
+    limit = time.time() - config.photo_retention_days * 86400
+    for path in config.uploads_dir.glob("photo_*.png"):
+        if path.stat().st_mtime < limit:
+            path.unlink()
 
 
 def normalise_photo(content: bytes, config: Settings) -> Path:

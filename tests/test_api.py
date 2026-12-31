@@ -1,12 +1,15 @@
 import io
+import os
+from datetime import UTC, datetime
 
 import pytest
 from conftest import make_info
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from maintidoc.api import create_app
+from maintidoc.api import Services, create_app
 from maintidoc.models import AgentAnswer, WorkflowStatus
+from maintidoc.storage import EVENTS, MetadataStore
 
 
 class FakeWorkflow:
@@ -102,3 +105,23 @@ def test_quota_is_per_user(client) -> None:
     assert client.post("/ask", data=form, headers=first).status_code == 200
     assert client.post("/ask", data=form, headers=first).status_code == 429
     assert client.post("/ask", data=form, headers=other).status_code == 200
+
+
+def test_retention_removes_only_expired_photos_and_logs(config) -> None:
+    config.uploads_dir.mkdir(parents=True, exist_ok=True)
+    names = ["photo_ancienne.png", "photo_recente.png", "manuel.pdf"]
+    for name in names:
+        (config.uploads_dir / name).write_bytes(b"x")
+    for name in (names[0], names[2]):
+        os.utime(config.uploads_dir / name, (0, 0))
+    store = MetadataStore(config.database_url)
+    for _ in range(2):
+        store.log_access("tech.pompes", "ouvrir", "doc", True)
+    old = datetime(2020, 1, 1, tzinfo=UTC)
+    with store.engine.begin() as connection:
+        connection.execute(EVENTS.update().where(EVENTS.c.id == 1).values(at=old))
+
+    Services(config)
+
+    assert {p.name for p in config.uploads_dir.iterdir()} == set(names[1:])
+    assert len(store.recent_events()) == 1
