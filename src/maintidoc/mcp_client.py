@@ -10,9 +10,14 @@ from typing import Any
 from mcp import Client, StdioServerParameters
 
 from maintidoc.config import Settings
+from maintidoc.mcp_server import ACCESS_DENIED
 
 
 class MCPToolError(RuntimeError):
+    pass
+
+
+class MCPAccessDenied(MCPToolError):
     pass
 
 
@@ -27,7 +32,7 @@ class MaintenanceMCPClient:
         environment = {
             "PYTHONPATH": str(source_dir),
             "MAINTENANCE_APPROVAL_SECRET": self.config.approval_secret,
-            "MAINTENANCE_USER_ID": self.config.demo_user_id,
+            "MAINTENANCE_DB_PATH": str(self.config.maintenance_db_path),
         }
         for key in ("PATH", "HOME", "TMPDIR"):
             if value := os.environ.get(key):
@@ -49,7 +54,8 @@ class MaintenanceMCPClient:
             message = " ".join(
                 getattr(block, "text", "") for block in result.content if hasattr(block, "text")
             ).strip()
-            raise MCPToolError(message or f"Échec de l'outil MCP {tool_name}.")
+            error = MCPAccessDenied if ACCESS_DENIED in message else MCPToolError
+            raise error(message or f"Échec de l'outil MCP {tool_name}.")
         if isinstance(result.structured_content, dict):
             return result.structured_content
         for block in result.content:
@@ -63,18 +69,18 @@ class MaintenanceMCPClient:
     def call(self, tool_name: str, **arguments: Any) -> dict:
         return asyncio.run(self._call_async(tool_name, arguments))
 
-    def get_equipment_history(self, equipment_id: str, user_id: str) -> dict:
+    def get_equipment_history(self, equipment_id: str, access_token: str) -> dict:
         return self.call(
             "get_equipment_history",
             equipment_id=equipment_id,
-            user_id=user_id,
+            access_token=access_token,
         )
 
-    def get_open_tickets(self, equipment_id: str, user_id: str) -> dict:
+    def get_open_tickets(self, equipment_id: str, access_token: str) -> dict:
         return self.call(
             "get_open_tickets",
             equipment_id=equipment_id,
-            user_id=user_id,
+            access_token=access_token,
         )
 
     def create_ticket(
@@ -84,7 +90,7 @@ class MaintenanceMCPClient:
         description: str,
         approval_token: str,
         idempotency_key: str,
-        user_id: str,
+        access_token: str,
     ) -> dict:
         return self.call(
             "create_ticket",
@@ -93,5 +99,5 @@ class MaintenanceMCPClient:
             description=description,
             approval_token=approval_token,
             idempotency_key=idempotency_key,
-            user_id=user_id,
+            access_token=access_token,
         )

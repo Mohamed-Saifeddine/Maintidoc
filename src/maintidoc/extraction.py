@@ -12,7 +12,7 @@ from llama_index.readers.file import PyMuPDFReader
 
 from maintidoc.config import Settings
 from maintidoc.embeddings import OllamaVisionCaptioner
-from maintidoc.models import DocumentElement, ElementType
+from maintidoc.models import DocumentElement, DocumentInfo, ElementType
 
 ProgressCallback = Callable[[str, float], None]
 
@@ -73,19 +73,21 @@ class MultimodalPDFExtractor:
     def extract(
         self,
         pdf_path: Path,
+        info: DocumentInfo,
         progress: ProgressCallback | None = None,
     ) -> tuple[list[DocumentElement], int]:
         path = pdf_path.resolve()
         if not path.exists() or path.suffix.lower() != ".pdf":
             raise FileNotFoundError(f"PDF introuvable : {path}")
 
-        doc_id = document_id_for(path)
+        doc_id = info.document_id
         output_dir = self.config.extracted_dir / doc_id
         output_dir.mkdir(parents=True, exist_ok=True)
 
         if progress:
             progress("Extraction du texte avec LlamaIndex", 0.05)
         text_elements, page_texts = self._extract_text(path, doc_id)
+        text_elements += self._extract_scanned_pages(path, doc_id, page_texts)
 
         if progress:
             progress("Extraction des tableaux", 0.35)
@@ -100,6 +102,12 @@ class MultimodalPDFExtractor:
         figure_elements = self._extract_vector_figures(path, doc_id, output_dir, page_texts)
 
         elements = text_elements + table_elements + image_elements + figure_elements
+        for element in elements:
+            # Un passage isolé doit rester identifiable : « voyant orange » dépend de l'équipement.
+            element.file_name = info.file_name
+            element.content = (
+                f"{info.title} (version {info.version}), page {element.page}\n{element.content}"
+            )
         return elements, page_count
 
     def _extract_text(
@@ -127,6 +135,39 @@ class MultimodalPDFExtractor:
                     )
                 )
         return elements, page_texts
+
+    def _extract_scanned_pages(
+        self, path: Path, doc_id: str, page_texts: dict[int, str]
+    ) -> list[DocumentElement]:
+        """OCR Tesseract local des pages qui contiennent une image mais presque aucun texte."""
+        elements: list[DocumentElement] = []
+        with pymupdf.open(path) as pdf:
+            for page_number, page in enumerate(pdf, start=1):
+                if len(page.get_text().strip()) >= 20 or not page.get_images():
+                    continue
+                if not (self.config.tessdata_dir / "fra.traineddata").exists():
+                    raise RuntimeError(
+                        "Modèle OCR français absent : lancez « python scripts/setup_ocr.py »."
+                    )
+                textpage = page.get_textpage_ocr(
+                    language="fra", dpi=200, full=True, tessdata=str(self.config.tessdata_dir)
+                )
+                content = page.get_text("text", textpage=textpage).strip()
+                if len(content) < 20:
+                    continue
+                page_texts[page_number] = content
+                elements.append(
+                    DocumentElement(
+                        document_id=doc_id,
+                        file_name=path.name,
+                        page=page_number,
+                        element_id=f"page_{page_number:03d}_ocr_001",
+                        element_type=ElementType.TEXT,
+                        content=content,
+                        metadata={"source": "ocr"},
+                    )
+                )
+        return elements
 
     def _extract_tables(self, path: Path, doc_id: str) -> list[DocumentElement]:
         elements: list[DocumentElement] = []

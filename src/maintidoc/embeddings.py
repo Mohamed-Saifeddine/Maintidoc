@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 from pathlib import Path
+from threading import Lock
 
 import numpy as np
 import requests
@@ -60,6 +61,9 @@ class ClipEncoder:
 
     def __init__(self, config: Settings) -> None:
         self.model_name = config.clip_model
+        self.text_model_name = config.clip_text_model
+        self._text_model = None
+        self._lock = Lock()
         self._model = None
         self._processor = None
         self._device = None
@@ -78,7 +82,8 @@ class ClipEncoder:
     def embed_images(self, paths: list[Path]) -> list[list[float]]:
         if not paths:
             return []
-        self._load()
+        with self._lock:
+            self._load()
         import torch
 
         images = [Image.open(path).convert("RGB") for path in paths]
@@ -90,15 +95,13 @@ class ClipEncoder:
         return vectors.cpu().numpy().astype(np.float32).tolist()
 
     def embed_text(self, text: str) -> list[float]:
-        self._load()
-        import torch
+        """Encodeur multilingue aligné sur l'espace image de CLIP ViT-B/32 : accepte le français."""
+        with self._lock:
+            if self._text_model is None:
+                from sentence_transformers import SentenceTransformer
 
-        inputs = self._processor(text=[text], return_tensors="pt", padding=True)
-        inputs = {key: value.to(self._device) for key, value in inputs.items()}
-        with torch.inference_mode():
-            vector = _feature_tensor(self._model.get_text_features(**inputs), "text")
-            vector = vector / vector.norm(dim=-1, keepdim=True)
-        return vector[0].cpu().numpy().astype(np.float32).tolist()
+                self._text_model = SentenceTransformer(self.text_model_name, device="cpu")
+            return _normalise(self._text_model.encode(text, show_progress_bar=False))
 
 
 class OllamaVisionCaptioner:
@@ -122,24 +125,3 @@ class OllamaVisionCaptioner:
         )
         response.raise_for_status()
         return response.json().get("response", "").strip()
-
-    def analyze_user_image(self, image_path: Path, question: str) -> str:
-        """Décrit une photo utilisateur sans transformer l'observation en diagnostic."""
-        encoded = base64.b64encode(image_path.read_bytes()).decode("ascii")
-        prompt = (
-            "Analyse cette photo fournie par un utilisateur de maintenance. Décris uniquement "
-            "ce qui est réellement visible : équipement, composants, voyants, couleurs, état "
-            "apparent, texte et identifiants lisibles. Sépare les observations certaines des "
-            "éléments illisibles ou ambigus. N'établis aucun diagnostic et n'invente aucune "
-            f"référence. Question de l'utilisateur : {question[:1200]}"
-        )
-        response = requests.post(
-            f"{self.base_url}/api/generate",
-            json={"model": self.model, "prompt": prompt, "images": [encoded], "stream": False},
-            timeout=300,
-        )
-        response.raise_for_status()
-        observation = response.json().get("response", "").strip()
-        if not observation:
-            raise RuntimeError("Le modèle vision n'a produit aucune observation.")
-        return observation

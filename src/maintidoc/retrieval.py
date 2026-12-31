@@ -5,8 +5,8 @@ from pathlib import Path
 
 from maintidoc.config import Settings
 from maintidoc.embeddings import ClipEncoder, OllamaTextEmbedder
-from maintidoc.models import SearchHit
-from maintidoc.reranker import get_reranker
+from maintidoc.models import RetrievalRoute, SearchHit
+from maintidoc.reranker import rerank, reranker_source
 from maintidoc.vector_store import QdrantVectorStore
 
 PAGE_REFERENCE = re.compile(
@@ -31,12 +31,14 @@ def reciprocal_rank_fusion(result_sets: list[list[SearchHit]], k: int = 60) -> l
         for rank, hit in enumerate(result_set, start=1):
             key = f"{hit.document_id}:{hit.element_id}"
             scores[key] = scores.get(key, 0.0) + 1.0 / (k + rank)
-            hits[key] = hit
+            hits.setdefault(key, hit)
     ordered = sorted(scores, key=scores.get, reverse=True)
-    return [hits[key].model_copy(update={"score": scores[key]}) for key in ordered]
+    return [hits[key] for key in ordered]
 
 
 class MultimodalRetriever:
+    """Recherche limitée aux groupes de l'utilisateur dès la requête Qdrant."""
+
     def __init__(self, config: Settings) -> None:
         config.ensure_directories()
         self.config = config
@@ -44,29 +46,45 @@ class MultimodalRetriever:
         self.clip = ClipEncoder(config)
         self.store = QdrantVectorStore(config)
 
-    def search_text(self, query: str, limit: int | None = None) -> list[SearchHit]:
-        vector = self.text_embedder.embed_query(query)
+    def search_text(
+        self, query: str, groups: list[str], limit: int | None = None
+    ) -> list[SearchHit]:
         limit = limit or self.config.text_top_k
-        candidates = self.store.search_text(
-            vector,
-            max(limit, 12) if self.config.reranker_enabled else limit,
-            pages_from_question(query),
+        candidates = (
+            max(limit, self.config.reranker_candidates) if reranker_source(self.config) else limit
         )
-        if not self.config.reranker_enabled or len(candidates) < 2:
-            return candidates
-        checkpoint = self.config.reranker_checkpoint
-        scores = get_reranker(Path(checkpoint) if checkpoint else None).scores(
-            query, [hit.content for hit in candidates]
+        hits = self.store.search_text(
+            self.text_embedder.embed_query(query), candidates, groups, pages_from_question(query)
         )
-        # Preserve Qdrant similarity scores used by the workflow's evidence checks.
-        order = sorted(range(len(scores)), key=scores.__getitem__, reverse=True)
-        return [candidates[index] for index in order[:limit]]
+        return rerank(query, hits, limit, self.config)
 
-    def search_images(self, query: str, limit: int | None = None) -> list[SearchHit]:
-        vector = self.clip.embed_text(query)
-        return self.store.search_images(
-            vector, limit or self.config.image_top_k, pages_from_question(query)
+    def search_images(
+        self, query: str, groups: list[str], limit: int | None = None
+    ) -> list[SearchHit]:
+        limit = limit or self.config.image_top_k
+        hits = self.store.search_images(
+            self.clip.embed_text(query), max(limit, 12), groups, pages_from_question(query)
         )
+        # Les descriptions et textes OCR des images sont reclassés comme les passages.
+        return rerank(query, hits, limit, self.config)
 
-    def search_all(self, query: str, limit: int = 8) -> list[SearchHit]:
-        return reciprocal_rank_fusion([self.search_text(query), self.search_images(query)])[:limit]
+    def search_similar_images(self, image: Path, groups: list[str]) -> list[SearchHit]:
+        vector = self.clip.embed_images([image])[0]
+        return self.store.search_images(vector, self.config.image_top_k, groups)
+
+    def search(
+        self,
+        query: str,
+        route: RetrievalRoute,
+        groups: list[str],
+        user_image: Path | None = None,
+        limit: int = 6,
+    ) -> list[SearchHit]:
+        if route == RetrievalRoute.TEXT:
+            return self.search_text(query, groups)
+        if route == RetrievalRoute.IMAGE:
+            return self.search_images(query, groups)
+        results = [self.search_text(query, groups), self.search_images(query, groups)]
+        if user_image:
+            results.append(self.search_similar_images(user_image, groups))
+        return reciprocal_rank_fusion(results)[:limit]

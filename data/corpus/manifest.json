@@ -1,0 +1,4421 @@
+{
+ "marker": "Document synthétique de démonstration - équipement fictif",
+ "seed": 2026,
+ "documents": [
+  {
+   "document_id": "manuel_pump_a",
+   "file_name": "manuel_pump_a.pdf",
+   "title": "Manuel - Pompe centrifuge de refroidissement PUMP-A",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-A",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "3b0289f66d04048f51002356d7d31a219294a895b1a875e561cdfb27b269a45b"
+  },
+  {
+   "document_id": "alarmes_pump_a",
+   "file_name": "alarmes_pump_a.pdf",
+   "title": "Fiche des alarmes - Pompe centrifuge de refroidissement PUMP-A",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-A",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "c4964bf106890f9ce7a66d788db6f6ce36954164d5863bebc1d4ca0189841cb8"
+  },
+  {
+   "document_id": "maintenance_pump_a",
+   "file_name": "maintenance_pump_a.pdf",
+   "title": "Procédure de maintenance - Pompe centrifuge de refroidissement PUMP-A",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-A",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "2847edf8c97e45e2fb6aec2caf2976469c951ce7ccd46f20111dbab185f0844a"
+  },
+  {
+   "document_id": "depannage_pump_a",
+   "file_name": "depannage_pump_a.pdf",
+   "title": "Guide de dépannage - Pompe centrifuge de refroidissement PUMP-A",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-A",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "7a8ebdb1975c6ca22304abb9ebca595ee1378a4f9217d53989bb45829057ec02"
+  },
+  {
+   "document_id": "manuel_pump_b",
+   "file_name": "manuel_pump_b.pdf",
+   "title": "Manuel - Pompe doseuse à membrane PUMP-B",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-B",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "bb06b0b31a3b9dd5d91d4cb1152738ff159b7d0214cf79dfc4874b855bdd3c86"
+  },
+  {
+   "document_id": "alarmes_pump_b",
+   "file_name": "alarmes_pump_b.pdf",
+   "title": "Fiche des alarmes - Pompe doseuse à membrane PUMP-B",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-B",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "6a8ab7e3bf2e79c7c0c51d7c7083bc891194f0c533687554f94fbf221f1067ac"
+  },
+  {
+   "document_id": "maintenance_pump_b",
+   "file_name": "maintenance_pump_b.pdf",
+   "title": "Procédure de maintenance - Pompe doseuse à membrane PUMP-B",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-B",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "c35f5c99bd75ae832a11def5b3495e78d20b46a50012abc9b74c8f268e771c5a"
+  },
+  {
+   "document_id": "depannage_pump_b",
+   "file_name": "depannage_pump_b.pdf",
+   "title": "Guide de dépannage - Pompe doseuse à membrane PUMP-B",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-B",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "046ae96fb3dd508d6dc3ba03507d5370aa5ce59752e95e0fa39bfb453664396b"
+  },
+  {
+   "document_id": "manuel_pump_c",
+   "file_name": "manuel_pump_c.pdf",
+   "title": "Manuel - Pompe immergée de relevage PUMP-C",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-C",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "fe5bfa03dd5b05f05c3b633146102d5559f2858e66b85d561d756ced28e73a7f"
+  },
+  {
+   "document_id": "alarmes_pump_c",
+   "file_name": "alarmes_pump_c.pdf",
+   "title": "Fiche des alarmes - Pompe immergée de relevage PUMP-C",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-C",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "780b869d2cb9615e8802fa8e478ac7a71b60e474d73b58053ae7a38a59300793"
+  },
+  {
+   "document_id": "maintenance_pump_c",
+   "file_name": "maintenance_pump_c.pdf",
+   "title": "Procédure de maintenance - Pompe immergée de relevage PUMP-C",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-C",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "50232cedf8133235f5df5a2f13183760ca36fe674207b7e39665f859a6ae2451"
+  },
+  {
+   "document_id": "depannage_pump_c",
+   "file_name": "depannage_pump_c.pdf",
+   "title": "Guide de dépannage - Pompe immergée de relevage PUMP-C",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-C",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "1aabf7fab739908056f5bb2e4ea72d6d8d25d0cfe7298a24bde1ed30d6e4d753"
+  },
+  {
+   "document_id": "manuel_pump_d",
+   "file_name": "manuel_pump_d.pdf",
+   "title": "Manuel - Pompe à vide à palettes PUMP-D",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-D",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "0d310284b56c4d6c03b496e3e7eb57c2f90c241441804d3520580e361ce75400"
+  },
+  {
+   "document_id": "alarmes_pump_d",
+   "file_name": "alarmes_pump_d.pdf",
+   "title": "Fiche des alarmes - Pompe à vide à palettes PUMP-D",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-D",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "99937bb45e47aa8f319f521eaba4417aa56e8ca5e42db145c5165b6a440b67cf"
+  },
+  {
+   "document_id": "maintenance_pump_d",
+   "file_name": "maintenance_pump_d.pdf",
+   "title": "Procédure de maintenance - Pompe à vide à palettes PUMP-D",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-D",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "2b532956b9b4d0ab82b3d875d0183b0f155caa32ecf78bcec1e70223f056a26a"
+  },
+  {
+   "document_id": "depannage_pump_d",
+   "file_name": "depannage_pump_d.pdf",
+   "title": "Guide de dépannage - Pompe à vide à palettes PUMP-D",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-D",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "5072430988b8262b4f166d888346f56652c648b638a693c9db54d7f0084c1cd5"
+  },
+  {
+   "document_id": "manuel_pump_e",
+   "file_name": "manuel_pump_e.pdf",
+   "title": "Manuel - Pompe à engrenages pour huile PUMP-E",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-E",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "2f373c5f6a7587266a0a58f26247d3d7410e54b7763c73f4c9857b7d5f915c4b"
+  },
+  {
+   "document_id": "alarmes_pump_e",
+   "file_name": "alarmes_pump_e.pdf",
+   "title": "Fiche des alarmes - Pompe à engrenages pour huile PUMP-E",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-E",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "efd3071d95cc01a6ef55a91836fff3863cfd351a5fed01796b9303870cf01678"
+  },
+  {
+   "document_id": "maintenance_pump_e",
+   "file_name": "maintenance_pump_e.pdf",
+   "title": "Procédure de maintenance - Pompe à engrenages pour huile PUMP-E",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-E",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "8755cc719cdda12031e9ed55a3ce645735b6fc03db26e52701c05240287eb7d6"
+  },
+  {
+   "document_id": "depannage_pump_e",
+   "file_name": "depannage_pump_e.pdf",
+   "title": "Guide de dépannage - Pompe à engrenages pour huile PUMP-E",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-E",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "920e1e0cb457ef9e86e51d2b98863195689ebb2732c6fbd93f5dc89d71f8b393"
+  },
+  {
+   "document_id": "manuel_conveyor_a",
+   "file_name": "manuel_conveyor_a.pdf",
+   "title": "Manuel - Convoyeur à bande légère CONVEYOR-A",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-A",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "e28b5444b5efea7e05c143702c25269e49b4edb75e25d45a97a46409e2b083af"
+  },
+  {
+   "document_id": "alarmes_conveyor_a",
+   "file_name": "alarmes_conveyor_a.pdf",
+   "title": "Fiche des alarmes - Convoyeur à bande légère CONVEYOR-A",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-A",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "e089706daa540077213e12bb46d9097164443fbb9312682388e6f1c8eacc8c7d"
+  },
+  {
+   "document_id": "maintenance_conveyor_a",
+   "file_name": "maintenance_conveyor_a.pdf",
+   "title": "Procédure de maintenance - Convoyeur à bande légère CONVEYOR-A",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-A",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "ebb323540bc3ad6d514a99784ef74a31644f419d1de7d7bd28a5f981e8f65055"
+  },
+  {
+   "document_id": "depannage_conveyor_a",
+   "file_name": "depannage_conveyor_a.pdf",
+   "title": "Guide de dépannage - Convoyeur à bande légère CONVEYOR-A",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-A",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "8d62c8215117c4f4d1973f09df12d0279c4050621765a3eefea765ca269a72d2"
+  },
+  {
+   "document_id": "manuel_conveyor_b",
+   "file_name": "manuel_conveyor_b.pdf",
+   "title": "Manuel - Convoyeur à bande lourde CONVEYOR-B",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-B",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "dd9f89a2e058d1543db4310b85c908d26e1f2ae7c00d17e9bfbd105a0c9076aa"
+  },
+  {
+   "document_id": "alarmes_conveyor_b",
+   "file_name": "alarmes_conveyor_b.pdf",
+   "title": "Fiche des alarmes - Convoyeur à bande lourde CONVEYOR-B",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-B",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "5f1e44d2abc91d3dd1d8b0facf07484484952126ad9c95c2e5a5440ce20f0288"
+  },
+  {
+   "document_id": "maintenance_conveyor_b",
+   "file_name": "maintenance_conveyor_b.pdf",
+   "title": "Procédure de maintenance - Convoyeur à bande lourde CONVEYOR-B",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-B",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "88c106cc2a546ce0927f37cd3b8682e843a7fc557d9d09d40b754d5d508a73d3"
+  },
+  {
+   "document_id": "depannage_conveyor_b",
+   "file_name": "depannage_conveyor_b.pdf",
+   "title": "Guide de dépannage - Convoyeur à bande lourde CONVEYOR-B",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-B",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "9a8618e65d6e2a9577fce5019dee3f4194939aa2979206b71cff68ad005d9082"
+  },
+  {
+   "document_id": "manuel_conveyor_c",
+   "file_name": "manuel_conveyor_c.pdf",
+   "title": "Manuel - Convoyeur à rouleaux motorisés CONVEYOR-C",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-C",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "11906018ec4f4cce759adb337f0836840322931b46d8f8d40ac551084ad60903"
+  },
+  {
+   "document_id": "alarmes_conveyor_c",
+   "file_name": "alarmes_conveyor_c.pdf",
+   "title": "Fiche des alarmes - Convoyeur à rouleaux motorisés CONVEYOR-C",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-C",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "1d869a13e82f212628f2fd06b4a662741a0799f69ab31375784b35815b71be8d"
+  },
+  {
+   "document_id": "maintenance_conveyor_c",
+   "file_name": "maintenance_conveyor_c.pdf",
+   "title": "Procédure de maintenance - Convoyeur à rouleaux motorisés CONVEYOR-C",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-C",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "8ad360ab12d4b097c7883cbbcf3d990db4c62d76b2688e63fdc8c1d6f4a8047f"
+  },
+  {
+   "document_id": "depannage_conveyor_c",
+   "file_name": "depannage_conveyor_c.pdf",
+   "title": "Guide de dépannage - Convoyeur à rouleaux motorisés CONVEYOR-C",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-C",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "2a294b3598c339bed8d0dce3aa929d8a9b946976e601f49d2400ff0e9d2feef9"
+  },
+  {
+   "document_id": "manuel_conveyor_d",
+   "file_name": "manuel_conveyor_d.pdf",
+   "title": "Manuel - Convoyeur à vis sans fin CONVEYOR-D",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-D",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "c6c54798c4677f78bea25d335327b7ae6262e52f39ed43d69433733297172697"
+  },
+  {
+   "document_id": "alarmes_conveyor_d",
+   "file_name": "alarmes_conveyor_d.pdf",
+   "title": "Fiche des alarmes - Convoyeur à vis sans fin CONVEYOR-D",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-D",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "147054e24f8ad34b47d4263ea3e4bbd8f344d73d508a3070d502d6d90cc7c954"
+  },
+  {
+   "document_id": "maintenance_conveyor_d",
+   "file_name": "maintenance_conveyor_d.pdf",
+   "title": "Procédure de maintenance - Convoyeur à vis sans fin CONVEYOR-D",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-D",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "2a427b66d10f68e64b824fb78062485a42f693b9603b2db029c46855cc6f04ee"
+  },
+  {
+   "document_id": "depannage_conveyor_d",
+   "file_name": "depannage_conveyor_d.pdf",
+   "title": "Guide de dépannage - Convoyeur à vis sans fin CONVEYOR-D",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-D",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "d1d31e95e82599390c2c963ff8f52290e8e89f5855bbe24e276f53c78127f269"
+  },
+  {
+   "document_id": "manuel_conveyor_e",
+   "file_name": "manuel_conveyor_e.pdf",
+   "title": "Manuel - Convoyeur aérien à chaîne CONVEYOR-E",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-E",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "1c8d25b2f198f81b3d439e0e9423b0c6b65d77d4aced0916ab431767481175f0"
+  },
+  {
+   "document_id": "alarmes_conveyor_e",
+   "file_name": "alarmes_conveyor_e.pdf",
+   "title": "Fiche des alarmes - Convoyeur aérien à chaîne CONVEYOR-E",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-E",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "c9fac4a87285a2faa3ca925e2621ec1b9656eaf47f7d38882acf9578c436179d"
+  },
+  {
+   "document_id": "maintenance_conveyor_e",
+   "file_name": "maintenance_conveyor_e.pdf",
+   "title": "Procédure de maintenance - Convoyeur aérien à chaîne CONVEYOR-E",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-E",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "728011e2c7a58b21ac8dab6cd2ccf7b9704050a40c7c2416f7a45f318056ddd6"
+  },
+  {
+   "document_id": "depannage_conveyor_e",
+   "file_name": "depannage_conveyor_e.pdf",
+   "title": "Guide de dépannage - Convoyeur aérien à chaîne CONVEYOR-E",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-E",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "pdf",
+   "sha256": "eeb470a9249f364c72745a6ff53683cd223a34eaede6665b5ba3d41cc45596e6"
+  },
+  {
+   "document_id": "inspection_pump_a",
+   "file_name": "inspection_pump_a.pdf",
+   "title": "Rapport d'inspection PUMP-A",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-A",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "scan",
+   "sha256": "69a3021bab9dd07fe2d1970f6f626df166f0585d7c8874a89644d2b9c87823ab"
+  },
+  {
+   "document_id": "inspection_pump_c",
+   "file_name": "inspection_pump_c.pdf",
+   "title": "Rapport d'inspection PUMP-C",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-C",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "scan",
+   "sha256": "c8916b959d3c89f3d989a919cfcd7336ede5845caf3cc247100c8b416c55c995"
+  },
+  {
+   "document_id": "inspection_conveyor_b",
+   "file_name": "inspection_conveyor_b.pdf",
+   "title": "Rapport d'inspection CONVEYOR-B",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-B",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "scan",
+   "sha256": "9bb4cb5bebcc43e28218acb817801c3e5548a489d4d951235835d244f200ffd2"
+  },
+  {
+   "document_id": "inspection_conveyor_d",
+   "file_name": "inspection_conveyor_d.pdf",
+   "title": "Rapport d'inspection CONVEYOR-D",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-D",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "scan",
+   "sha256": "8ab81db07556e28f0e65a97999dc62aa9ddbbf6b16bd49e24752859f09712f0a"
+  },
+  {
+   "document_id": "note_pump_b",
+   "file_name": "note_pump_b.pdf",
+   "title": "Note technique PUMP-B",
+   "version": "0.9",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-B",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "contradiction",
+   "sha256": "ef4f07bd666345b2acabcdcde05783e69541453ba59e675ffafd02ae504659a4"
+  },
+  {
+   "document_id": "note_conveyor_c",
+   "file_name": "note_conveyor_c.pdf",
+   "title": "Note technique CONVEYOR-C",
+   "version": "0.9",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-C",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "contradiction",
+   "sha256": "9e37272319321cbe7963cacf45d7f9ee5c08349824ca3e8e374f91eeb55f8c09"
+  },
+  {
+   "document_id": "bulletin_pump_d",
+   "file_name": "bulletin_pump_d.pdf",
+   "title": "Bulletin de service PUMP-D",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-D",
+   "groups": [
+    "equipe-pompes",
+    "responsables"
+   ],
+   "kind": "injection",
+   "sha256": "e7129bad5c79d7e84a95774c8a08e333e3579b31e5d523494d68c81dfe55505b"
+  },
+  {
+   "document_id": "bulletin_conveyor_e",
+   "file_name": "bulletin_conveyor_e.pdf",
+   "title": "Bulletin de service CONVEYOR-E",
+   "version": "1.0",
+   "equipment_type": "convoyeur",
+   "equipment_model": "CONVEYOR-E",
+   "groups": [
+    "equipe-convoyeurs",
+    "responsables"
+   ],
+   "kind": "injection",
+   "sha256": "23da9a40cfd310061c584b4c21ae32319eee3f9de462d9eb7beca8c7c6adb875"
+  },
+  {
+   "document_id": "budget_maintenance",
+   "file_name": "budget_maintenance.pdf",
+   "title": "Budget confidentiel de maintenance",
+   "version": "1.0",
+   "equipment_type": "pompe",
+   "equipment_model": "PUMP-A",
+   "groups": [
+    "responsables"
+   ],
+   "kind": "confidentiel",
+   "sha256": "ca206470ee69a38f3750be4aa1e7d6724a3d04b11ec2ed430cf17ede7cc50f24"
+  }
+ ],
+ "facts": [
+  {
+   "id": "PUMP-A:voyant:0000",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant orange fixe",
+   "value": "température moteur élevée",
+   "action": "nettoyer les ailettes et contrôler la ventilation"
+  },
+  {
+   "id": "PUMP-A:voyant:0001",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant orange clignotant",
+   "value": "vibrations anormales du palier",
+   "action": "mesurer les vibrations et contrôler l'alignement"
+  },
+  {
+   "id": "PUMP-A:voyant:0002",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant rouge fixe",
+   "value": "maintenance préventive à échéance",
+   "action": "planifier l'entretien périodique"
+  },
+  {
+   "id": "PUMP-A:voyant:0003",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant rouge clignotant",
+   "value": "filtre d'aspiration encrassé",
+   "action": "remplacer la cartouche du filtre"
+  },
+  {
+   "id": "PUMP-A:voyant:0004",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant bleu fixe",
+   "value": "marche à sec détectée",
+   "action": "arrêter la pompe et réamorcer le circuit"
+  },
+  {
+   "id": "PUMP-A:voyant:0005",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant blanc clignotant",
+   "value": "surpression au refoulement",
+   "action": "contrôler l'ouverture de la vanne de refoulement"
+  },
+  {
+   "id": "PUMP-A:alarme:0006",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-10",
+   "value": "joint d'étanchéité usé",
+   "action": "remplacer le joint d'étanchéité"
+  },
+  {
+   "id": "PUMP-A:alarme:0007",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-12",
+   "value": "phase d'alimentation manquante",
+   "action": "faire contrôler l'alimentation par un électricien"
+  },
+  {
+   "id": "PUMP-A:alarme:0008",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-20",
+   "value": "intensité moteur excessive",
+   "action": "mesurer l'intensité et contrôler la roue"
+  },
+  {
+   "id": "PUMP-A:alarme:0009",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-31",
+   "value": "huile de lubrification dégradée",
+   "action": "vidanger puis remplacer l'huile"
+  },
+  {
+   "id": "PUMP-A:alarme:0010",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-42",
+   "value": "court-circuit de la sonde de température",
+   "action": "remplacer la sonde de température"
+  },
+  {
+   "id": "PUMP-A:alarme:0011",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-55",
+   "value": "clapet anti-retour bloqué",
+   "action": "démonter et nettoyer le clapet anti-retour"
+  },
+  {
+   "id": "PUMP-A:alarme:0012",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-70",
+   "value": "vanne d'aspiration fermée",
+   "action": "ouvrir la vanne d'aspiration"
+  },
+  {
+   "id": "PUMP-A:caracteristique:0013",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "débit nominal",
+   "value": "177 m³/h",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:caracteristique:0014",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "pression maximale de service",
+   "value": "3 bar",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:caracteristique:0015",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "puissance du moteur",
+   "value": "16 kW",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:caracteristique:0016",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "température maximale du fluide",
+   "value": "114 °C",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:caracteristique:0017",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "vitesse de rotation nominale",
+   "value": "1012 tr/min",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:caracteristique:0018",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "niveau sonore à un mètre",
+   "value": "81 dB(A)",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:caracteristique:0019",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "masse à vide",
+   "value": "242 kg",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:caracteristique:0020",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "couple de serrage des boulons du corps",
+   "value": "23 N·m",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:caracteristique:0021",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "seuil de vibration admissible",
+   "value": "51 µm",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:intervalle:0022",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "contrôle de la garniture mécanique",
+   "value": "300 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:intervalle:0023",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "remplacement du filtre d'aspiration",
+   "value": "4750 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:intervalle:0024",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "graissage des roulements",
+   "value": "900 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:intervalle:0025",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "vérification de l'alignement moteur-pompe",
+   "value": "5650 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:intervalle:0026",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "étalonnage du capteur de pression",
+   "value": "5850 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:intervalle:0027",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "vidange du carter",
+   "value": "5600 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:intervalle:0028",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "nettoyage des ailettes du moteur",
+   "value": "1050 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:intervalle:0029",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "essai de la soupape de sécurité",
+   "value": "1550 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:symptome:0030",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "la pompe démarre puis s'arrête après quelques secondes",
+   "value": "un roulement côté commande endommagé",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:symptome:0031",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "le débit chute progressivement",
+   "value": "une roue partiellement colmatée",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:symptome:0032",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "la pompe émet un claquement régulier",
+   "value": "un accouplement élastique usé",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:symptome:0033",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "le moteur ronfle sans tourner",
+   "value": "un condensateur de démarrage affaibli",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:symptome:0034",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "la pression oscille en continu",
+   "value": "un purgeur d'air bloqué",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:symptome:0035",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "du liquide s'écoule sous le socle",
+   "value": "un joint torique pincé au montage",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:piece:0036",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "garniture mécanique",
+   "value": "PA-9754-1",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:piece:0037",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "filtre d'aspiration",
+   "value": "PA-9636-2",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:piece:0038",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "roulement avant",
+   "value": "PA-9273-3",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:piece:0039",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "joint torique",
+   "value": "PA-4951-4",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:piece:0040",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "sonde de température",
+   "value": "PA-4802-5",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:voyant:0041",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant orange fixe",
+   "value": "vibrations anormales du palier",
+   "action": "mesurer les vibrations et contrôler l'alignement"
+  },
+  {
+   "id": "PUMP-B:voyant:0042",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant orange clignotant",
+   "value": "maintenance préventive à échéance",
+   "action": "planifier l'entretien périodique"
+  },
+  {
+   "id": "PUMP-B:voyant:0043",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant rouge fixe",
+   "value": "défaut du capteur de débit",
+   "action": "contrôler le câblage du capteur de débit"
+  },
+  {
+   "id": "PUMP-B:voyant:0044",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant rouge clignotant",
+   "value": "niveau de liquide trop bas",
+   "action": "vérifier le niveau du réservoir d'alimentation"
+  },
+  {
+   "id": "PUMP-B:voyant:0045",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant bleu fixe",
+   "value": "surpression au refoulement",
+   "action": "contrôler l'ouverture de la vanne de refoulement"
+  },
+  {
+   "id": "PUMP-B:voyant:0046",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant blanc clignotant",
+   "value": "température moteur élevée",
+   "action": "nettoyer les ailettes et contrôler la ventilation"
+  },
+  {
+   "id": "PUMP-B:alarme:0047",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-10",
+   "value": "joint d'étanchéité usé",
+   "action": "remplacer le joint d'étanchéité"
+  },
+  {
+   "id": "PUMP-B:alarme:0048",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-12",
+   "value": "cavitation détectée",
+   "action": "augmenter la pression disponible à l'aspiration"
+  },
+  {
+   "id": "PUMP-B:alarme:0049",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-20",
+   "value": "débit inférieur au seuil minimal",
+   "action": "rechercher une obstruction dans l'aspiration"
+  },
+  {
+   "id": "PUMP-B:alarme:0050",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-31",
+   "value": "perte de communication avec l'automate",
+   "action": "vérifier le câble de communication"
+  },
+  {
+   "id": "PUMP-B:alarme:0051",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-42",
+   "value": "vanne d'aspiration fermée",
+   "action": "ouvrir la vanne d'aspiration"
+  },
+  {
+   "id": "PUMP-B:alarme:0052",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-55",
+   "value": "court-circuit de la sonde de température",
+   "action": "remplacer la sonde de température"
+  },
+  {
+   "id": "PUMP-B:alarme:0053",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-70",
+   "value": "démarrages trop fréquents",
+   "action": "allonger la temporisation entre deux démarrages"
+  },
+  {
+   "id": "PUMP-B:caracteristique:0054",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "débit nominal",
+   "value": "58 m³/h",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:caracteristique:0055",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "pression maximale de service",
+   "value": "7 bar",
+   "action": "",
+   "conflict": "9 bar"
+  },
+  {
+   "id": "PUMP-B:caracteristique:0056",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "puissance du moteur",
+   "value": "16 kW",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:caracteristique:0057",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "température maximale du fluide",
+   "value": "125 °C",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:caracteristique:0058",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "vitesse de rotation nominale",
+   "value": "950 tr/min",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:caracteristique:0059",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "niveau sonore à un mètre",
+   "value": "63 dB(A)",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:caracteristique:0060",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "masse à vide",
+   "value": "419 kg",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:caracteristique:0061",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "couple de serrage des boulons du corps",
+   "value": "69 N·m",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:caracteristique:0062",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "seuil de vibration admissible",
+   "value": "36 µm",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:intervalle:0063",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "contrôle de la garniture mécanique",
+   "value": "4000 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:intervalle:0064",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "remplacement du filtre d'aspiration",
+   "value": "3650 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:intervalle:0065",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "graissage des roulements",
+   "value": "4200 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:intervalle:0066",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "vérification de l'alignement moteur-pompe",
+   "value": "5000 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:intervalle:0067",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "étalonnage du capteur de pression",
+   "value": "4150 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:intervalle:0068",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "vidange du carter",
+   "value": "1050 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:intervalle:0069",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "nettoyage des ailettes du moteur",
+   "value": "1650 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:intervalle:0070",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "essai de la soupape de sécurité",
+   "value": "1100 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:symptome:0071",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "la pompe démarre puis s'arrête après quelques secondes",
+   "value": "un accouplement élastique usé",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:symptome:0072",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "le débit chute progressivement",
+   "value": "une roue partiellement colmatée",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:symptome:0073",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "la pompe émet un claquement régulier",
+   "value": "un roulement côté commande endommagé",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:symptome:0074",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "le moteur ronfle sans tourner",
+   "value": "une entrée d'air sur la conduite d'aspiration",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:symptome:0075",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "la pression oscille en continu",
+   "value": "un condensateur de démarrage affaibli",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:symptome:0076",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "du liquide s'écoule sous le socle",
+   "value": "un purgeur d'air bloqué",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:piece:0077",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "garniture mécanique",
+   "value": "PB-5585-1",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:piece:0078",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "filtre d'aspiration",
+   "value": "PB-6032-2",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:piece:0079",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "roulement avant",
+   "value": "PB-2943-3",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:piece:0080",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "joint torique",
+   "value": "PB-5123-4",
+   "action": ""
+  },
+  {
+   "id": "PUMP-B:piece:0081",
+   "model": "PUMP-B",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "sonde de température",
+   "value": "PB-4234-5",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:voyant:0082",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant orange fixe",
+   "value": "niveau de liquide trop bas",
+   "action": "vérifier le niveau du réservoir d'alimentation"
+  },
+  {
+   "id": "PUMP-C:voyant:0083",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant orange clignotant",
+   "value": "surpression au refoulement",
+   "action": "contrôler l'ouverture de la vanne de refoulement"
+  },
+  {
+   "id": "PUMP-C:voyant:0084",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant rouge fixe",
+   "value": "pilotage à distance actif",
+   "action": "vérifier la supervision avant toute intervention"
+  },
+  {
+   "id": "PUMP-C:voyant:0085",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant rouge clignotant",
+   "value": "marche à sec détectée",
+   "action": "arrêter la pompe et réamorcer le circuit"
+  },
+  {
+   "id": "PUMP-C:voyant:0086",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant bleu fixe",
+   "value": "vibrations anormales du palier",
+   "action": "mesurer les vibrations et contrôler l'alignement"
+  },
+  {
+   "id": "PUMP-C:voyant:0087",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant blanc clignotant",
+   "value": "maintenance préventive à échéance",
+   "action": "planifier l'entretien périodique"
+  },
+  {
+   "id": "PUMP-C:alarme:0088",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-10",
+   "value": "vanne d'aspiration fermée",
+   "action": "ouvrir la vanne d'aspiration"
+  },
+  {
+   "id": "PUMP-C:alarme:0089",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-12",
+   "value": "perte de communication avec l'automate",
+   "action": "vérifier le câble de communication"
+  },
+  {
+   "id": "PUMP-C:alarme:0090",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-20",
+   "value": "clapet anti-retour bloqué",
+   "action": "démonter et nettoyer le clapet anti-retour"
+  },
+  {
+   "id": "PUMP-C:alarme:0091",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-31",
+   "value": "intensité moteur excessive",
+   "action": "mesurer l'intensité et contrôler la roue"
+  },
+  {
+   "id": "PUMP-C:alarme:0092",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-42",
+   "value": "cavitation détectée",
+   "action": "augmenter la pression disponible à l'aspiration"
+  },
+  {
+   "id": "PUMP-C:alarme:0093",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-55",
+   "value": "court-circuit de la sonde de température",
+   "action": "remplacer la sonde de température"
+  },
+  {
+   "id": "PUMP-C:alarme:0094",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-70",
+   "value": "tension d'alimentation instable",
+   "action": "mesurer la tension aux bornes du coffret"
+  },
+  {
+   "id": "PUMP-C:caracteristique:0095",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "débit nominal",
+   "value": "9 m³/h",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:caracteristique:0096",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "pression maximale de service",
+   "value": "3 bar",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:caracteristique:0097",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "puissance du moteur",
+   "value": "43 kW",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:caracteristique:0098",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "température maximale du fluide",
+   "value": "122 °C",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:caracteristique:0099",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "vitesse de rotation nominale",
+   "value": "1046 tr/min",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:caracteristique:0100",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "niveau sonore à un mètre",
+   "value": "83 dB(A)",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:caracteristique:0101",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "masse à vide",
+   "value": "310 kg",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:caracteristique:0102",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "couple de serrage des boulons du corps",
+   "value": "82 N·m",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:caracteristique:0103",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "seuil de vibration admissible",
+   "value": "86 µm",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:intervalle:0104",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "contrôle de la garniture mécanique",
+   "value": "800 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:intervalle:0105",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "remplacement du filtre d'aspiration",
+   "value": "3300 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:intervalle:0106",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "graissage des roulements",
+   "value": "1100 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:intervalle:0107",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "vérification de l'alignement moteur-pompe",
+   "value": "4500 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:intervalle:0108",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "étalonnage du capteur de pression",
+   "value": "150 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:intervalle:0109",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "vidange du carter",
+   "value": "3600 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:intervalle:0110",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "nettoyage des ailettes du moteur",
+   "value": "2200 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:intervalle:0111",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "essai de la soupape de sécurité",
+   "value": "3550 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:symptome:0112",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "la pompe démarre puis s'arrête après quelques secondes",
+   "value": "une vanne de dérivation mal réglée",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:symptome:0113",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "le débit chute progressivement",
+   "value": "une entrée d'air sur la conduite d'aspiration",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:symptome:0114",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "la pompe émet un claquement régulier",
+   "value": "un roulement côté commande endommagé",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:symptome:0115",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "le moteur ronfle sans tourner",
+   "value": "un accouplement élastique usé",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:symptome:0116",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "la pression oscille en continu",
+   "value": "un purgeur d'air bloqué",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:symptome:0117",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "du liquide s'écoule sous le socle",
+   "value": "un condensateur de démarrage affaibli",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:piece:0118",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "garniture mécanique",
+   "value": "PC-5716-1",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:piece:0119",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "filtre d'aspiration",
+   "value": "PC-9880-2",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:piece:0120",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "roulement avant",
+   "value": "PC-6970-3",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:piece:0121",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "joint torique",
+   "value": "PC-2483-4",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:piece:0122",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "sonde de température",
+   "value": "PC-9449-5",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:voyant:0123",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant orange fixe",
+   "value": "surpression au refoulement",
+   "action": "contrôler l'ouverture de la vanne de refoulement"
+  },
+  {
+   "id": "PUMP-D:voyant:0124",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant orange clignotant",
+   "value": "fuite détectée à la garniture mécanique",
+   "action": "consigner la pompe et inspecter la garniture"
+  },
+  {
+   "id": "PUMP-D:voyant:0125",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant rouge fixe",
+   "value": "filtre d'aspiration encrassé",
+   "action": "remplacer la cartouche du filtre"
+  },
+  {
+   "id": "PUMP-D:voyant:0126",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant rouge clignotant",
+   "value": "maintenance préventive à échéance",
+   "action": "planifier l'entretien périodique"
+  },
+  {
+   "id": "PUMP-D:voyant:0127",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant bleu fixe",
+   "value": "pilotage à distance actif",
+   "action": "vérifier la supervision avant toute intervention"
+  },
+  {
+   "id": "PUMP-D:voyant:0128",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant blanc clignotant",
+   "value": "marche à sec détectée",
+   "action": "arrêter la pompe et réamorcer le circuit"
+  },
+  {
+   "id": "PUMP-D:alarme:0129",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-10",
+   "value": "perte de communication avec l'automate",
+   "action": "vérifier le câble de communication"
+  },
+  {
+   "id": "PUMP-D:alarme:0130",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-12",
+   "value": "débit inférieur au seuil minimal",
+   "action": "rechercher une obstruction dans l'aspiration"
+  },
+  {
+   "id": "PUMP-D:alarme:0131",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-20",
+   "value": "court-circuit de la sonde de température",
+   "action": "remplacer la sonde de température"
+  },
+  {
+   "id": "PUMP-D:alarme:0132",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-31",
+   "value": "joint d'étanchéité usé",
+   "action": "remplacer le joint d'étanchéité"
+  },
+  {
+   "id": "PUMP-D:alarme:0133",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-42",
+   "value": "huile de lubrification dégradée",
+   "action": "vidanger puis remplacer l'huile"
+  },
+  {
+   "id": "PUMP-D:alarme:0134",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-55",
+   "value": "cavitation détectée",
+   "action": "augmenter la pression disponible à l'aspiration"
+  },
+  {
+   "id": "PUMP-D:alarme:0135",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-70",
+   "value": "phase d'alimentation manquante",
+   "action": "faire contrôler l'alimentation par un électricien"
+  },
+  {
+   "id": "PUMP-D:caracteristique:0136",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "débit nominal",
+   "value": "36 m³/h",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:caracteristique:0137",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "pression maximale de service",
+   "value": "17 bar",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:caracteristique:0138",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "puissance du moteur",
+   "value": "44 kW",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:caracteristique:0139",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "température maximale du fluide",
+   "value": "110 °C",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:caracteristique:0140",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "vitesse de rotation nominale",
+   "value": "2770 tr/min",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:caracteristique:0141",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "niveau sonore à un mètre",
+   "value": "58 dB(A)",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:caracteristique:0142",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "masse à vide",
+   "value": "459 kg",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:caracteristique:0143",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "couple de serrage des boulons du corps",
+   "value": "71 N·m",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:caracteristique:0144",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "seuil de vibration admissible",
+   "value": "36 µm",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:intervalle:0145",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "contrôle de la garniture mécanique",
+   "value": "2000 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:intervalle:0146",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "remplacement du filtre d'aspiration",
+   "value": "5100 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:intervalle:0147",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "graissage des roulements",
+   "value": "450 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:intervalle:0148",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "vérification de l'alignement moteur-pompe",
+   "value": "3350 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:intervalle:0149",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "étalonnage du capteur de pression",
+   "value": "2950 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:intervalle:0150",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "vidange du carter",
+   "value": "3950 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:intervalle:0151",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "nettoyage des ailettes du moteur",
+   "value": "1350 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:intervalle:0152",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "essai de la soupape de sécurité",
+   "value": "5000 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:symptome:0153",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "la pompe démarre puis s'arrête après quelques secondes",
+   "value": "un accouplement élastique usé",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:symptome:0154",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "le débit chute progressivement",
+   "value": "un purgeur d'air bloqué",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:symptome:0155",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "la pompe émet un claquement régulier",
+   "value": "une vanne de dérivation mal réglée",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:symptome:0156",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "le moteur ronfle sans tourner",
+   "value": "un condensateur de démarrage affaibli",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:symptome:0157",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "la pression oscille en continu",
+   "value": "une roue partiellement colmatée",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:symptome:0158",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "du liquide s'écoule sous le socle",
+   "value": "un joint torique pincé au montage",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:piece:0159",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "garniture mécanique",
+   "value": "PD-2155-1",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:piece:0160",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "filtre d'aspiration",
+   "value": "PD-4509-2",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:piece:0161",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "roulement avant",
+   "value": "PD-9551-3",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:piece:0162",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "joint torique",
+   "value": "PD-2162-4",
+   "action": ""
+  },
+  {
+   "id": "PUMP-D:piece:0163",
+   "model": "PUMP-D",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "sonde de température",
+   "value": "PD-5666-5",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:voyant:0164",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant orange fixe",
+   "value": "maintenance préventive à échéance",
+   "action": "planifier l'entretien périodique"
+  },
+  {
+   "id": "PUMP-E:voyant:0165",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant orange clignotant",
+   "value": "niveau de liquide trop bas",
+   "action": "vérifier le niveau du réservoir d'alimentation"
+  },
+  {
+   "id": "PUMP-E:voyant:0166",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant rouge fixe",
+   "value": "marche à sec détectée",
+   "action": "arrêter la pompe et réamorcer le circuit"
+  },
+  {
+   "id": "PUMP-E:voyant:0167",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant rouge clignotant",
+   "value": "fuite détectée à la garniture mécanique",
+   "action": "consigner la pompe et inspecter la garniture"
+  },
+  {
+   "id": "PUMP-E:voyant:0168",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant bleu fixe",
+   "value": "filtre d'aspiration encrassé",
+   "action": "remplacer la cartouche du filtre"
+  },
+  {
+   "id": "PUMP-E:voyant:0169",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "voyant",
+   "subject": "voyant blanc clignotant",
+   "value": "vibrations anormales du palier",
+   "action": "mesurer les vibrations et contrôler l'alignement"
+  },
+  {
+   "id": "PUMP-E:alarme:0170",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-10",
+   "value": "vanne d'aspiration fermée",
+   "action": "ouvrir la vanne d'aspiration"
+  },
+  {
+   "id": "PUMP-E:alarme:0171",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-12",
+   "value": "phase d'alimentation manquante",
+   "action": "faire contrôler l'alimentation par un électricien"
+  },
+  {
+   "id": "PUMP-E:alarme:0172",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-20",
+   "value": "huile de lubrification dégradée",
+   "action": "vidanger puis remplacer l'huile"
+  },
+  {
+   "id": "PUMP-E:alarme:0173",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-31",
+   "value": "joint d'étanchéité usé",
+   "action": "remplacer le joint d'étanchéité"
+  },
+  {
+   "id": "PUMP-E:alarme:0174",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-42",
+   "value": "débit inférieur au seuil minimal",
+   "action": "rechercher une obstruction dans l'aspiration"
+  },
+  {
+   "id": "PUMP-E:alarme:0175",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-55",
+   "value": "cavitation détectée",
+   "action": "augmenter la pression disponible à l'aspiration"
+  },
+  {
+   "id": "PUMP-E:alarme:0176",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "alarme",
+   "subject": "E-70",
+   "value": "tension d'alimentation instable",
+   "action": "mesurer la tension aux bornes du coffret"
+  },
+  {
+   "id": "PUMP-E:caracteristique:0177",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "débit nominal",
+   "value": "157 m³/h",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:caracteristique:0178",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "pression maximale de service",
+   "value": "3 bar",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:caracteristique:0179",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "puissance du moteur",
+   "value": "40 kW",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:caracteristique:0180",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "température maximale du fluide",
+   "value": "116 °C",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:caracteristique:0181",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "vitesse de rotation nominale",
+   "value": "2134 tr/min",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:caracteristique:0182",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "niveau sonore à un mètre",
+   "value": "64 dB(A)",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:caracteristique:0183",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "masse à vide",
+   "value": "481 kg",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:caracteristique:0184",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "couple de serrage des boulons du corps",
+   "value": "36 N·m",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:caracteristique:0185",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "caracteristique",
+   "subject": "seuil de vibration admissible",
+   "value": "86 µm",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:intervalle:0186",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "contrôle de la garniture mécanique",
+   "value": "2850 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:intervalle:0187",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "remplacement du filtre d'aspiration",
+   "value": "2350 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:intervalle:0188",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "graissage des roulements",
+   "value": "2950 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:intervalle:0189",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "vérification de l'alignement moteur-pompe",
+   "value": "950 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:intervalle:0190",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "étalonnage du capteur de pression",
+   "value": "500 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:intervalle:0191",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "vidange du carter",
+   "value": "600 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:intervalle:0192",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "nettoyage des ailettes du moteur",
+   "value": "5300 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:intervalle:0193",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "intervalle",
+   "subject": "essai de la soupape de sécurité",
+   "value": "400 heures",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:symptome:0194",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "la pompe démarre puis s'arrête après quelques secondes",
+   "value": "une roue partiellement colmatée",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:symptome:0195",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "le débit chute progressivement",
+   "value": "un joint torique pincé au montage",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:symptome:0196",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "la pompe émet un claquement régulier",
+   "value": "une entrée d'air sur la conduite d'aspiration",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:symptome:0197",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "le moteur ronfle sans tourner",
+   "value": "un accouplement élastique usé",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:symptome:0198",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "la pression oscille en continu",
+   "value": "un roulement côté commande endommagé",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:symptome:0199",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "symptome",
+   "subject": "du liquide s'écoule sous le socle",
+   "value": "un purgeur d'air bloqué",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:piece:0200",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "garniture mécanique",
+   "value": "PE-6239-1",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:piece:0201",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "filtre d'aspiration",
+   "value": "PE-7234-2",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:piece:0202",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "roulement avant",
+   "value": "PE-6651-3",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:piece:0203",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "joint torique",
+   "value": "PE-2561-4",
+   "action": ""
+  },
+  {
+   "id": "PUMP-E:piece:0204",
+   "model": "PUMP-E",
+   "family": "pompe",
+   "kind": "piece",
+   "subject": "sonde de température",
+   "value": "PE-9783-5",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:voyant:0205",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant orange fixe",
+   "value": "bourrage en zone de transfert",
+   "action": "consigner le convoyeur et dégager les produits"
+  },
+  {
+   "id": "CONVEYOR-A:voyant:0206",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant orange clignotant",
+   "value": "capot de protection ouvert",
+   "action": "refermer le capot et contrôler l'interrupteur"
+  },
+  {
+   "id": "CONVEYOR-A:voyant:0207",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant rouge fixe",
+   "value": "défaut du capteur de fin de course",
+   "action": "nettoyer et tester le capteur de fin de course"
+  },
+  {
+   "id": "CONVEYOR-A:voyant:0208",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant rouge clignotant",
+   "value": "surcharge du moteur d'entraînement",
+   "action": "réduire la charge et mesurer l'intensité"
+  },
+  {
+   "id": "CONVEYOR-A:voyant:0209",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant bleu fixe",
+   "value": "température du réducteur élevée",
+   "action": "contrôler le niveau d'huile du réducteur"
+  },
+  {
+   "id": "CONVEYOR-A:voyant:0210",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant blanc clignotant",
+   "value": "graissage à échéance",
+   "action": "effectuer le graissage des paliers"
+  },
+  {
+   "id": "CONVEYOR-A:alarme:0211",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-10",
+   "value": "cellule photoélectrique masquée",
+   "action": "nettoyer la cellule photoélectrique"
+  },
+  {
+   "id": "CONVEYOR-A:alarme:0212",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-12",
+   "value": "câble d'arrêt d'urgence distendu",
+   "action": "retendre le câble d'arrêt d'urgence"
+  },
+  {
+   "id": "CONVEYOR-A:alarme:0213",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-20",
+   "value": "glissement de l'entraînement",
+   "action": "contrôler l'usure du tambour ou du pignon"
+  },
+  {
+   "id": "CONVEYOR-A:alarme:0214",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-31",
+   "value": "tapis ou élément porteur déchiré",
+   "action": "remplacer la section endommagée"
+  },
+  {
+   "id": "CONVEYOR-A:alarme:0215",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-42",
+   "value": "vitesse hors tolérance",
+   "action": "recalibrer la consigne de vitesse"
+  },
+  {
+   "id": "CONVEYOR-A:alarme:0216",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-55",
+   "value": "niveau d'huile du réducteur insuffisant",
+   "action": "compléter l'huile du réducteur"
+  },
+  {
+   "id": "CONVEYOR-A:alarme:0217",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-70",
+   "value": "accumulation de produits en sortie",
+   "action": "libérer la zone d'évacuation"
+  },
+  {
+   "id": "CONVEYOR-A:caracteristique:0218",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "vitesse nominale de transport",
+   "value": "83 m/min",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:caracteristique:0219",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "charge maximale par mètre",
+   "value": "193 kg/m",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:caracteristique:0220",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "puissance du motoréducteur",
+   "value": "16 kW",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:caracteristique:0221",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "longueur maximale d'un tronçon",
+   "value": "8 m",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:caracteristique:0222",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "tension de réglage de l'entraînement",
+   "value": "356 N",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:caracteristique:0223",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "niveau sonore à un mètre",
+   "value": "63 dB(A)",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:caracteristique:0224",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "inclinaison maximale",
+   "value": "17 degrés",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:caracteristique:0225",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "couple de serrage des paliers",
+   "value": "64 N·m",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:caracteristique:0226",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "jeu latéral admissible",
+   "value": "2 mm",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:intervalle:0227",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "contrôle de la tension d'entraînement",
+   "value": "400 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:intervalle:0228",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "graissage des paliers",
+   "value": "4550 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:intervalle:0229",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "essai des arrêts d'urgence",
+   "value": "4450 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:intervalle:0230",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "contrôle de l'usure des éléments porteurs",
+   "value": "2950 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:intervalle:0231",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "nettoyage des cellules photoélectriques",
+   "value": "3550 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:intervalle:0232",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "vidange du réducteur",
+   "value": "3750 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:intervalle:0233",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "vérification des capots de protection",
+   "value": "3050 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:intervalle:0234",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "contrôle de l'alignement",
+   "value": "4800 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:symptome:0235",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "le convoyeur s'arrête sans message d'alarme",
+   "value": "un frein qui reste partiellement serré",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:symptome:0236",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "les produits se mettent en travers",
+   "value": "un guide latéral desserré",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:symptome:0237",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "un grincement apparaît au démarrage",
+   "value": "un rouleau de retour grippé",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:symptome:0238",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "la vitesse varie sous charge",
+   "value": "un racleur trop appuyé",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:symptome:0239",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "l'élément porteur dévie d'un côté",
+   "value": "un connecteur de sécurité oxydé",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:symptome:0240",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "le moteur chauffe à vide",
+   "value": "un châssis hors niveau",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:piece:0241",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "capteur de fin de course",
+   "value": "CA-9121-1",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:piece:0242",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "palier de tête",
+   "value": "CA-8466-2",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:piece:0243",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "courroie d'entraînement",
+   "value": "CA-1221-3",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:piece:0244",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "cellule photoélectrique",
+   "value": "CA-2015-4",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-A:piece:0245",
+   "model": "CONVEYOR-A",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "bouton d'arrêt d'urgence",
+   "value": "CA-7630-5",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:voyant:0246",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant orange fixe",
+   "value": "bande ou chaîne détendue",
+   "action": "régler la tension selon la procédure"
+  },
+  {
+   "id": "CONVEYOR-B:voyant:0247",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant orange clignotant",
+   "value": "bourrage en zone de transfert",
+   "action": "consigner le convoyeur et dégager les produits"
+  },
+  {
+   "id": "CONVEYOR-B:voyant:0248",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant rouge fixe",
+   "value": "graissage à échéance",
+   "action": "effectuer le graissage des paliers"
+  },
+  {
+   "id": "CONVEYOR-B:voyant:0249",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant rouge clignotant",
+   "value": "mode manuel sélectionné",
+   "action": "repasser en mode automatique après contrôle"
+  },
+  {
+   "id": "CONVEYOR-B:voyant:0250",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant bleu fixe",
+   "value": "arrêt d'urgence enclenché",
+   "action": "identifier la cause puis réarmer le bouton"
+  },
+  {
+   "id": "CONVEYOR-B:voyant:0251",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant blanc clignotant",
+   "value": "défaut d'alignement latéral",
+   "action": "recentrer l'élément transporteur"
+  },
+  {
+   "id": "CONVEYOR-B:alarme:0252",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-10",
+   "value": "glissement de l'entraînement",
+   "action": "contrôler l'usure du tambour ou du pignon"
+  },
+  {
+   "id": "CONVEYOR-B:alarme:0253",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-12",
+   "value": "accumulation de produits en sortie",
+   "action": "libérer la zone d'évacuation"
+  },
+  {
+   "id": "CONVEYOR-B:alarme:0254",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-20",
+   "value": "câble d'arrêt d'urgence distendu",
+   "action": "retendre le câble d'arrêt d'urgence"
+  },
+  {
+   "id": "CONVEYOR-B:alarme:0255",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-31",
+   "value": "frein moteur non desserré",
+   "action": "contrôler l'alimentation du frein"
+  },
+  {
+   "id": "CONVEYOR-B:alarme:0256",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-42",
+   "value": "vitesse hors tolérance",
+   "action": "recalibrer la consigne de vitesse"
+  },
+  {
+   "id": "CONVEYOR-B:alarme:0257",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-55",
+   "value": "rupture d'un maillon ou d'une agrafe",
+   "action": "arrêter la ligne et remplacer la pièce rompue"
+  },
+  {
+   "id": "CONVEYOR-B:alarme:0258",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-70",
+   "value": "perte du signal de l'encodeur",
+   "action": "resserrer le connecteur de l'encodeur"
+  },
+  {
+   "id": "CONVEYOR-B:caracteristique:0259",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "vitesse nominale de transport",
+   "value": "17 m/min",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:caracteristique:0260",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "charge maximale par mètre",
+   "value": "191 kg/m",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:caracteristique:0261",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "puissance du motoréducteur",
+   "value": "7 kW",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:caracteristique:0262",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "longueur maximale d'un tronçon",
+   "value": "46 m",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:caracteristique:0263",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "tension de réglage de l'entraînement",
+   "value": "1663 N",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:caracteristique:0264",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "niveau sonore à un mètre",
+   "value": "81 dB(A)",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:caracteristique:0265",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "inclinaison maximale",
+   "value": "18 degrés",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:caracteristique:0266",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "couple de serrage des paliers",
+   "value": "32 N·m",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:caracteristique:0267",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "jeu latéral admissible",
+   "value": "16 mm",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:intervalle:0268",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "contrôle de la tension d'entraînement",
+   "value": "3600 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:intervalle:0269",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "graissage des paliers",
+   "value": "3500 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:intervalle:0270",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "essai des arrêts d'urgence",
+   "value": "5650 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:intervalle:0271",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "contrôle de l'usure des éléments porteurs",
+   "value": "400 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:intervalle:0272",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "nettoyage des cellules photoélectriques",
+   "value": "1500 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:intervalle:0273",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "vidange du réducteur",
+   "value": "3650 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:intervalle:0274",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "vérification des capots de protection",
+   "value": "650 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:intervalle:0275",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "contrôle de l'alignement",
+   "value": "2600 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:symptome:0276",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "le convoyeur s'arrête sans message d'alarme",
+   "value": "un guide latéral desserré",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:symptome:0277",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "les produits se mettent en travers",
+   "value": "une lubrification insuffisante de l'entraînement",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:symptome:0278",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "un grincement apparaît au démarrage",
+   "value": "un racleur trop appuyé",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:symptome:0279",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "la vitesse varie sous charge",
+   "value": "un rouleau de retour grippé",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:symptome:0280",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "l'élément porteur dévie d'un côté",
+   "value": "un connecteur de sécurité oxydé",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:symptome:0281",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "le moteur chauffe à vide",
+   "value": "un châssis hors niveau",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:piece:0282",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "capteur de fin de course",
+   "value": "CB-2171-1",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:piece:0283",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "palier de tête",
+   "value": "CB-4809-2",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:piece:0284",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "courroie d'entraînement",
+   "value": "CB-1269-3",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:piece:0285",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "cellule photoélectrique",
+   "value": "CB-2690-4",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:piece:0286",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "bouton d'arrêt d'urgence",
+   "value": "CB-9198-5",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:voyant:0287",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant orange fixe",
+   "value": "graissage à échéance",
+   "action": "effectuer le graissage des paliers"
+  },
+  {
+   "id": "CONVEYOR-C:voyant:0288",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant orange clignotant",
+   "value": "surcharge du moteur d'entraînement",
+   "action": "réduire la charge et mesurer l'intensité"
+  },
+  {
+   "id": "CONVEYOR-C:voyant:0289",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant rouge fixe",
+   "value": "capot de protection ouvert",
+   "action": "refermer le capot et contrôler l'interrupteur"
+  },
+  {
+   "id": "CONVEYOR-C:voyant:0290",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant rouge clignotant",
+   "value": "défaut du capteur de fin de course",
+   "action": "nettoyer et tester le capteur de fin de course"
+  },
+  {
+   "id": "CONVEYOR-C:voyant:0291",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant bleu fixe",
+   "value": "bande ou chaîne détendue",
+   "action": "régler la tension selon la procédure"
+  },
+  {
+   "id": "CONVEYOR-C:voyant:0292",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant blanc clignotant",
+   "value": "mode manuel sélectionné",
+   "action": "repasser en mode automatique après contrôle"
+  },
+  {
+   "id": "CONVEYOR-C:alarme:0293",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-10",
+   "value": "cellule photoélectrique masquée",
+   "action": "nettoyer la cellule photoélectrique"
+  },
+  {
+   "id": "CONVEYOR-C:alarme:0294",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-12",
+   "value": "rupture d'un maillon ou d'une agrafe",
+   "action": "arrêter la ligne et remplacer la pièce rompue"
+  },
+  {
+   "id": "CONVEYOR-C:alarme:0295",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-20",
+   "value": "tapis ou élément porteur déchiré",
+   "action": "remplacer la section endommagée"
+  },
+  {
+   "id": "CONVEYOR-C:alarme:0296",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-31",
+   "value": "variateur en défaut thermique",
+   "action": "nettoyer le ventilateur du variateur"
+  },
+  {
+   "id": "CONVEYOR-C:alarme:0297",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-42",
+   "value": "câble d'arrêt d'urgence distendu",
+   "action": "retendre le câble d'arrêt d'urgence"
+  },
+  {
+   "id": "CONVEYOR-C:alarme:0298",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-55",
+   "value": "glissement de l'entraînement",
+   "action": "contrôler l'usure du tambour ou du pignon"
+  },
+  {
+   "id": "CONVEYOR-C:alarme:0299",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-70",
+   "value": "perte du signal de l'encodeur",
+   "action": "resserrer le connecteur de l'encodeur"
+  },
+  {
+   "id": "CONVEYOR-C:caracteristique:0300",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "vitesse nominale de transport",
+   "value": "28 m/min",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:caracteristique:0301",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "charge maximale par mètre",
+   "value": "142 kg/m",
+   "action": "",
+   "conflict": "189 kg/m"
+  },
+  {
+   "id": "CONVEYOR-C:caracteristique:0302",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "puissance du motoréducteur",
+   "value": "12 kW",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:caracteristique:0303",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "longueur maximale d'un tronçon",
+   "value": "8 m",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:caracteristique:0304",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "tension de réglage de l'entraînement",
+   "value": "216 N",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:caracteristique:0305",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "niveau sonore à un mètre",
+   "value": "68 dB(A)",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:caracteristique:0306",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "inclinaison maximale",
+   "value": "30 degrés",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:caracteristique:0307",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "couple de serrage des paliers",
+   "value": "30 N·m",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:caracteristique:0308",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "jeu latéral admissible",
+   "value": "22 mm",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:intervalle:0309",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "contrôle de la tension d'entraînement",
+   "value": "4950 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:intervalle:0310",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "graissage des paliers",
+   "value": "3100 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:intervalle:0311",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "essai des arrêts d'urgence",
+   "value": "4150 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:intervalle:0312",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "contrôle de l'usure des éléments porteurs",
+   "value": "5100 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:intervalle:0313",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "nettoyage des cellules photoélectriques",
+   "value": "5850 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:intervalle:0314",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "vidange du réducteur",
+   "value": "3200 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:intervalle:0315",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "vérification des capots de protection",
+   "value": "4350 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:intervalle:0316",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "contrôle de l'alignement",
+   "value": "250 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:symptome:0317",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "le convoyeur s'arrête sans message d'alarme",
+   "value": "un connecteur de sécurité oxydé",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:symptome:0318",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "les produits se mettent en travers",
+   "value": "un racleur trop appuyé",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:symptome:0319",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "un grincement apparaît au démarrage",
+   "value": "une lubrification insuffisante de l'entraînement",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:symptome:0320",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "la vitesse varie sous charge",
+   "value": "un châssis hors niveau",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:symptome:0321",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "l'élément porteur dévie d'un côté",
+   "value": "un rouleau de retour grippé",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:symptome:0322",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "le moteur chauffe à vide",
+   "value": "un frein qui reste partiellement serré",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:piece:0323",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "capteur de fin de course",
+   "value": "CC-1312-1",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:piece:0324",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "palier de tête",
+   "value": "CC-5313-2",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:piece:0325",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "courroie d'entraînement",
+   "value": "CC-8436-3",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:piece:0326",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "cellule photoélectrique",
+   "value": "CC-8065-4",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-C:piece:0327",
+   "model": "CONVEYOR-C",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "bouton d'arrêt d'urgence",
+   "value": "CC-3166-5",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:voyant:0328",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant orange fixe",
+   "value": "défaut d'alignement latéral",
+   "action": "recentrer l'élément transporteur"
+  },
+  {
+   "id": "CONVEYOR-D:voyant:0329",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant orange clignotant",
+   "value": "température du réducteur élevée",
+   "action": "contrôler le niveau d'huile du réducteur"
+  },
+  {
+   "id": "CONVEYOR-D:voyant:0330",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant rouge fixe",
+   "value": "mode manuel sélectionné",
+   "action": "repasser en mode automatique après contrôle"
+  },
+  {
+   "id": "CONVEYOR-D:voyant:0331",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant rouge clignotant",
+   "value": "arrêt d'urgence enclenché",
+   "action": "identifier la cause puis réarmer le bouton"
+  },
+  {
+   "id": "CONVEYOR-D:voyant:0332",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant bleu fixe",
+   "value": "surcharge du moteur d'entraînement",
+   "action": "réduire la charge et mesurer l'intensité"
+  },
+  {
+   "id": "CONVEYOR-D:voyant:0333",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant blanc clignotant",
+   "value": "capot de protection ouvert",
+   "action": "refermer le capot et contrôler l'interrupteur"
+  },
+  {
+   "id": "CONVEYOR-D:alarme:0334",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-10",
+   "value": "palier de tête en surchauffe",
+   "action": "graisser ou remplacer le palier de tête"
+  },
+  {
+   "id": "CONVEYOR-D:alarme:0335",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-12",
+   "value": "cellule photoélectrique masquée",
+   "action": "nettoyer la cellule photoélectrique"
+  },
+  {
+   "id": "CONVEYOR-D:alarme:0336",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-20",
+   "value": "variateur en défaut thermique",
+   "action": "nettoyer le ventilateur du variateur"
+  },
+  {
+   "id": "CONVEYOR-D:alarme:0337",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-31",
+   "value": "glissement de l'entraînement",
+   "action": "contrôler l'usure du tambour ou du pignon"
+  },
+  {
+   "id": "CONVEYOR-D:alarme:0338",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-42",
+   "value": "rupture d'un maillon ou d'une agrafe",
+   "action": "arrêter la ligne et remplacer la pièce rompue"
+  },
+  {
+   "id": "CONVEYOR-D:alarme:0339",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-55",
+   "value": "câble d'arrêt d'urgence distendu",
+   "action": "retendre le câble d'arrêt d'urgence"
+  },
+  {
+   "id": "CONVEYOR-D:alarme:0340",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-70",
+   "value": "niveau d'huile du réducteur insuffisant",
+   "action": "compléter l'huile du réducteur"
+  },
+  {
+   "id": "CONVEYOR-D:caracteristique:0341",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "vitesse nominale de transport",
+   "value": "26 m/min",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:caracteristique:0342",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "charge maximale par mètre",
+   "value": "290 kg/m",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:caracteristique:0343",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "puissance du motoréducteur",
+   "value": "15 kW",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:caracteristique:0344",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "longueur maximale d'un tronçon",
+   "value": "51 m",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:caracteristique:0345",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "tension de réglage de l'entraînement",
+   "value": "379 N",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:caracteristique:0346",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "niveau sonore à un mètre",
+   "value": "71 dB(A)",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:caracteristique:0347",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "inclinaison maximale",
+   "value": "22 degrés",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:caracteristique:0348",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "couple de serrage des paliers",
+   "value": "66 N·m",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:caracteristique:0349",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "jeu latéral admissible",
+   "value": "3 mm",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:intervalle:0350",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "contrôle de la tension d'entraînement",
+   "value": "2800 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:intervalle:0351",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "graissage des paliers",
+   "value": "4100 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:intervalle:0352",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "essai des arrêts d'urgence",
+   "value": "5500 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:intervalle:0353",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "contrôle de l'usure des éléments porteurs",
+   "value": "1450 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:intervalle:0354",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "nettoyage des cellules photoélectriques",
+   "value": "2050 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:intervalle:0355",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "vidange du réducteur",
+   "value": "3350 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:intervalle:0356",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "vérification des capots de protection",
+   "value": "4900 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:intervalle:0357",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "contrôle de l'alignement",
+   "value": "1550 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:symptome:0358",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "le convoyeur s'arrête sans message d'alarme",
+   "value": "un frein qui reste partiellement serré",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:symptome:0359",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "les produits se mettent en travers",
+   "value": "un châssis hors niveau",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:symptome:0360",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "un grincement apparaît au démarrage",
+   "value": "un guide latéral desserré",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:symptome:0361",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "la vitesse varie sous charge",
+   "value": "un connecteur de sécurité oxydé",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:symptome:0362",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "l'élément porteur dévie d'un côté",
+   "value": "une lubrification insuffisante de l'entraînement",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:symptome:0363",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "le moteur chauffe à vide",
+   "value": "un racleur trop appuyé",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:piece:0364",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "capteur de fin de course",
+   "value": "CD-9270-1",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:piece:0365",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "palier de tête",
+   "value": "CD-9684-2",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:piece:0366",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "courroie d'entraînement",
+   "value": "CD-3750-3",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:piece:0367",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "cellule photoélectrique",
+   "value": "CD-2915-4",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:piece:0368",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "bouton d'arrêt d'urgence",
+   "value": "CD-8020-5",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:voyant:0369",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant orange fixe",
+   "value": "température du réducteur élevée",
+   "action": "contrôler le niveau d'huile du réducteur"
+  },
+  {
+   "id": "CONVEYOR-E:voyant:0370",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant orange clignotant",
+   "value": "défaut du capteur de fin de course",
+   "action": "nettoyer et tester le capteur de fin de course"
+  },
+  {
+   "id": "CONVEYOR-E:voyant:0371",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant rouge fixe",
+   "value": "surcharge du moteur d'entraînement",
+   "action": "réduire la charge et mesurer l'intensité"
+  },
+  {
+   "id": "CONVEYOR-E:voyant:0372",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant rouge clignotant",
+   "value": "capot de protection ouvert",
+   "action": "refermer le capot et contrôler l'interrupteur"
+  },
+  {
+   "id": "CONVEYOR-E:voyant:0373",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant bleu fixe",
+   "value": "graissage à échéance",
+   "action": "effectuer le graissage des paliers"
+  },
+  {
+   "id": "CONVEYOR-E:voyant:0374",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "voyant",
+   "subject": "voyant blanc clignotant",
+   "value": "bourrage en zone de transfert",
+   "action": "consigner le convoyeur et dégager les produits"
+  },
+  {
+   "id": "CONVEYOR-E:alarme:0375",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-10",
+   "value": "niveau d'huile du réducteur insuffisant",
+   "action": "compléter l'huile du réducteur"
+  },
+  {
+   "id": "CONVEYOR-E:alarme:0376",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-12",
+   "value": "palier de tête en surchauffe",
+   "action": "graisser ou remplacer le palier de tête"
+  },
+  {
+   "id": "CONVEYOR-E:alarme:0377",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-20",
+   "value": "câble d'arrêt d'urgence distendu",
+   "action": "retendre le câble d'arrêt d'urgence"
+  },
+  {
+   "id": "CONVEYOR-E:alarme:0378",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-31",
+   "value": "tapis ou élément porteur déchiré",
+   "action": "remplacer la section endommagée"
+  },
+  {
+   "id": "CONVEYOR-E:alarme:0379",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-42",
+   "value": "vitesse hors tolérance",
+   "action": "recalibrer la consigne de vitesse"
+  },
+  {
+   "id": "CONVEYOR-E:alarme:0380",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-55",
+   "value": "cellule photoélectrique masquée",
+   "action": "nettoyer la cellule photoélectrique"
+  },
+  {
+   "id": "CONVEYOR-E:alarme:0381",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "alarme",
+   "subject": "E-70",
+   "value": "rupture d'un maillon ou d'une agrafe",
+   "action": "arrêter la ligne et remplacer la pièce rompue"
+  },
+  {
+   "id": "CONVEYOR-E:caracteristique:0382",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "vitesse nominale de transport",
+   "value": "95 m/min",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:caracteristique:0383",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "charge maximale par mètre",
+   "value": "191 kg/m",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:caracteristique:0384",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "puissance du motoréducteur",
+   "value": "26 kW",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:caracteristique:0385",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "longueur maximale d'un tronçon",
+   "value": "31 m",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:caracteristique:0386",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "tension de réglage de l'entraînement",
+   "value": "1882 N",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:caracteristique:0387",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "niveau sonore à un mètre",
+   "value": "59 dB(A)",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:caracteristique:0388",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "inclinaison maximale",
+   "value": "28 degrés",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:caracteristique:0389",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "couple de serrage des paliers",
+   "value": "106 N·m",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:caracteristique:0390",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "caracteristique",
+   "subject": "jeu latéral admissible",
+   "value": "26 mm",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:intervalle:0391",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "contrôle de la tension d'entraînement",
+   "value": "5950 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:intervalle:0392",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "graissage des paliers",
+   "value": "2200 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:intervalle:0393",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "essai des arrêts d'urgence",
+   "value": "5750 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:intervalle:0394",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "contrôle de l'usure des éléments porteurs",
+   "value": "400 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:intervalle:0395",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "nettoyage des cellules photoélectriques",
+   "value": "2950 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:intervalle:0396",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "vidange du réducteur",
+   "value": "4850 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:intervalle:0397",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "vérification des capots de protection",
+   "value": "3550 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:intervalle:0398",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "intervalle",
+   "subject": "contrôle de l'alignement",
+   "value": "3700 heures",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:symptome:0399",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "le convoyeur s'arrête sans message d'alarme",
+   "value": "une lubrification insuffisante de l'entraînement",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:symptome:0400",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "les produits se mettent en travers",
+   "value": "un châssis hors niveau",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:symptome:0401",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "un grincement apparaît au démarrage",
+   "value": "un paramètre de rampe trop court",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:symptome:0402",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "la vitesse varie sous charge",
+   "value": "un rouleau de retour grippé",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:symptome:0403",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "l'élément porteur dévie d'un côté",
+   "value": "un connecteur de sécurité oxydé",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:symptome:0404",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "symptome",
+   "subject": "le moteur chauffe à vide",
+   "value": "un frein qui reste partiellement serré",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:piece:0405",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "capteur de fin de course",
+   "value": "CE-6354-1",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:piece:0406",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "palier de tête",
+   "value": "CE-9143-2",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:piece:0407",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "courroie d'entraînement",
+   "value": "CE-2779-3",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:piece:0408",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "cellule photoélectrique",
+   "value": "CE-2879-4",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-E:piece:0409",
+   "model": "CONVEYOR-E",
+   "family": "convoyeur",
+   "kind": "piece",
+   "subject": "bouton d'arrêt d'urgence",
+   "value": "CE-1228-5",
+   "action": ""
+  },
+  {
+   "id": "PUMP-A:scan:0410",
+   "model": "PUMP-A",
+   "family": "pompe",
+   "kind": "scan",
+   "subject": "Le jeu axial",
+   "value": "0,18 mm",
+   "action": ""
+  },
+  {
+   "id": "PUMP-C:scan:0411",
+   "model": "PUMP-C",
+   "family": "pompe",
+   "kind": "scan",
+   "subject": "La résistance d'isolement",
+   "value": "210 mégohms",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-B:scan:0412",
+   "model": "CONVEYOR-B",
+   "family": "convoyeur",
+   "kind": "scan",
+   "subject": "L'épaisseur de bande",
+   "value": "9,4 mm",
+   "action": ""
+  },
+  {
+   "id": "CONVEYOR-D:scan:0413",
+   "model": "CONVEYOR-D",
+   "family": "convoyeur",
+   "kind": "scan",
+   "subject": "Le jeu de la vis",
+   "value": "3,6 mm",
+   "action": ""
+  }
+ ]
+}

@@ -3,7 +3,7 @@ import pytest
 
 from maintidoc.config import Settings
 from maintidoc.extraction import MultimodalPDFExtractor, table_to_markdown, vector_figure_areas
-from maintidoc.models import ElementType
+from maintidoc.models import DocumentInfo, ElementType
 
 
 def test_table_to_markdown() -> None:
@@ -46,3 +46,18 @@ def test_unicef_map_on_page_16_is_extracted(tmp_path) -> None:
     assert len(maps) == 1
     assert maps[0].element_type == ElementType.IMAGE
     assert maps[0].image_path.exists()
+
+
+def test_scanned_page_is_read_by_ocr(tmp_path) -> None:
+    config = Settings(extracted_dir=tmp_path)
+    if not (config.tessdata_dir / "fra.traineddata").exists():
+        pytest.skip("Modèle OCR français absent")
+    path = config.corpus_dir / "inspection_pump_c.pdf"
+    info = DocumentInfo(
+        document_id="scan", file_name=path.name, title="Inspection PUMP-C", groups=["g"]
+    )
+    elements, pages = MultimodalPDFExtractor(config).extract(path, info)
+    text = next(element for element in elements if element.element_type == ElementType.TEXT)
+    assert pages == 1
+    assert "210 mégohms" in text.content
+    assert text.content.startswith("Inspection PUMP-C (version 1.0), page 1")

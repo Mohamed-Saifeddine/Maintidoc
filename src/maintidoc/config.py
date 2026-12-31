@@ -47,7 +47,19 @@ class Settings:
     qdrant_path: Path = ROOT_DIR / "data" / "qdrant"
     extracted_dir: Path = ROOT_DIR / "data" / "extracted"
     uploads_dir: Path = ROOT_DIR / "data" / "uploads"
-    maintenance_db_path: Path = ROOT_DIR / "data" / "maintenance.db"
+    maintenance_db_path: Path = Path(
+        os.getenv("MAINTENANCE_DB_PATH") or ROOT_DIR / "data" / "maintenance.db"
+    )
+    corpus_dir: Path = ROOT_DIR / "data" / "corpus"
+    tessdata_dir: Path = Path(os.getenv("TESSDATA_DIR") or ROOT_DIR / "data" / "tessdata")
+    users_path: Path = ROOT_DIR / "data" / "users.json"
+    prompts_dir: Path = ROOT_DIR / "prompts"
+    database_url: str = os.getenv("DATABASE_URL") or f"sqlite:///{ROOT_DIR}/data/maintidoc.db"
+    minio_endpoint: str = os.getenv("MINIO_ENDPOINT", "")
+    minio_access_key: str = os.getenv("MINIO_ACCESS_KEY", "")
+    minio_secret_key: str = field(default=os.getenv("MINIO_SECRET_KEY", ""), repr=False)
+    minio_bucket: str = os.getenv("MINIO_BUCKET", "maintidoc")
+    api_url: str = os.getenv("MAINTIDOC_API_URL", "http://localhost:8000")
     maintenance_seed_path: Path = ROOT_DIR / "data" / "maintenance_seed.json"
 
     ollama_base_url: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
@@ -55,6 +67,9 @@ class Settings:
     vision_model: str = os.getenv("OLLAMA_VISION_MODEL", "qwen2.5vl:7b")
     agent_model: str = os.getenv("OLLAMA_AGENT_MODEL", "qwen3.5:9b")
     clip_model: str = os.getenv("CLIP_MODEL", "openai/clip-vit-base-patch32")
+    clip_text_model: str = os.getenv(
+        "CLIP_TEXT_MODEL", "sentence-transformers/clip-ViT-B-32-multilingual-v1"
+    )
     agent_reasoning: bool = _as_bool(os.getenv("OLLAMA_AGENT_REASONING"), False)
     agent_num_predict: int = int(os.getenv("OLLAMA_AGENT_NUM_PREDICT", "700"))
     agent_timeout: int = int(os.getenv("OLLAMA_AGENT_TIMEOUT", "180"))
@@ -70,13 +85,25 @@ class Settings:
     chunk_overlap: int = int(os.getenv("CHUNK_OVERLAP", "120"))
     text_top_k: int = int(os.getenv("TEXT_TOP_K", "5"))
     image_top_k: int = int(os.getenv("IMAGE_TOP_K", "4"))
-    reranker_enabled: bool = _as_bool(os.getenv("RERANKER_ENABLED"))
+    reranker_enabled: bool = _as_bool(os.getenv("RERANKER_ENABLED"), True)
+    reranker_model: str = os.getenv("RERANKER_MODEL", "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1")
     reranker_checkpoint: str = os.getenv("RERANKER_CHECKPOINT", "")
+    reranker_candidates: int = int(os.getenv("RERANKER_CANDIDATES", "20"))
+
+    # Budgets du cahier des charges, appliqués par le code.
+    max_mcp_calls: int = int(os.getenv("MAX_MCP_CALLS", "3"))
+    max_model_calls: int = int(os.getenv("MAX_MODEL_CALLS", "6"))
+    max_seconds: float = float(os.getenv("MAX_SECONDS", "60"))
+    max_context_chars: int = int(os.getenv("MAX_CONTEXT_CHARS", "9000"))
+    max_question_chars: int = int(os.getenv("MAX_QUESTION_CHARS", "1500"))
+    max_image_bytes: int = int(os.getenv("MAX_IMAGE_BYTES", str(10 * 1024 * 1024)))
+    max_image_pixels: int = int(os.getenv("MAX_IMAGE_PIXELS", "20000000"))
+    user_requests_per_hour: int = int(os.getenv("USER_REQUESTS_PER_HOUR", "60"))
+    session_minutes: int = int(os.getenv("SESSION_MINUTES", "60"))
     enable_vlm_captions: bool = _as_bool(os.getenv("ENABLE_VLM_CAPTIONS"), False)
     max_images_per_document: int = int(os.getenv("MAX_IMAGES_PER_DOCUMENT", "40"))
     max_vector_figures_per_document: int = int(os.getenv("MAX_VECTOR_FIGURES_PER_DOCUMENT", "20"))
     approval_secret: str = field(default_factory=load_approval_secret, repr=False)
-    demo_user_id: str = os.getenv("MAINTENANCE_USER_ID", "technicien-demo-01")
 
     @property
     def default_pdf(self) -> Path:

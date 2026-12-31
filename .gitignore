@@ -9,7 +9,12 @@ __pycache__/
 data/qdrant/
 data/extracted/
 data/uploads/
-data/maintenance.db*
+data/tessdata/
+data/*.db*
 data/.approval_secret
 artifacts/
+models/reranker/*/
+mlruns/
+mlflow.db
+mlartifacts/
 

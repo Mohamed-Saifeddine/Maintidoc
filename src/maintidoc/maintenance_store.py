@@ -25,7 +25,11 @@ class MaintenanceStore:
         with self._connect() as connection:
             connection.executescript(
                 """
-                CREATE TABLE IF NOT EXISTS equipment (equipment_id TEXT PRIMARY KEY);
+                DROP TABLE IF EXISTS equipment;
+                CREATE TABLE IF NOT EXISTS equipment_registry (
+                    equipment_id TEXT PRIMARY KEY,
+                    access_group TEXT NOT NULL
+                );
                 CREATE TABLE IF NOT EXISTS history (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     equipment_id TEXT NOT NULL,
@@ -49,34 +53,32 @@ class MaintenanceStore:
                 data = json.loads(self.seed_path.read_text(encoding="utf-8"))
                 # À chaque démarrage : une base créée avant ce registre est ainsi complétée.
                 self._register(connection, data.get("equipment", []))
-                count = connection.execute("SELECT COUNT(*) FROM history").fetchone()[0]
-                if count == 0:
-                    self._seed(connection, data)
+                self._seed(connection, data)
 
     @staticmethod
-    def _register(connection: sqlite3.Connection, equipment_ids: list[str]) -> None:
+    def _register(connection: sqlite3.Connection, equipment: list[dict]) -> None:
         connection.executemany(
-            "INSERT OR IGNORE INTO equipment (equipment_id) VALUES (?)",
-            [(equipment_id.strip().upper(),) for equipment_id in equipment_ids],
+            "INSERT OR REPLACE INTO equipment_registry VALUES (:equipment_id, :group)", equipment
         )
 
-    def register_equipment(self, *equipment_ids: str) -> None:
-        with self._connect() as connection:
-            self._register(connection, list(equipment_ids))
-
-    def equipment_exists(self, equipment_id: str) -> bool:
+    def equipment_group(self, equipment_id: str) -> str | None:
+        """Groupe autorisé pour un équipement, ou None s'il est inconnu."""
         with self._connect() as connection:
             row = connection.execute(
-                "SELECT 1 FROM equipment WHERE equipment_id = ?",
+                "SELECT access_group FROM equipment_registry WHERE equipment_id = ?",
                 (equipment_id.strip().upper(),),
             ).fetchone()
-        return row is not None
+        return row["access_group"] if row else None
 
     def _seed(self, connection: sqlite3.Connection, data: dict) -> None:
         connection.executemany(
             """
             INSERT INTO history (equipment_id, occurred_at, summary, technician)
-            VALUES (:equipment_id, :occurred_at, :summary, :technician)
+            SELECT :equipment_id, :occurred_at, :summary, :technician
+            WHERE NOT EXISTS (
+                SELECT 1 FROM history
+                WHERE equipment_id = :equipment_id AND occurred_at = :occurred_at
+            )
             """,
             data.get("history", []),
         )

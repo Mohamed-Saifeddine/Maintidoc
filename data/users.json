@@ -1,0 +1,33 @@
+{
+  "users": [
+    {
+      "username": "tech.pompes",
+      "display_name": "Technicien pompes (fictif)",
+      "role": "technicien",
+      "groups": [
+        "equipe-pompes"
+      ],
+      "password_hash": "scrypt$ea1576ab6a09da3bd77980dca29374fe$5f9391d061bac5e211753d6f7fdc8228ee18795ec7387e8af80131a68c1e8376849a9562824042d62a192244f7a84e670c521a2a99143f6632704b8d275b636d"
+    },
+    {
+      "username": "tech.convoyeurs",
+      "display_name": "Technicien convoyeurs (fictif)",
+      "role": "technicien",
+      "groups": [
+        "equipe-convoyeurs"
+      ],
+      "password_hash": "scrypt$51e4e708ccc13a32bf81334ded2893b9$21bdf802ec59d196fe322344f1bfd84b29d92ca1973ce7954eeeaebcb3dece559053290e6617cdf59fe5095d4e0b4505d91ac7e692c4fb47d3f0dc479cdaf4b8"
+    },
+    {
+      "username": "responsable",
+      "display_name": "Responsable maintenance (fictif)",
+      "role": "responsable",
+      "groups": [
+        "equipe-pompes",
+        "equipe-convoyeurs",
+        "responsables"
+      ],
+      "password_hash": "scrypt$ebd46c6554028c9b74fa3dfacb4ddd2f$a419a5b59fc2e53c0aa346464a48c489c8c6121c2d76cddbcf24daba68c79cfbe84d175a47aa52d94691839c2f7da3dfd5c99ab8c992267f88472429971ba2bd"
+    }
+  ]
+}

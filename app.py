@@ -1,311 +1,308 @@
+"""Interface Streamlit. Elle ne parle qu'à l'API : aucun accès direct aux données."""
+
 from __future__ import annotations
 
-import hashlib
-import sys
-from io import BytesIO
-from pathlib import Path
+import os
+import time
 from uuid import uuid4
 
+import httpx
 import streamlit as st
-from PIL import Image, UnidentifiedImageError
 
-PROJECT_ROOT = Path(__file__).resolve().parent
-SOURCE_ROOT = PROJECT_ROOT / "src"
-if str(SOURCE_ROOT) not in sys.path:
-    sys.path.insert(0, str(SOURCE_ROOT))
+API_URL = os.getenv("MAINTIDOC_API_URL", "http://localhost:8000")
+GROUP_LABELS = {
+    "equipe-pompes": "Équipe pompes",
+    "equipe-convoyeurs": "Équipe convoyeurs",
+    "responsables": "Responsables",
+}
+STATUS_LABELS = {
+    "answered": ("success", "Réponse établie par les sources"),
+    "needs_clarification": ("warning", "Précision nécessaire"),
+    "insufficient_evidence": ("warning", "Preuves insuffisantes"),
+    "awaiting_approval": ("info", "Ticket en attente de votre approbation"),
+    "ticket_created": ("success", "Ticket créé"),
+    "ticket_rejected": ("info", "Ticket refusé"),
+    "refused": ("error", "Demande refusée"),
+}
 
-from maintidoc.config import settings
-from maintidoc.health import ollama_health
-from maintidoc.indexing import DocumentIndexer
-from maintidoc.vector_store import QdrantVectorStore
-from maintidoc.workflow import DocumentWorkflow
-
-st.set_page_config(page_title="MAINTiDOC", page_icon="📚", layout="wide")
-settings.ensure_directories()
-
-
-@st.cache_resource
-def get_indexer() -> DocumentIndexer:
-    return DocumentIndexer(settings)
-
-
-@st.cache_resource
-def get_workflow() -> DocumentWorkflow:
-    return DocumentWorkflow(settings)
+st.set_page_config(page_title="MAINTiDOC", page_icon="🔧", layout="wide")
+state = st.session_state
 
 
-def save_upload(uploaded_file) -> Path:
-    data = uploaded_file.getvalue()
-    digest = hashlib.sha256(data).hexdigest()[:12]
-    safe_name = Path(uploaded_file.name).name.replace(" ", "_")
-    destination = settings.uploads_dir / f"{digest}_{safe_name}"
-    destination.write_bytes(data)
-    return destination
-
-
-def save_chat_image(uploaded_file) -> Path:
-    data = uploaded_file.getvalue()
-    if len(data) > 10 * 1024 * 1024:
-        raise ValueError("L'image dépasse la limite de 10 Mo.")
+def api(method: str, path: str, **options) -> httpx.Response | None:
+    headers = {"Authorization": f"Bearer {state.token}"} if state.get("token") else {}
     try:
-        with Image.open(BytesIO(data)) as image:
-            image.verify()
-        with Image.open(BytesIO(data)) as image:
-            if image.width * image.height > 20_000_000:
-                raise ValueError("L'image dépasse la limite de 20 mégapixels.")
-            normalized = image.convert("RGB")
-            digest = hashlib.sha256(data).hexdigest()[:12]
-            safe_stem = Path(uploaded_file.name).stem.replace(" ", "_")
-            destination = settings.uploads_dir / f"{digest}_{safe_stem}.png"
-            normalized.save(destination, format="PNG", optimize=True)
-    except (UnidentifiedImageError, OSError) as exc:
-        raise ValueError("Le fichier envoyé n'est pas une image valide.") from exc
-    return destination
+        response = httpx.request(
+            method, f"{API_URL}{path}", headers=headers, timeout=180, **options
+        )
+    except httpx.HTTPError:
+        st.error(f"API injoignable à l'adresse {API_URL}. Lancez-la puis réessayez.")
+        return None
+    if response.status_code == 401 and state.get("token"):
+        state.clear()
+        state.notice = "Votre session a expiré. Reconnectez-vous."
+        st.rerun()
+    if response.is_error:
+        detail = response.json().get("detail", "Erreur inconnue.")
+        st.error(detail if isinstance(detail, str) else "Demande invalide.")
+        return None
+    return response
 
 
-def run_indexing(pdf_path: Path) -> None:
-    progress_bar = st.progress(0.0)
-    status = st.empty()
+def login_page() -> None:
+    _left, center, _right = st.columns([1, 1.2, 1])
+    with center:
+        st.title("🔧 MAINTiDOC")
+        st.caption("Assistant documentaire de maintenance")
+        if notice := state.pop("notice", None):
+            st.info(notice)
+        with st.form("connexion"):
+            username = st.text_input("Utilisateur")
+            password = st.text_input("Mot de passe", type="password")
+            if st.form_submit_button("Se connecter", type="primary", use_container_width=True):
+                response = api("POST", "/login", json={"username": username, "password": password})
+                if response:
+                    data = response.json()
+                    state.token, state.user = data["access_token"], data["user"]
+                    state.messages, state.thread = [], str(uuid4())
+                    st.rerun()
+        st.caption("Comptes et équipements fictifs. Aide documentaire, sans diagnostic garanti.")
 
-    def update(message: str, value: float) -> None:
-        progress_bar.progress(value)
-        status.info(message)
 
-    try:
-        stats = get_indexer().index(pdf_path, update)
-    except Exception as exc:
-        status.error(f"Échec de l'indexation : {exc}")
-        st.exception(exc)
+def show_answer(result: dict, key: str) -> None:
+    kind, label = STATUS_LABELS[result["status"]]
+    getattr(st, kind)(label)
+    st.markdown(result["answer"])
+    for notice in result["security_notices"]:
+        st.error(f"🛡️ {notice}")
+    if result["clarification_question"]:
+        st.warning(result["clarification_question"])
+    titles = {(s["document_id"], s["element_id"]): s for s in result["sources"]}
+    if result["citations"]:
+        st.markdown("**Sources citées**")
+        for number, citation in enumerate(result["citations"]):
+            source = titles.get((citation["document_id"], citation["element_id"]), {})
+            text_column, button_column = st.columns([5, 1])
+            text_column.markdown(
+                f"- {source.get('title', citation['document_id'])}, page {citation['page']} "
+                f"(`{citation['element_id']}`)"
+            )
+            open_document(button_column, citation["document_id"], f"{key}-{number}")
+    if result["uncertainties"]:
+        with st.expander("Incertitudes signalées", expanded=True):
+            for item in result["uncertainties"]:
+                st.write(f"- {item}")
+    if result["visual_observation"]:
+        with st.expander("Observation de la photo"):
+            st.write(result["visual_observation"])
+            st.caption("Une observation visuelle ne confirme pas un diagnostic.")
+    if result["maintenance_history"] or result["open_tickets"]:
+        with st.expander("Historique et tickets ouverts (service MCP)"):
+            for event in result["maintenance_history"]:
+                st.markdown(f"- **{event['occurred_at'][:10]}** : {event['summary']}")
+            for ticket in result["open_tickets"]:
+                st.markdown(f"- Ticket ouvert **{ticket['ticket_id']}** : {ticket['title']}")
+    if result["sources"]:
+        with st.expander(f"Éléments récupérés ({len(result['sources'])})"):
+            for source in result["sources"]:
+                st.markdown(f"**{source['title']}**, page {source['page']}")
+                if source["image_path"]:
+                    image = api("GET", f"/images/{source['document_id']}/{source['element_id']}")
+                    if image:
+                        st.image(image.content, width=360)
+                else:
+                    st.text(source["content"][:500])
+    run = result["run"]
+    st.caption(
+        f"{run['seconds']} s · {run['model_calls']} appels au modèle · {run['mcp_calls']} appels "
+        f"MCP · index {run['index']} · reranker {run['reranker']}"
+    )
+
+
+def open_document(container, document_id: str, key: str) -> None:
+    if container.button("Ouvrir", key=f"open-{key}"):
+        response = api("GET", f"/documents/{document_id}/file")
+        if response:
+            container.download_button(
+                "Télécharger", response.content, f"{document_id}.pdf", key=f"get-{key}"
+            )
+
+
+def chat_tab() -> None:
+    for number, message in enumerate(state.messages):
+        with st.chat_message(message["role"]):
+            if message["role"] == "user":
+                if message["photo"]:
+                    st.image(message["photo"], width=320)
+                st.markdown(message["content"])
+            else:
+                show_answer(message["result"], str(number))
+
+    if ticket := state.get("pending"):
+        with st.container(border=True):
+            st.subheader("Validation humaine requise")
+            st.write("Le ticket n'est pas encore créé. Vérifiez son contenu exact.")
+            st.text_input("Équipement", ticket["equipment_id"], disabled=True)
+            st.text_input("Titre", ticket["title"], disabled=True)
+            st.text_area("Description", ticket["description"], height=200, disabled=True)
+            approve, reject = st.columns(2)
+            decision = None
+            if approve.button("Approuver et créer", type="primary", use_container_width=True):
+                decision = True
+            if reject.button("Refuser", use_container_width=True):
+                decision = False
+            if decision is not None:
+                response = api(
+                    "POST", f"/tickets/{state.thread}/decision", json={"approved": decision}
+                )
+                if response:
+                    state.messages.append({"role": "assistant", "result": response.json()})
+                    state.pending = None
+                    st.rerun()
         return
-    status.success("Document indexé avec succès.")
-    st.session_state["last_stats"] = stats.model_dump()
-    st.session_state.pop("pending_ticket", None)
-    get_workflow.clear()
+
+    photo = st.file_uploader(
+        "Photo pour la prochaine question (facultatif)",
+        type=["png", "jpg", "jpeg", "webp"],
+        key=f"photo-{len(state.messages)}",
+    )
+    question = st.chat_input("Exemple : que signifie le voyant orange fixe de PUMP-A ?")
+    if not question:
+        return
+    content = photo.getvalue() if photo else None
+    with st.chat_message("user"):
+        if content:
+            st.image(content, width=320)
+        st.markdown(question)
+    with st.spinner("Recherche des sources et préparation de la réponse…"):
+        response = api(
+            "POST",
+            "/ask",
+            data={"question": question, "thread_id": state.thread},
+            files={"photo": ("photo", content)} if content else None,
+        )
+    if response:
+        result = response.json()
+        state.messages.append({"role": "user", "content": question, "photo": content})
+        state.messages.append({"role": "assistant", "result": result})
+        state.pending = result["proposed_ticket"]
+        st.rerun()
 
 
-st.title("📚 MAINTiDOC")
-st.caption("RAG multimodal agentique — texte, tableaux et images")
+def documents_tab() -> None:
+    response = api("GET", "/documents")
+    if not response:
+        return
+    documents = response.json()
+    st.write(f"{len(documents)} documents accessibles à votre compte.")
+    st.dataframe(
+        [
+            {
+                "Titre": d["title"],
+                "Version": d["version"],
+                "Équipement": d["equipment_model"] or d["equipment_type"],
+                "Pages": d["pages"],
+                "Groupes": ", ".join(GROUP_LABELS[g] for g in d["groups"]),
+            }
+            for d in documents
+        ],
+        use_container_width=True,
+        hide_index=True,
+    )
+    st.markdown("**Ouvrir un document par son identifiant**")
+    identifier = st.text_input("Identifiant", placeholder="manuel_pump_a")
+    if identifier:
+        open_document(st, identifier.strip(), "direct")
+
+
+def index_tab() -> None:
+    status = api("GET", "/index/status")
+    if not status:
+        return
+    status = status.json()
+    texts, images = st.columns(2)
+    texts.metric("Passages et tableaux indexés", status["counts"]["text_and_tables"])
+    images.metric("Images et figures indexées", status["counts"]["images"])
+    if status["running"]:
+        st.progress(status["progress"], text=status["message"])
+        time.sleep(2)
+        st.rerun()
+    if status["message"]:
+        st.info(status["message"])
+    if st.button("Indexer le corpus de démonstration", type="primary") and api(
+        "POST", "/index/corpus"
+    ):
+        st.rerun()
+    with st.form("document"):
+        st.markdown("**Ajouter un document PDF**")
+        pdf = st.file_uploader("PDF", type=["pdf"])
+        title = st.text_input("Titre")
+        equipment_type = st.selectbox("Type d'équipement", ["pompe", "convoyeur", "general"])
+        groups = st.multiselect(
+            "Groupes autorisés", list(GROUP_LABELS), ["responsables"], GROUP_LABELS.get
+        )
+        if st.form_submit_button("Indexer ce document") and pdf:
+            sent = api(
+                "POST",
+                "/index/document",
+                files={"pdf": (pdf.name, pdf.getvalue(), "application/pdf")},
+                data={"title": title, "equipment_type": equipment_type, "groups": groups},
+            )
+            if sent:
+                st.rerun()
+
+
+def audit_tab() -> None:
+    response = api("GET", "/audit")
+    if response:
+        st.write("Derniers accès. Aucune question ni réponse n'est journalisée.")
+        st.dataframe(
+            [
+                {
+                    "Date": e["at"][:19].replace("T", " "),
+                    "Utilisateur": e["username"],
+                    "Action": e["action"],
+                    "Cible": e["target"],
+                    "Résultat": "autorisé" if e["allowed"] else "refusé",
+                }
+                for e in response.json()
+            ],
+            use_container_width=True,
+            hide_index=True,
+        )
+
+
+if not state.get("token"):
+    login_page()
+    st.stop()
 
 with st.sidebar:
-    st.header("État du système")
-    ollama_ok, installed_models = ollama_health(settings)
-    st.write("Ollama", "✅" if ollama_ok else "❌")
-    required = [settings.embed_model, settings.vision_model, settings.agent_model]
-    for model in required:
-        installed = model in installed_models or model.split(":")[0] in {
-            item.split(":")[0] for item in installed_models
-        }
-        st.write(f"{'✅' if installed else '⚠️'} `{model}`")
-    try:
-        counts = QdrantVectorStore(settings).counts()
-        st.write(f"Textes/tableaux : **{counts['text_and_tables']}**")
-        st.write(f"Images : **{counts['images']}**")
-    except Exception as exc:
-        st.warning(f"Qdrant indisponible : {exc}")
-
+    st.title("🔧 MAINTiDOC")
+    st.write(state.user["display_name"])
+    st.caption("Accès : " + ", ".join(GROUP_LABELS[g] for g in state.user["groups"]))
+    if st.button("Nouvelle conversation", use_container_width=True):
+        state.messages, state.thread, state.pending = [], str(uuid4()), None
+        st.rerun()
+    if st.button("Se déconnecter", use_container_width=True):
+        state.clear()
+        st.rerun()
     st.divider()
-    st.caption(f"Embeddings : {settings.embed_model}")
-    st.caption(f"Vision : {settings.vision_model}")
-    st.caption(f"Agent : {settings.agent_model}")
-
-index_tab, chat_tab, architecture_tab = st.tabs(["1. Indexer", "2. Interroger", "Architecture"])
-
-with index_tab:
-    st.subheader("Choisir et indexer un PDF")
-    uploaded = st.file_uploader("Importer un document PDF", type=["pdf"])
-    col1, col2 = st.columns(2)
-    with col1:
-        if uploaded and st.button(
-            "Indexer le PDF importé", type="primary", use_container_width=True
-        ):
-            run_indexing(save_upload(uploaded))
-    with col2:
-        if st.button("Indexer le rapport UNICEF fourni", use_container_width=True):
-            if settings.default_pdf.exists():
-                run_indexing(settings.default_pdf)
-            else:
-                st.error(f"Document absent : {settings.default_pdf}")
-
-    if "last_stats" in st.session_state:
-        stats = st.session_state["last_stats"]
-        st.success(
-            f"{stats['pages']} pages — {stats['text_chunks']} passages — "
-            f"{stats['tables']} tableaux — {stats['images']} images"
-        )
-
-with chat_tab:
-    st.subheader("Poser une question")
-    st.info(
-        "L'agent choisit lui-même entre la recherche textuelle, visuelle ou multimodale. "
-        "Les réponses doivent citer la page et l'élément utilisés."
+    st.caption(
+        "Aide documentaire : ne pilote aucun équipement et ne remplace ni les procédures de "
+        "sécurité ni un technicien habilité."
     )
-    if "messages" not in st.session_state:
-        st.session_state.messages = []
-    if "workflow_thread_id" not in st.session_state:
-        st.session_state.workflow_thread_id = str(uuid4())
-    if "chat_image_key" not in st.session_state:
-        st.session_state.chat_image_key = 0
-    for message in st.session_state.messages:
-        with st.chat_message(message["role"]):
-            if (image_path := message.get("image_path")) and Path(image_path).exists():
-                st.image(image_path, width=360)
-            st.markdown(message["content"])
 
-    chat_image = st.file_uploader(
-        "Ajouter une image à la prochaine question (facultatif)",
-        type=["png", "jpg", "jpeg", "webp"],
-        key=f"chat_image_{st.session_state.chat_image_key}",
-        disabled="pending_ticket" in st.session_state,
-        help="10 Mo maximum. La photo sera analysée localement avec Qwen2.5-VL.",
-    )
-    if chat_image:
-        st.image(chat_image, caption="Image jointe à la prochaine question", width=360)
-
-    question = st.chat_input(
-        "Ex. Quelles sont les principales dépenses du programme ?",
-        disabled="pending_ticket" in st.session_state,
-    )
-    if question:
-        try:
-            user_image_path = save_chat_image(chat_image) if chat_image else None
-        except ValueError as exc:
-            st.error(str(exc))
-            st.stop()
-        st.session_state.chat_image_key += 1
-        st.session_state.messages.append(
-            {
-                "role": "user",
-                "content": question,
-                "image_path": str(user_image_path) if user_image_path else None,
-            }
-        )
-        with st.chat_message("user"):
-            if user_image_path:
-                st.image(user_image_path, width=360)
-            st.markdown(question)
-        with st.chat_message("assistant"):
-            progress_status = st.status(
-                "L'agent recherche les sources puis prépare la réponse…",
-                expanded=True,
-            )
-            try:
-                result = get_workflow().ask(
-                    question,
-                    progress=progress_status.write,
-                    thread_id=st.session_state.workflow_thread_id,
-                    image_path=user_image_path,
-                )
-                progress_status.update(
-                    label="Réponse terminée",
-                    state="complete",
-                    expanded=False,
-                )
-                st.markdown(result.answer)
-                status_col, route_col = st.columns(2)
-                status_col.caption(f"Statut : `{result.status.value}`")
-                if result.route:
-                    route_col.caption(f"Route : `{result.route.value}`")
-                if result.user_image_path and not result.visual_observation:
-                    st.warning("La photo jointe n'a pas pu être analysée : réponse sans elle.")
-                if result.uncertainties:
-                    with st.expander("Incertitudes signalées", expanded=True):
-                        for uncertainty in result.uncertainties:
-                            st.write(f"- {uncertainty}")
-                if result.clarification_question:
-                    st.warning(result.clarification_question)
-                if result.tools_used:
-                    st.caption("Outils utilisés : " + ", ".join(result.tools_used))
-                if result.visual_observation:
-                    with st.expander("Observation de la photo par Qwen2.5-VL"):
-                        st.write(result.visual_observation)
-                        st.caption(
-                            "Cette observation visuelle ne constitue pas un diagnostic confirmé."
-                        )
-                if result.maintenance_history:
-                    with st.expander(
-                        f"Historique MCP ({len(result.maintenance_history)} interventions)"
-                    ):
-                        for event in result.maintenance_history:
-                            st.markdown(
-                                f"**{event['occurred_at']}** — {event['summary']} "
-                                f"(`{event['technician']}`)"
-                            )
-                if result.open_tickets:
-                    with st.expander(f"Tickets ouverts MCP ({len(result.open_tickets)})"):
-                        for ticket in result.open_tickets:
-                            st.markdown(f"**{ticket['ticket_id']} — {ticket['title']}**")
-                            st.write(ticket["description"])
-                if result.sources:
-                    with st.expander(f"Sources récupérées ({len(result.sources)})"):
-                        for source in result.sources:
-                            st.markdown(f"**{source.citation}** — score {source.score:.3f}")
-                            st.write(source.content[:700])
-                            if source.image_path and Path(source.image_path).exists():
-                                st.image(source.image_path, width=320)
-                st.session_state.messages.append({"role": "assistant", "content": result.answer})
-                if result.proposed_ticket:
-                    st.session_state["pending_ticket"] = result.proposed_ticket.model_dump()
-            except Exception as exc:
-                progress_status.update(
-                    label="La génération a échoué",
-                    state="error",
-                    expanded=True,
-                )
-                st.error(f"Impossible de répondre : {exc}")
-                st.exception(exc)
-
-    if pending_ticket := st.session_state.get("pending_ticket"):
-        st.divider()
-        st.subheader("Validation humaine requise")
-        st.warning("Le ticket n'a pas encore été créé. Vérifiez son contenu exact.")
-        st.text_input("Équipement", value=pending_ticket["equipment_id"], disabled=True)
-        st.text_input("Titre", value=pending_ticket["title"], disabled=True)
-        st.text_area(
-            "Description",
-            value=pending_ticket["description"],
-            height=180,
-            disabled=True,
-        )
-        approve_col, reject_col = st.columns(2)
-        if approve_col.button("Approuver et créer", type="primary", use_container_width=True):
-            with st.spinner("Création du ticket via MCP…"):
-                resumed = get_workflow().approve_ticket(
-                    st.session_state.workflow_thread_id, approved=True
-                )
-            st.session_state.messages.append({"role": "assistant", "content": resumed.answer})
-            st.session_state.pop("pending_ticket", None)
-            st.rerun()
-        if reject_col.button("Refuser", use_container_width=True):
-            resumed = get_workflow().approve_ticket(
-                st.session_state.workflow_thread_id, approved=False
-            )
-            st.session_state.messages.append({"role": "assistant", "content": resumed.answer})
-            st.session_state.pop("pending_ticket", None)
-            st.rerun()
-
-with architecture_tab:
-    st.subheader("Pipeline exécuté")
-    st.code(
-        """Question + photo utilisateur → Qwen2.5-VL
-                    ↓
-PDF
- ├─ LlamaIndex + PyMuPDF → passages textuels
- ├─ pdfplumber → tableaux Markdown
- └─ PyMuPDF → images originales
-       ├─ BGE-M3/Ollama → vecteurs texte et tableaux (1024)
-       └─ CLIP → vecteurs images (512)
-                    ↓
-            Qdrant (2 collections)
-                    ↓
-     Superviseur LangGraph + Qwen/Ollama
-       ├─ agent recherche texte/tableaux
-       ├─ agent recherche images
-       ├─ agent recherche multimodale
-       ├─ vérificateur de preuves
-       ├─ historique et tickets via MCP
-       ├─ préparation du brouillon
-       └─ interruption pour validation humaine
-                    ↓
-       réponse / clarification / ticket approuvé""",
-        language="text",
-    )
+names = ["Interroger", "Documents"]
+is_manager = state.user["role"] == "responsable"
+if is_manager:
+    names += ["Indexation", "Journal d'accès"]
+tabs = st.tabs(names)
+with tabs[0]:
+    chat_tab()
+with tabs[1]:
+    documents_tab()
+if is_manager:
+    with tabs[2]:
+        index_tab()
+    with tabs[3]:
+        audit_tab()

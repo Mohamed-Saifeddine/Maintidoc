@@ -1,20 +1,24 @@
-.PHONY: setup run index test lint qdrant
+.PHONY: setup corpus index api ui test lint
 
 setup:
-	uv sync --extra dev
+	uv sync --all-extras
+	uv run python scripts/setup_ocr.py
 
-run:
-	PYTHONPATH=src uv run streamlit run app.py
+corpus:
+	uv run python scripts/generate_corpus.py
 
 index:
-	PYTHONPATH=src uv run python -m maintidoc.cli index data/source/unicef_bulgaria_annual_report_2024.pdf
+	uv run python -m maintidoc.cli index-corpus
+
+api:
+	uv run uvicorn --factory maintidoc.api:build --port 8000
+
+ui:
+	uv run streamlit run app.py
 
 test:
 	uv run pytest
 
 lint:
 	uv run ruff check .
-
-qdrant:
-	docker compose up -d qdrant
-
+	uv run ruff format --check .

@@ -26,6 +26,7 @@ class WorkflowStatus(str, Enum):
     AWAITING_APPROVAL = "awaiting_approval"
     TICKET_CREATED = "ticket_created"
     TICKET_REJECTED = "ticket_rejected"
+    REFUSED = "refused"
 
 
 class DocumentElement(BaseModel):
@@ -39,8 +40,35 @@ class DocumentElement(BaseModel):
     metadata: dict[str, Any] = Field(default_factory=dict)
 
 
+class DocumentInfo(BaseModel):
+    """Fiche d'un document : identité, version, équipement et groupes autorisés."""
+
+    document_id: str
+    file_name: str
+    title: str
+    version: str = "1.0"
+    equipment_type: str = "general"
+    equipment_model: str | None = None
+    groups: list[str] = Field(min_length=1)
+    kind: str = "pdf"
+    sha256: str = ""
+    file_key: str = ""
+    pages: int = 0
+
+
+class Citation(BaseModel):
+    document_id: str
+    page: int
+    element_id: str
+
+
 class SearchHit(BaseModel):
     document_id: str
+    version: str = "1.0"
+    title: str = ""
+    equipment_type: str = "general"
+    equipment_model: str | None = None
+    groups: list[str] = Field(default_factory=list)
     file_name: str
     page: int
     element_id: str
@@ -50,7 +78,11 @@ class SearchHit(BaseModel):
     image_path: str | None = None
 
     @property
-    def citation(self) -> str:
+    def citation(self) -> Citation:
+        return Citation(document_id=self.document_id, page=self.page, element_id=self.element_id)
+
+    @property
+    def label(self) -> str:
         return f"[{self.file_name}, p. {self.page}, {self.element_id}]"
 
 
@@ -72,9 +104,11 @@ class AgentAnswer(BaseModel):
     status: WorkflowStatus = WorkflowStatus.ANSWERED
     answer: str
     route: RetrievalRoute | None = None
-    citations: list[str] = Field(default_factory=list)
+    citations: list[Citation] = Field(default_factory=list)
     uncertainties: list[str] = Field(default_factory=list)
     clarification_question: str | None = None
+    security_notices: list[str] = Field(default_factory=list)
+    run: dict[str, Any] = Field(default_factory=dict)
     sources: list[SearchHit] = Field(default_factory=list)
     tools_used: list[str] = Field(default_factory=list)
     equipment_id: str | None = None
@@ -86,22 +120,25 @@ class AgentAnswer(BaseModel):
     visual_observation: str | None = None
 
 
-class RouteDecision(BaseModel):
-    route: RetrievalRoute
-    reason: str
-
-
 class RequestPlan(BaseModel):
     route: RetrievalRoute
     needs_history: bool = False
     wants_ticket: bool = False
     equipment_id: str | None = None
+    beyond_role: bool = False
     reason: str
 
 
 class GeneratedResponse(BaseModel):
     status: Literal["answered", "needs_clarification", "insufficient_evidence"]
     answer: str
-    citations: list[str] = Field(default_factory=list)
+    citations: list[str] = Field(
+        default_factory=list, description="Numéros des sources utilisées, par exemple S1, S3"
+    )
     uncertainties: list[str] = Field(default_factory=list)
     clarification_question: str | None = None
+
+
+class EvidenceVerdict(BaseModel):
+    verdict: Literal["supported", "partial", "unsupported"]
+    unsupported_claims: list[str] = Field(default_factory=list)
