@@ -51,7 +51,8 @@ class FakeRetriever:
         self.hits = list(hits) or [make_hit()]
         self.calls = []
 
-    def search(self, query, route, groups, user_image=None):
+    def search(self, query, route, groups, user_image=None, equipment=None):
+        self.equipment = equipment
         self.calls.append((query, route, groups, user_image))
         return self.hits
 
@@ -349,3 +350,17 @@ def test_question_on_forbidden_equipment_is_refused_before_search(build) -> None
     assert refused.status == WorkflowStatus.REFUSED
     assert retriever.calls == []
     assert workflow.ask("Quel est le débit de PUMP-A ?", POMPES).status == WorkflowStatus.ANSWERED
+
+
+def test_model_read_on_photo_limits_search_or_refuses(build, photo) -> None:
+    retriever, vision = FakeRetriever(), FakeModels()
+    workflow = build(vision, retriever=retriever)
+    for model, group in (("PUMP-A", "equipe-pompes"), ("CONVEYOR-B", "equipe-convoyeurs")):
+        workflow.metadata.save_document(make_info(model, [group], equipment_model=model))
+    vision.vision = "Plaque PUMP-A, voyant orange allumé."
+    workflow.ask("Que signifie ce voyant ?", POMPES, image_path=photo)
+    assert retriever.equipment == ["PUMP-A"]
+    vision.vision = "Plaque CONVEYOR-B, voyant orange allumé."
+    result = workflow.ask("Que signifie ce voyant ?", POMPES, image_path=photo)
+    assert result.status == WorkflowStatus.REFUSED
+    assert len(retriever.calls) == 1

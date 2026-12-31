@@ -8,8 +8,8 @@ import yaml
 # Version active de chaque prompt : revenir en arrière consiste à changer ce numéro.
 ACTIVE = {
     "router": "v1",
-    "answer": "v1",
-    "visual_analysis": "v1",
+    "answer": "v2",
+    "visual_analysis": "v2",
     "evidence_check": "v1",
     "ticket_draft": "v1",
 }

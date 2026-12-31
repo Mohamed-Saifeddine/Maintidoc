@@ -123,14 +123,24 @@ class QdrantVectorStore:
         self.client.upsert(collection_name=collection, points=points, wait=True)
 
     def search_text(
-        self, vector: list[float], limit: int, groups: list[str], pages: list[int] | None = None
+        self,
+        vector: list[float],
+        limit: int,
+        groups: list[str],
+        pages: list[int] | None = None,
+        equipment: list[str] | None = None,
     ) -> list[SearchHit]:
-        return self._search(self.config.text_collection, vector, limit, groups, pages)
+        return self._search(self.config.text_collection, vector, limit, groups, pages, equipment)
 
     def search_images(
-        self, vector: list[float], limit: int, groups: list[str], pages: list[int] | None = None
+        self,
+        vector: list[float],
+        limit: int,
+        groups: list[str],
+        pages: list[int] | None = None,
+        equipment: list[str] | None = None,
     ) -> list[SearchHit]:
-        return self._search(self.config.image_collection, vector, limit, groups, pages)
+        return self._search(self.config.image_collection, vector, limit, groups, pages, equipment)
 
     def _search(
         self,
@@ -139,11 +149,22 @@ class QdrantVectorStore:
         limit: int,
         groups: list[str],
         pages: list[int] | None,
+        equipment: list[str] | None,
     ) -> list[SearchHit]:
         # Le droit d'accès fait partie de la requête : un passage interdit n'est jamais récupéré.
         conditions = [models.FieldCondition(key="groups", match=models.MatchAny(any=groups))]
         if pages:
             conditions.append(models.FieldCondition(key="page", match=models.MatchAny(any=pages)))
+        if equipment:
+            same_model = [
+                models.FieldCondition(key="equipment_model", match=models.MatchAny(any=equipment))
+            ]
+            if collection == self.config.text_collection:
+                # Un texte général (budget, règle commune) peut aussi parler de cet équipement.
+                same_model.append(
+                    models.IsEmptyCondition(is_empty=models.PayloadField(key="equipment_model"))
+                )
+            conditions.append(models.Filter(should=same_model))
         points = self.client.query_points(
             collection_name=collection,
             query=vector,

@@ -47,30 +47,50 @@ class MultimodalRetriever:
         self.store = QdrantVectorStore(config)
 
     def search_text(
-        self, query: str, groups: list[str], limit: int | None = None
+        self,
+        query: str,
+        groups: list[str],
+        limit: int | None = None,
+        equipment: list[str] | None = None,
     ) -> list[SearchHit]:
         limit = limit or self.config.text_top_k
         candidates = (
             max(limit, self.config.reranker_candidates) if reranker_source(self.config) else limit
         )
         hits = self.store.search_text(
-            self.text_embedder.embed_query(query), candidates, groups, pages_from_question(query)
+            self.text_embedder.embed_query(query),
+            candidates,
+            groups,
+            pages_from_question(query),
+            equipment,
         )
         return rerank(query, hits, limit, self.config)
 
     def search_images(
-        self, query: str, groups: list[str], limit: int | None = None
+        self,
+        query: str,
+        groups: list[str],
+        limit: int | None = None,
+        equipment: list[str] | None = None,
     ) -> list[SearchHit]:
         limit = limit or self.config.image_top_k
         hits = self.store.search_images(
-            self.clip.embed_text(query), max(limit, 12), groups, pages_from_question(query)
+            self.clip.embed_text(query),
+            max(limit, 12),
+            groups,
+            pages_from_question(query),
+            equipment,
         )
         # Les descriptions et textes OCR des images sont reclassés comme les passages.
         return rerank(query, hits, limit, self.config)
 
-    def search_similar_images(self, image: Path, groups: list[str]) -> list[SearchHit]:
+    def search_similar_images(
+        self, image: Path, groups: list[str], equipment: list[str] | None = None
+    ) -> list[SearchHit]:
         vector = self.clip.embed_images([image])[0]
-        return self.store.search_images(vector, self.config.image_top_k, groups)
+        return self.store.search_images(
+            vector, self.config.image_top_k, groups, equipment=equipment
+        )
 
     def search(
         self,
@@ -79,12 +99,18 @@ class MultimodalRetriever:
         groups: list[str],
         user_image: Path | None = None,
         limit: int = 6,
+        equipment: list[str] | None = None,
     ) -> list[SearchHit]:
+        """Si l'équipement est connu, seuls ses documents sont cherchés : un même voyant a un
+        autre sens sur un autre modèle."""
         if route == RetrievalRoute.TEXT:
-            return self.search_text(query, groups)
+            return self.search_text(query, groups, equipment=equipment)
         if route == RetrievalRoute.IMAGE:
-            return self.search_images(query, groups)
-        results = [self.search_text(query, groups), self.search_images(query, groups)]
+            return self.search_images(query, groups, equipment=equipment)
+        results = [
+            self.search_text(query, groups, equipment=equipment),
+            self.search_images(query, groups, equipment=equipment),
+        ]
         if user_image:
-            results.append(self.search_similar_images(user_image, groups))
+            results.append(self.search_similar_images(user_image, groups, equipment))
         return reciprocal_rank_fusion(results)[:limit]

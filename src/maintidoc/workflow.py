@@ -269,16 +269,24 @@ class DocumentWorkflow:
         )
         return builder.compile(checkpointer=InMemorySaver(serde=serializer))
 
-    def _forbidden_model(self, question: str, groups: list[str]) -> str | None:
-        """Modèle nommé dans la question mais documenté uniquement pour d'autres groupes."""
+    def _named_models(self, text: str, groups: list[str]) -> dict[str, bool]:
+        """Modèles d'équipement nommés dans le texte, avec le droit d'accès à leurs documents."""
         if self.metadata is None:
-            return None
+            return {}
         access: dict[str, bool] = {}
         for document in self.metadata.list_documents():
             if model := document.equipment_model:
                 access[model] = access.get(model, False) or bool(set(document.groups) & set(groups))
-        named = [m for m in access if re.search(rf"\b{re.escape(m)}(?![A-Z])", question.upper())]
-        return next((m for m in named if not access[m]), None) if named else None
+        return {
+            model: allowed
+            for model, allowed in access.items()
+            if re.search(rf"\b{re.escape(model)}(?![A-Z])", text.upper())
+        }
+
+    def _forbidden_model(self, text: str, groups: list[str]) -> str | None:
+        """Modèle nommé mais documenté uniquement pour d'autres groupes."""
+        named = self._named_models(text, groups)
+        return next((model for model, allowed in named.items() if not allowed), None)
 
     def _supervisor(self, state: WorkflowState) -> dict:
         question = state["question"]
@@ -344,7 +352,17 @@ class DocumentWorkflow:
         # Le modèle lu sur la plaque et la couleur du voyant guident la recherche.
         query = f"{state['question']}\n{observation[:400]}" if observation else state["question"]
         image = Path(state["user_image_path"]) if observation else None
-        hits = self.retriever.search(query, state["route"], state["user"].groups, image)
+        groups = state["user"].groups
+        if observation and (model := self._forbidden_model(observation, groups)):
+            return {
+                "access_denied": True,
+                "evidence_reason": f"Accès refusé aux documents de {model}.",
+            }
+        # L'équipement écrit dans la question prime sur celui lu sur la photo.
+        named = self._named_models(state["question"], groups) or self._named_models(
+            observation or "", groups
+        )
+        hits = self.retriever.search(query, state["route"], groups, image, equipment=list(named))
         sources, notices = [], []
         for hit in hits:
             content, suspicious = neutralise_instructions(hit.content)
@@ -365,6 +383,8 @@ class DocumentWorkflow:
         }
 
     def _route_after_research(self, state: WorkflowState) -> str:
+        if state.get("access_denied"):
+            return "clarify"
         if state.get("needs_history") or state.get("wants_ticket"):
             return "maintenance" if state.get("equipment_id") else "clarify"
         return "answer" if state.get("evidence_sufficient") else "clarify"
